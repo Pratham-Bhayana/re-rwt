@@ -18,9 +18,9 @@ export default function PlansCategorySection({
   return (
     <section
       ref={ref}
-      id={`plans-${category.id}`}
+      id={category.id}
       className={`plans-category scroll-mt-[148px] py-16 md:py-20 lg:py-24${index % 2 === 1 ? " plans-category--alt" : ""}`}
-      aria-labelledby={`plans-${category.id}-heading`}
+      aria-labelledby={`${category.id}-heading`}
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-10">
         <header className="plans-category-header">
@@ -33,7 +33,7 @@ export default function PlansCategorySection({
             </span>
           </p>
           <h2
-            id={`plans-${category.id}-heading`}
+            id={`${category.id}-heading`}
             className={`${revealMotionClass(revealed)} mt-3 max-w-[40rem] text-[clamp(1.65rem,3vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.03em] text-foreground`}
             style={{ transitionDelay: revealed ? "80ms" : undefined }}
           >
@@ -55,7 +55,14 @@ export default function PlansCategorySection({
               ) : null}
 
               <div className="plans-card-top">
-                <h3 className="plans-card-name">{plan.name}</h3>
+                <h3 className="plans-card-name">
+                  <Link
+                    href={`/plans/${plan.id}`}
+                    className="transition-opacity hover:opacity-80"
+                  >
+                    {plan.name}
+                  </Link>
+                </h3>
                 <div className="plans-card-price-row">
                   <span className="plans-card-price">{plan.price}</span>
                   {plan.period ? (
@@ -89,9 +96,17 @@ export default function PlansCategorySection({
                 </ul>
               </div>
 
-              <Link href="/#contact" className="plans-card-cta">
-                Discuss this plan
-              </Link>
+              <div className="flex flex-col gap-2">
+                <Link href={`/plans/${plan.id}`} className="plans-card-cta">
+                  View package details
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-center text-[13px] font-medium text-[#666] transition-colors hover:text-foreground"
+                >
+                  Discuss this plan
+                </Link>
+              </div>
             </article>
           ))}
         </div>

@@ -55,7 +55,7 @@ export default function PlansEnterprise() {
               <p className="mt-3 text-[14px] leading-[1.6] text-white/55">
                 {enterpriseEngagement.priceNote}
               </p>
-              <Link href="/#contact" className="plans-enterprise-cta">
+              <Link href="/contact" className="plans-enterprise-cta">
                 Discuss your requirements
               </Link>
             </div>

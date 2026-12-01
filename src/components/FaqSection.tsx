@@ -7,32 +7,32 @@ const faqs = [
   {
     question: "What services does Rise With Tech offer?",
     answer:
-      "We provide end-to-end digital solutions including web development, custom software, AI automation, cloud hosting, maintenance, branding, and digital marketing — everything your business needs to grow in the AI era.",
+      "Websites, custom software, ERP, CMS/admin panels, AI automation, FinTech platforms, mobile apps, branding, digital marketing, and hosting/maintenance — delivered by one Delhi-based team across India.",
+  },
+  {
+    question: "How much do websites and apps cost in India?",
+    answer:
+      "Starter websites begin at ₹25,000. Growth websites with CMS start at ₹75,000. App MVPs start at ₹2,50,000. Full package details are on our Plans pages.",
   },
   {
     question: "Can you integrate AI into our existing systems?",
     answer:
-      "Yes. We assess your current workflows and build AI automations, chatbots, and intelligent tools that plug into your existing software, CRM, or internal platforms without disrupting day-to-day operations.",
+      "Yes. We assess workflows and build chatbots and automations that connect to your website, CRM, or admin tools without disrupting day-to-day operations.",
   },
   {
     question: "Do you offer ongoing support after launch?",
     answer:
-      "Absolutely. We provide continuous maintenance, cloud reliability monitoring, security updates, and evolving strategies so your product stays fast, secure, and competitive long after go-live.",
+      "Yes. Care plans start at ₹25,000/month for maintenance, updates, backups, and technical support so products stay fast and secure.",
   },
   {
     question: "How long does a typical project take?",
     answer:
-      "Timelines depend on scope — a marketing website may take 4–6 weeks, while custom software or AI solutions can run 8–16 weeks. We share a clear roadmap and milestones before any work begins.",
+      "A marketing website often takes 4–6 weeks. Custom software or AI solutions commonly run 8–16 weeks. We share milestones before work begins.",
   },
   {
-    question: "Do you work with startups and enterprises?",
+    question: "Do you only serve Delhi NCR?",
     answer:
-      "We partner with growing businesses, established enterprises, and technology-focused companies across industries — from FinTech and HealthTech to e-commerce, SaaS, and professional services.",
-  },
-  {
-    question: "What makes RWT different from other agencies?",
-    answer:
-      "We combine modern development with practical AI implementation under one roof. You get a single partner for design, build, automation, hosting, and growth — not a patchwork of vendors.",
+      "No. We are based in Delhi and deliver to businesses across India through remote collaboration and clear communication in IST.",
   },
 ];
 
@@ -63,15 +63,15 @@ export default function FaqSection() {
               Your business deserves technology that actually delivers.
               Let&apos;s start with a conversation.
             </p>
-            <Link href="#contact" className="faq-contact-button">
+            <Link href="/contact" className="faq-contact-button">
               Schedule a call
             </Link>
             <div className="faq-contact-divider" />
             <p className="faq-contact-email-label">
               If you prefer email communication
             </p>
-            <a href="mailto:hello@risewithtech.com" className="faq-contact-email">
-              hello@risewithtech.com
+            <a href="mailto:sales@risewithtech.com" className="faq-contact-email">
+              sales@risewithtech.com
             </a>
           </aside>
 

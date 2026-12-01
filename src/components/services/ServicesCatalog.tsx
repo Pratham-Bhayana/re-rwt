@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { services } from "@/data/services";
+import { serviceSlugById } from "@/data/seo-services";
 import {
   chapterFocus,
   chapterLocalProgress,
@@ -205,12 +207,33 @@ function ServicePanelContent({
   service: (typeof services)[number];
   isActive: boolean;
 }) {
+  const slug = serviceSlugById[service.id];
+
   return (
     <>
       <div className="services-catalog-panel-head">
         <span className="services-catalog-panel-number">{service.number}</span>
-        <h3 className="services-catalog-panel-title">{service.title}</h3>
+        <h3 className="services-catalog-panel-title">
+          {slug ? (
+            <Link
+              href={`/services/${slug}`}
+              className="transition-opacity hover:opacity-80"
+            >
+              {service.title}
+            </Link>
+          ) : (
+            service.title
+          )}
+        </h3>
         <p className="services-catalog-panel-summary">{service.summary}</p>
+        {slug ? (
+          <Link
+            href={`/services/${slug}`}
+            className="mt-4 inline-flex text-[13px] font-medium tracking-[0.02em] text-[var(--accent)] transition-opacity hover:opacity-80"
+          >
+            View full service page →
+          </Link>
+        ) : null}
       </div>
 
       <div className="services-catalog-panel-body">

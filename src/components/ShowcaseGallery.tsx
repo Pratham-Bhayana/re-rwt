@@ -123,10 +123,12 @@ function MarqueeColumn({
           >
             <Image
               src={card.src}
-              alt=""
+              alt="Digital product and workplace showcase"
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 50vw, 20vw"
+              sizes="(max-width: 768px) 40vw, 18vw"
+              loading="lazy"
+              quality={75}
               draggable={false}
             />
           </div>

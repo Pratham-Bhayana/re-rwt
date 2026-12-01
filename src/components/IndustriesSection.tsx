@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { industryCards } from "@/data/industry-cards";
+
+const FEATURED_INDUSTRY_LIMIT = 12;
 
 function formatIndex(index: number) {
   return String(index + 1).padStart(2, "0");
@@ -25,11 +28,11 @@ function IndustryCard({
 
   return (
     <article className="industry-showcase-card shrink-0" data-index={index}>
-      <div className="industry-showcase-card-frame">
+      <Link href="/services" className="industry-showcase-card-frame block">
         <div className="industry-showcase-card-media">
           <Image
             src={image}
-            alt={title}
+            alt={`${title} industry digital solutions`}
             fill
             priority={index === 0}
             unoptimized={isLocalImage}
@@ -71,7 +74,7 @@ function IndustryCard({
             </span>
           </div>
         </div>
-      </div>
+      </Link>
     </article>
   );
 }
@@ -224,7 +227,7 @@ export default function IndustriesSection() {
       <div ref={viewportRef} className="industry-showcase-viewport" tabIndex={0}>
         <div className="industry-showcase-scroll">
           <div className="industry-showcase-edge" aria-hidden />
-          {industryCards.map((card, index) => (
+          {industryCards.slice(0, FEATURED_INDUSTRY_LIMIT).map((card, index) => (
             <IndustryCard
               key={card.title}
               title={card.title}
@@ -244,7 +247,7 @@ export default function IndustriesSection() {
             {formatIndex(centeredIndex)}
           </span>
           <span aria-hidden>/</span>
-          <span>{formatIndex(industryCards.length - 1)}</span>
+          <span>{formatIndex(FEATURED_INDUSTRY_LIMIT - 1)}</span>
         </p>
         <div className="industry-showcase-swipe-hint" aria-hidden>
           <svg

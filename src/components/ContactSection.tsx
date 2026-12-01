@@ -65,24 +65,32 @@ function isSameDay(a: Date, b: Date) {
   );
 }
 
+const IST_TZ = "Asia/Kolkata";
+
 function formatMonthYear(date: Date) {
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  return date.toLocaleDateString("en-IN", {
+    month: "long",
+    year: "numeric",
+    timeZone: IST_TZ,
+  });
 }
 
 function formatSelectedDate(date: Date) {
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("en-IN", {
     weekday: "short",
     month: "short",
     day: "numeric",
+    timeZone: IST_TZ,
   });
 }
 
 function formatSelectedDateLong(date: Date) {
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("en-IN", {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: IST_TZ,
   });
 }
 
@@ -222,7 +230,7 @@ export default function ContactSection() {
                 <div className="mt-6 space-y-2.5 text-[13px] text-[#5a5a5a]">
                   <p>⏱ 30m</p>
                   <p>📹 Google Meet</p>
-                  <p>🌐 {Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
+                  <p>🌐 India Standard Time (IST)</p>
                 </div>
               </aside>
 

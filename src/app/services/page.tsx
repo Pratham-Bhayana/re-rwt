@@ -1,38 +1,19 @@
 import type { Metadata } from "next";
-import ContactSection from "@/components/ContactSection";
-import Header from "@/components/Header";
-import ServicesCatalog from "@/components/services/ServicesCatalog";
-import ServicesCta from "@/components/services/ServicesCta";
-import ServicesHero from "@/components/services/ServicesHero";
-import ServicesIndustries from "@/components/services/ServicesIndustries";
-import ServicesIntro from "@/components/services/ServicesIntro";
-import ServicesWhy from "@/components/services/ServicesWhy";
+import ServicesIndexView from "@/components/lp/views/ServicesIndexView";
+import SeoPageShell from "@/components/seo/SeoPageShell";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Services — Rise With Tech",
+export const metadata: Metadata = buildMetadata({
+  title: "IT & Digital Services in India | Rise With Tech",
   description:
-    "From websites and software to AI, ERP, branding, automation, and digital growth — Rise With Tech provides the systems and technology modern businesses need to build, operate, and scale.",
-  openGraph: {
-    title: "Services — Rise With Tech",
-    description:
-      "End-to-end digital services: websites, custom software, ERP, AI automation, FinTech, mobile apps, branding, marketing, and support.",
-    type: "website",
-  },
-};
+    "IT and digital services in India — websites, custom software, ERP, AI, FinTech, mobile apps, branding, marketing and support from one Delhi-based team.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
-    <>
-      <Header />
-      <main>
-        <ServicesHero />
-        <ServicesIntro />
-        <ServicesCatalog />
-        <ServicesIndustries />
-        <ServicesWhy />
-        <ServicesCta />
-        <ContactSection />
-      </main>
-    </>
+    <SeoPageShell>
+      <ServicesIndexView />
+    </SeoPageShell>
   );
 }

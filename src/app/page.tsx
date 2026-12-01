@@ -1,53 +1,41 @@
-import ContactSection from "@/components/ContactSection";
-import DigitalTransformation from "@/components/DigitalTransformation";
-import FaqSection from "@/components/FaqSection";
-import FooterBanner from "@/components/FooterBanner";
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import IndustriesSection from "@/components/IndustriesSection";
-import PhasesSection from "@/components/PhasesSection";
-import ShowcaseGallery from "@/components/ShowcaseGallery";
-import SpecialitiesSection from "@/components/SpecialitiesSection";
+import Cta from "@/components/lp/Cta";
+import { FAQS } from "@/components/lp/data";
+import Faq from "@/components/lp/Faq";
+import Hero from "@/components/lp/Hero";
+import Pricing from "@/components/lp/Pricing";
+import Process from "@/components/lp/Process";
+import Sectors from "@/components/lp/Sectors";
+import Services from "@/components/lp/Services";
+import Story from "@/components/lp/Story";
+import JsonLd from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/schema";
+import { buildMetadata } from "@/lib/seo/metadata";
+import type { Metadata } from "next";
 
-/**
- * Homepage section flow (retail path):
- * Entrance → Window → Proof → Offer → Process → Belief → Help → Soft CTA → Checkout
- *
- * Previous order backed up at:
- * backups/homepage-flow-2026-09-09/page.tsx
- */
+export const metadata: Metadata = buildMetadata({
+  title: "Web, Software & AI Development Company in India | RWT",
+  description:
+    "Websites, custom software, mobile apps, AI automation, ERP and digital marketing for businesses across India. Delhi-based, one team end to end.",
+  path: "/",
+});
+
+const homeFaqs = FAQS.map((f) => ({ question: f.q, answer: f.a }));
+
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema(homeFaqs)} />
       <Header />
-      <main>
-        <div data-header-section>
-          <Hero />
-        </div>
-        <div data-header-section>
-          <ShowcaseGallery />
-        </div>
-        <div data-header-section id="case-studies">
-          <IndustriesSection />
-        </div>
-        <div data-header-section>
-          <SpecialitiesSection />
-        </div>
-        <div data-header-section>
-          <PhasesSection />
-        </div>
-        <div data-header-section>
-          <DigitalTransformation />
-        </div>
-        <div data-header-section>
-          <FaqSection />
-        </div>
-        <div data-header-section>
-          <FooterBanner />
-        </div>
-        <div data-header-section>
-          <ContactSection />
-        </div>
+      <main className="lp">
+        <Hero />
+        <Story />
+        <Services />
+        <Process />
+        <Sectors />
+        <Pricing />
+        <Faq />
+        <Cta />
       </main>
     </>
   );

@@ -3,328 +3,140 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Ico from "@/components/lp/Ico";
+import { SERVICES, href as serviceHref } from "@/components/lp/data";
+import { pricingCategories } from "@/data/plans";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Plans", href: "/plans" },
-];
+const plans = pricingCategories.map((c) => ({ label: c.title, href: `/plans#${c.id}` }));
 
-function isActive(pathname: string, href: string) {
-  if (href.startsWith("/#")) return false;
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+function Caret() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="opacity-60 transition-transform group-hover:rotate-180">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
 }
-
-type PillBox = {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-};
 
 export default function Header() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(false);
-  const [pill, setPill] = useState<PillBox | null>(null);
-  const [pillReady, setPillReady] = useState(false);
 
-  const barRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const actionsRef = useRef<HTMLDivElement>(null);
-  const darkPendingRef = useRef(false);
-  const darkTimerRef = useRef<number | undefined>(undefined);
-
-  const measurePill = useCallback(() => {
-    const bar = barRef.current;
-    const logo = logoRef.current;
-    const nav = navRef.current;
-    const actions = actionsRef.current;
-    if (!bar || !logo || !nav || !actions) return;
-
-    const floating = scrolled && !menuOpen;
-    const navVisible = window.getComputedStyle(nav).display !== "none";
-    const barRect = bar.getBoundingClientRect();
-    const logoRect = logo.getBoundingClientRect();
-    const actionsRect = actions.getBoundingClientRect();
-
-    // Mobile: no desktop nav — float a compact pill around logo + menu when scrolled
-    if (!navVisible) {
-      if (!floating) {
-        setPill(null);
-        setPillReady(false);
-        return;
-      }
-
-      const padX = 8;
-      const padY = 6;
-      setPill({
-        left: logoRect.left - barRect.left - padX,
-        top: Math.min(logoRect.top, actionsRect.top) - barRect.top - padY,
-        width: actionsRect.right - logoRect.left + padX * 2,
-        height:
-          Math.max(logoRect.bottom, actionsRect.bottom) -
-          Math.min(logoRect.top, actionsRect.top) +
-          padY * 2,
-      });
-      setPillReady(true);
-      return;
-    }
-
-    const navRect = nav.getBoundingClientRect();
-
-    if (floating) {
-      const padX = 10;
-      const padY = 8;
-      setPill({
-        left: logoRect.left - barRect.left - padX,
-        top: Math.min(logoRect.top, navRect.top, actionsRect.top) - barRect.top - padY,
-        width: actionsRect.right - logoRect.left + padX * 2,
-        height:
-          Math.max(logoRect.bottom, navRect.bottom, actionsRect.bottom) -
-          Math.min(logoRect.top, navRect.top, actionsRect.top) +
-          padY * 2,
-      });
-    } else {
-      setPill({
-        left: navRect.left - barRect.left,
-        top: navRect.top - barRect.top,
-        width: navRect.width,
-        height: navRect.height,
-      });
-    }
-    setPillReady(true);
-  }, [scrolled, menuOpen]);
-
-  const updateDarkFromSections = useCallback(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-header-section]"),
-    );
-    if (sections.length === 0) {
-      darkPendingRef.current = false;
-      window.clearTimeout(darkTimerRef.current);
-      setIsDark(false);
-      return;
-    }
-
-    const marker = 140;
-    let activeIndex = 0;
-
-    for (let index = 0; index < sections.length; index++) {
-      const rect = sections[index].getBoundingClientRect();
-      if (rect.top <= marker && rect.bottom > marker) {
-        activeIndex = index;
-        break;
-      }
-      if (rect.top > marker) {
-        activeIndex = Math.max(0, index - 1);
-        break;
-      }
-      activeIndex = index;
-    }
-
-    // Every 3rd section (1-based: 3, 6, 9…) → dark header
-    const nextDark = (activeIndex + 1) % 3 === 0;
-    if (darkPendingRef.current === nextDark) return;
-    darkPendingRef.current = nextDark;
-
-    window.clearTimeout(darkTimerRef.current);
-    darkTimerRef.current = window.setTimeout(() => {
-      setIsDark(nextDark);
-    }, 90);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [open]);
 
-  useEffect(() => {
-    const close = () => setMenuOpen(false);
-    window.addEventListener("resize", close);
-    return () => window.removeEventListener("resize", close);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 28);
-      updateDarkFromSections();
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateDarkFromSections);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateDarkFromSections);
-      window.clearTimeout(darkTimerRef.current);
-    };
-  }, [updateDarkFromSections]);
-
-  useLayoutEffect(() => {
-    measurePill();
-    const t = window.setTimeout(measurePill, 720);
-    return () => window.clearTimeout(t);
-  }, [measurePill, pathname, menuOpen, isDark, scrolled]);
-
-  useEffect(() => {
-    const onResize = () => measurePill();
-    window.addEventListener("resize", onResize);
-
-    const ro = new ResizeObserver(() => measurePill());
-    if (barRef.current) ro.observe(barRef.current);
-    if (navRef.current) ro.observe(navRef.current);
-    if (logoRef.current) ro.observe(logoRef.current);
-    if (actionsRef.current) ro.observe(actionsRef.current);
-
-    const t1 = window.setTimeout(measurePill, 80);
-    const t2 = window.setTimeout(measurePill, 320);
-
-    return () => {
-      window.removeEventListener("resize", onResize);
-      ro.disconnect();
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-  }, [measurePill]);
-
-  const closeMenu = () => setMenuOpen(false);
+  const is = (p: string) => (p === "/" ? pathname === "/" : pathname.startsWith(p));
+  const link = (p: string) =>
+    `rounded-lg px-3 py-1.5 text-[13.5px] transition-colors ${is(p) ? "text-[#0a0a0c]" : "text-[#52525b] hover:text-[#0a0a0c]"}`;
 
   return (
-    <header
-      className={`site-header pointer-events-none${scrolled && !menuOpen ? " is-scrolled" : ""}${isDark ? " is-dark" : ""}`}
-    >
+    <header className="fixed inset-x-0 top-0 z-[9999] px-3 pt-3 md:pt-4" style={{ fontFamily: "var(--font-geist), system-ui, sans-serif" }}>
       <div
-        ref={barRef}
-        className="site-header-bar pointer-events-auto header-reveal header-reveal-1"
+        className={`mx-auto flex h-[52px] max-w-[1080px] items-center gap-2 rounded-2xl pr-2 pl-4 transition-all duration-300 ${
+          scrolled
+            ? "bg-white/80 shadow-[0_0_0_1px_rgba(10,10,20,0.07),0_12px_32px_-16px_rgba(20,10,40,0.25)] backdrop-blur-xl"
+            : "bg-white/60 shadow-[0_0_0_1px_rgba(10,10,20,0.05)] backdrop-blur-md"
+        }`}
       >
-        {pill ? (
-          <div
-            className={`site-header-pill${pillReady ? " is-ready" : ""}${scrolled && !menuOpen ? " is-expanded" : ""}`}
-            aria-hidden="true"
-            style={{
-              transform: `translate3d(${pill.left}px, ${pill.top}px, 0)`,
-              width: pill.width,
-              height: pill.height,
-            }}
-          />
-        ) : null}
-
-        <Link
-          ref={logoRef}
-          href="/"
-          className="site-header-logo shrink-0"
-          onClick={closeMenu}
-          aria-label="RWT — Rise with Tech"
-        >
-          <span className="site-logo-stack">
-            <Image
-              src="/logo.png"
-              alt="RWT"
-              width={160}
-              height={52}
-              priority
-              className="site-logo site-logo--dark h-[38px] w-auto object-contain md:h-[42px]"
-              onLoadingComplete={measurePill}
-            />
-            <Image
-              src="/white-logo.png"
-              alt=""
-              width={160}
-              height={52}
-              priority
-              aria-hidden="true"
-              className="site-logo site-logo--light h-[38px] w-auto object-contain md:h-[42px]"
-              onLoadingComplete={measurePill}
-            />
-          </span>
+        <Link href="/" className="mr-3 flex shrink-0 items-center" aria-label="Rise With Tech home" onClick={() => setOpen(false)}>
+          <Image src="/logo.png" alt="Rise With Tech" width={120} height={40} preload className="h-[26px] w-auto" />
         </Link>
 
-        <nav
-          ref={navRef}
-          className="desktop-nav site-header-nav"
-          aria-label="Main navigation"
-        >
-          {navLinks.map((link) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`site-header-nav-link${active ? " is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Main navigation" className="hidden items-center lg:flex">
+          <div className="group relative">
+            <Link href="/services" className={`${link("/services")} inline-flex items-center gap-1.5`}>
+              Services <Caret />
+            </Link>
+            <div className="invisible absolute top-full left-0 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="grid w-[560px] grid-cols-2 gap-1 rounded-2xl bg-white p-2 shadow-[0_0_0_1px_rgba(10,10,20,0.07),0_24px_60px_-20px_rgba(20,10,40,0.3)]">
+                {SERVICES.map((s) => (
+                  <Link key={s.id} href={serviceHref(s.id)} className="group/item flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#f4f4f5]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff1ee] text-[#ff5a3c]">
+                      <Ico name={s.icon} className="h-4 w-4" />
+                    </span>
+                    <span>
+                      <span className="block text-[13px] font-medium text-[#0a0a0c]">{s.title}</span>
+                      <span className="block text-[12px] leading-snug text-[#71717a]">{s.line}</span>
+                    </span>
+                  </Link>
+                ))}
+                <Link href="/services" className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-[#0a0a0c] px-4 py-3 text-[13px] font-medium text-white">
+                  See every service
+                  <Ico name="arrow" className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="group relative">
+            <Link href="/plans" className={`${link("/plans")} inline-flex items-center gap-1.5`}>
+              Pricing <Caret />
+            </Link>
+            <div className="invisible absolute top-full left-0 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="w-[300px] rounded-2xl bg-white p-2 shadow-[0_0_0_1px_rgba(10,10,20,0.07),0_24px_60px_-20px_rgba(20,10,40,0.3)]">
+                {plans.map((p) => (
+                  <Link key={p.href} href={p.href} className="block rounded-lg px-3 py-2 text-[13px] text-[#3f3f46] hover:bg-[#f4f4f5] hover:text-[#0a0a0c]">
+                    {p.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <Link href="/about" className={link("/about")}>About</Link>
+          <Link href="/contact" className={link("/contact")}>Contact</Link>
         </nav>
 
-        <div ref={actionsRef} className="site-header-actions">
-          <Link href="/#contact" className="site-header-cta">
-            Let&apos;s talk
+        <div className="ml-auto flex items-center gap-2">
+          <Link href="/contact" className="lp-btn lp-btn-dark !h-9 !px-3.5 !text-[13px] max-sm:hidden">
+            Book a call
           </Link>
-
           <button
             type="button"
-            className="mobile-menu-toggle relative z-[20] flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full lg:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
             aria-controls="mobile-nav"
-            onClick={() => setMenuOpen((open) => !open)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#0a0a0c] hover:bg-black/5 lg:hidden"
           >
-            <span className="mobile-menu-icon" data-open={menuOpen}>
-              <span />
-              <span />
-            </span>
+            <Ico name={open ? "close" : "menu"} className="h-5 w-5" strokeWidth={1.8} />
           </button>
         </div>
       </div>
 
-      {menuOpen ? (
-        <div
-          id="mobile-nav"
-          className="mobile-menu pointer-events-auto is-open"
-          aria-hidden={false}
-        >
-          <button
-            type="button"
-            className="mobile-menu-backdrop"
-            aria-label="Close menu"
-            onClick={closeMenu}
-          />
-          <div className="mobile-menu-panel">
-            <nav className="mobile-menu-nav" aria-label="Mobile navigation">
-              {navLinks.map((link, index) => {
-                const active = isActive(pathname, link.href);
-                return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className={`mobile-menu-link${active ? " is-active" : ""}`}
-                    style={{ transitionDelay: `${index * 45}ms` }}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <Link
-              href="/#contact"
-              className="mobile-menu-cta"
-              onClick={closeMenu}
-            >
-              Let&apos;s talk
+      {open ? (
+        <div id="mobile-nav" className="mx-auto mt-2 max-h-[calc(100svh-90px)] max-w-[1080px] overflow-y-auto rounded-2xl bg-white p-4 shadow-[0_0_0_1px_rgba(10,10,20,0.07),0_24px_60px_-20px_rgba(20,10,40,0.3)] lg:hidden">
+          <nav aria-label="Mobile navigation" className="grid gap-1">
+            {[["/", "Home"], ["/about", "About"], ["/services", "All services"], ["/plans", "Pricing"], ["/contact", "Contact"]].map(([h, l]) => (
+              <Link key={h} href={h} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-[#0a0a0c] hover:bg-[#f4f4f5]">
+                {l}
+              </Link>
+            ))}
+            <p className="lp-mono mt-3 px-3 pb-1 text-[#a1a1aa]">Services</p>
+            <div className="grid grid-cols-2 gap-1">
+              {SERVICES.map((s) => (
+                <Link key={s.id} href={serviceHref(s.id)} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-[#3f3f46] hover:bg-[#f4f4f5]">
+                  <Ico name={s.icon} className="h-4 w-4 text-[#ff5a3c]" />
+                  {s.title}
+                </Link>
+              ))}
+            </div>
+            <Link href="/contact" onClick={() => setOpen(false)} className="lp-btn lp-btn-dark mt-3 w-full">
+              Book a call
             </Link>
-          </div>
+          </nav>
         </div>
       ) : null}
     </header>

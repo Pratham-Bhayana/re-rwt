@@ -50,7 +50,7 @@ export default function PlansCta() {
               style={{ transitionDelay: revealed ? "220ms" : undefined }}
             >
               <Link
-                href="/#contact"
+                href="/contact"
                 className="inline-flex h-[48px] items-center justify-center rounded-full bg-[var(--accent)] px-7 text-[14px] font-medium tracking-[0.01em] text-white transition-[transform,opacity,box-shadow] duration-300 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-[0_12px_32px_rgba(255,97,73,0.35)]"
               >
                 Discuss Your Requirements

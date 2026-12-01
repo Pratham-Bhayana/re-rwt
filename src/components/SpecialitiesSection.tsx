@@ -1,32 +1,39 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
 const specialities = [
   {
     title: "FinTech",
     image: "/card1.png",
+    href: "/services/fintech-platforms",
   },
   {
     title: "EdTech",
     image: "/card2.png",
+    href: "/services",
   },
   {
     title: "HealthTech (MedTech)",
     image: "/card3.png",
+    href: "/services/ai-solutions-automation",
   },
   {
     title: "E-commerce",
     image: "/card4.png",
+    href: "/services/website-design-development",
   },
   {
     title: "Retail",
     image: "/card5.png",
+    href: "/services/custom-software-development",
   },
   {
     title: "SaaS Products",
     image: "/ecom.png",
+    href: "/services/custom-software-development",
   },
 ];
 
@@ -59,8 +66,8 @@ export default function SpecialitiesSection() {
             Every touchpoint, crafted to convert
           </h2>
           <p className="specialities-reveal specialities-reveal-body mx-auto mt-6 max-w-[32rem] text-center text-[17px] leading-[1.65] font-normal text-[var(--muted)]">
-            From the first screen to the last interaction — we partner with B2B
-            startups to design products that earn trust and drive results.
+            From FinTech and HealthTech to ecommerce and SaaS — we build digital
+            products for industries across India.
           </p>
         </div>
 
@@ -75,7 +82,7 @@ export default function SpecialitiesSection() {
                   : undefined
               }
             >
-              <div className="specialities-card-inner">
+              <Link href={item.href} className="specialities-card-inner block">
                 <div className="specialities-card-header">
                   <h3>{item.title}</h3>
                 </div>
@@ -84,14 +91,14 @@ export default function SpecialitiesSection() {
                   <div className="specialities-card-image-wrap">
                     <Image
                       src={item.image}
-                      alt={item.title}
+                      alt={`${item.title} digital solutions by Rise With Tech`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="specialities-card-image object-cover"
                     />
                   </div>
                 </div>
-              </div>
+              </Link>
             </article>
           ))}
         </div>

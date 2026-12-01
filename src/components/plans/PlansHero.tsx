@@ -1,4 +1,5 @@
 import AnimatedGridLines from "@/components/AnimatedGridLines";
+import StaggerWords from "@/components/StaggerWords";
 import { plansHero } from "@/data/plans";
 
 const headline = plansHero.headline.split(" ");
@@ -36,39 +37,27 @@ export default function PlansHero() {
           id="plans-hero-heading"
           className="mt-5 max-w-[820px] text-[clamp(2.35rem,5.2vw,3.65rem)] leading-[1.06] font-medium tracking-[-0.035em] text-foreground"
         >
-          {headline.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              className="hero-stagger-word mr-[0.28em] inline-block"
-              style={{ animationDelay: heroDelay(headlineStart + index) }}
-            >
-              {word}
-            </span>
-          ))}
+          <StaggerWords
+            words={headline}
+            startIndex={headlineStart}
+            delayFn={heroDelay}
+          />
         </h1>
 
         <p className="mt-6 max-w-[700px] text-[clamp(1rem,1.8vw,1.0625rem)] leading-[1.7] font-normal tracking-[0.005em] text-[#5a5a5a]">
-          {description.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              className="hero-stagger-word mr-[0.24em] inline-block"
-              style={{ animationDelay: heroDelay(descriptionStart + index) }}
-            >
-              {word}
-            </span>
-          ))}
+          <StaggerWords
+            words={description}
+            startIndex={descriptionStart}
+            delayFn={heroDelay}
+          />
         </p>
 
         <p className="mt-4 max-w-[640px] text-[clamp(0.95rem,1.5vw,1rem)] leading-[1.68] text-[#777]">
-          {subdescription.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              className="hero-stagger-word mr-[0.24em] inline-block"
-              style={{ animationDelay: heroDelay(subStart + index) }}
-            >
-              {word}
-            </span>
-          ))}
+          <StaggerWords
+            words={subdescription}
+            startIndex={subStart}
+            delayFn={heroDelay}
+          />
         </p>
       </div>
     </section>

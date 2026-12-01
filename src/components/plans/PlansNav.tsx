@@ -9,7 +9,7 @@ export default function PlansNav() {
 
   useEffect(() => {
     const sections = pricingCategories
-      .map((category) => document.getElementById(`plans-${category.id}`))
+      .map((category) => document.getElementById(category.id))
       .filter(Boolean) as HTMLElement[];
 
     if (!sections.length) return;
@@ -21,7 +21,7 @@ export default function PlansNav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id.replace("plans-", ""));
+          setActiveId(visible[0].target.id);
         }
       },
       {
@@ -57,7 +57,7 @@ export default function PlansNav() {
   }, [activeId]);
 
   const scrollToCategory = (id: string) => {
-    const section = document.getElementById(`plans-${id}`);
+    const section = document.getElementById(id);
     if (!section) return;
 
     const top = section.getBoundingClientRect().top + window.scrollY - 148;

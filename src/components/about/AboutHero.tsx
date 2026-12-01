@@ -1,11 +1,12 @@
 import AnimatedGridLines from "@/components/AnimatedGridLines";
+import StaggerWords from "@/components/StaggerWords";
 import Link from "next/link";
 
 const headline =
   "Building the Digital Backbone of Modern Businesses.".split(" ");
 
 const description =
-  "Rise With Tech helps businesses design, build, automate, and scale through websites, software, AI, branding, marketing, and enterprise technology—everything needed to grow in a digital-first world.".split(
+  "Rise With Tech is a Delhi-based digital technology company helping businesses across India design, build, automate, and scale with websites, software, AI, branding, and enterprise systems.".split(
     " ",
   );
 
@@ -39,32 +40,24 @@ export default function AboutHero() {
           id="about-hero-heading"
           className="mt-5 max-w-[780px] text-[clamp(2.35rem,5.2vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.035em] text-foreground"
         >
-          {headline.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              className="hero-stagger-word mr-[0.28em] inline-block"
-              style={{ animationDelay: heroDelay(headlineStart + index) }}
-            >
-              {word}
-            </span>
-          ))}
+          <StaggerWords
+            words={headline}
+            startIndex={headlineStart}
+            delayFn={heroDelay}
+          />
         </h1>
 
         <p className="mt-6 max-w-[640px] text-[clamp(1rem,1.8vw,1.0625rem)] leading-[1.7] font-normal tracking-[0.005em] text-[#5a5a5a]">
-          {description.map((word, index) => (
-            <span
-              key={`${word}-${index}`}
-              className="hero-stagger-word mr-[0.24em] inline-block"
-              style={{ animationDelay: heroDelay(descriptionStart + index) }}
-            >
-              {word}
-            </span>
-          ))}
+          <StaggerWords
+            words={description}
+            startIndex={descriptionStart}
+            delayFn={heroDelay}
+          />
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
           <Link
-            href="/#contact"
+            href="/contact"
             className="hero-stagger inline-flex h-[46px] items-center justify-center rounded-full bg-foreground px-6 text-[14px] font-medium tracking-[0.01em] text-background transition-opacity hover:opacity-85"
             style={{
               animationDelay: heroDelay(descriptionStart + description.length),
