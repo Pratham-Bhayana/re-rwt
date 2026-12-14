@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   LEAD_BUDGETS,
   LEAD_SERVICES,
@@ -47,6 +47,7 @@ export default function LeadForm({ variant = "full", selectedPlan = "", defaultS
   const [preferredTime, setPreferredTime] = useState("");
   const [botField, setBotField] = useState("");
   const renderedAt = useMemo(() => Date.now(), []);
+  const sending = useRef(false);
 
   useEffect(() => {
     track({ type: "form_view", meta: { variant } });
@@ -85,6 +86,8 @@ export default function LeadForm({ variant = "full", selectedPlan = "", defaultS
       return;
     }
     if (!validate(2)) return;
+    if (sending.current) return;
+    sending.current = true;
     setStatus("sending");
     const attr = captureAttribution();
     try {
@@ -115,6 +118,7 @@ export default function LeadForm({ variant = "full", selectedPlan = "", defaultS
       const json = (await res.json()) as { ok?: boolean; errors?: Record<string, string>; error?: string };
       if (!res.ok || !json.ok) {
         if (json.errors) setErrors(json.errors);
+        sending.current = false;
         setStatus("error");
         return;
       }
@@ -127,6 +131,7 @@ export default function LeadForm({ variant = "full", selectedPlan = "", defaultS
       fireLeadPixels();
       setStatus("sent");
     } catch {
+      sending.current = false;
       setStatus("error");
     }
   }

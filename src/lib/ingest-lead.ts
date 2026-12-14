@@ -139,21 +139,36 @@ export async function ingestLead(input: IngestInput) {
     });
   }
 
+  return {
+    lead,
+    duplicate: Boolean(duplicate),
+    assignee: assignee ? String(assignee._id) : null,
+    assigneeEmail: assignee?.email || "",
+    input: { ...input, phone, email },
+    score,
+  };
+}
+
+export async function followUpLead(result: Awaited<ReturnType<typeof ingestLead>>) {
+  const { lead, input, score, assignee, assigneeEmail } = result;
+  const email = input.email;
   const subject = `New lead: ${input.name} — ${input.services.join(", ") || "enquiry"} — ${input.budget || "budget n/a"}`;
-  const html = notifyTable({ ...input, phone, score });
+  const html = notifyTable({ ...input, score });
   const notifyTo = process.env.LEAD_NOTIFY_TO || "sale@risewithtech.com";
   const recipients = new Set<string>([notifyTo]);
-  if (assignee?.email) recipients.add(assignee.email);
+  if (assigneeEmail) recipients.add(assigneeEmail);
 
-  for (const to of recipients) {
-    await sendMail({
-      to,
-      subject,
-      html,
-      replyTo: email || undefined,
-      leadId: String(lead._id),
-    });
-  }
+  await Promise.all(
+    [...recipients].map((to) =>
+      sendMail({
+        to,
+        subject,
+        html,
+        replyTo: email || undefined,
+        leadId: String(lead._id),
+      }),
+    ),
+  );
 
   if (email) {
     const template = await EmailTemplate.findOne({ slug: "lead-auto-reply", active: true });
@@ -175,7 +190,7 @@ export async function ingestLead(input: IngestInput) {
     type: "new_lead",
     title: `New lead: ${input.name}`,
     link: `/admin/leads/${lead._id}`,
-    assignedTo: assignee ? String(assignee._id) : undefined,
+    assignedTo: assignee || undefined,
   });
 
   try {
@@ -183,8 +198,6 @@ export async function ingestLead(input: IngestInput) {
   } catch (error) {
     console.error("[sequence]", error);
   }
-
-  return { lead, duplicate: Boolean(duplicate), assignee: assignee ? String(assignee._id) : null };
 }
 
 export { formatInr, User };

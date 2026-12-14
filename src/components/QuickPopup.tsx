@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { fireLeadPixels, track } from "@/components/leads/track";
 import { QUICK_NEEDS } from "@/data/lead-form";
 import { captureAttribution } from "@/lib/attribution";
@@ -51,6 +51,7 @@ export default function QuickPopup() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [renderedAt] = useState(() => Date.now());
   const [trigger, setTrigger] = useState("time");
+  const sending = useRef(false);
 
   useEffect(() => {
     setOpen(false);
@@ -155,7 +156,8 @@ export default function QuickPopup() {
     if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) next.email = "Enter a valid email address.";
     setErrors(next);
     if (Object.keys(next).length) return;
-
+    if (sending.current) return;
+    sending.current = true;
     setStatus("sending");
     try {
       const res = await fetch("/api/public/leads", {
@@ -178,6 +180,7 @@ export default function QuickPopup() {
       const json = (await res.json()) as { ok?: boolean; errors?: Record<string, string> };
       if (!res.ok || !json.ok) {
         if (json.errors) setErrors(json.errors);
+        sending.current = false;
         setStatus("error");
         return;
       }
@@ -191,6 +194,7 @@ export default function QuickPopup() {
       fireLeadPixels();
       setStatus("sent");
     } catch {
+      sending.current = false;
       setStatus("error");
     }
   };

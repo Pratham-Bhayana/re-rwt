@@ -4,7 +4,7 @@ import { writeAudit } from "@/lib/audit";
 import { canMutateLeads } from "@/lib/permissions";
 import { clientIp } from "@/lib/rate-limit";
 import { buildLeadFilter } from "@/lib/leads-query";
-import { ingestLead } from "@/lib/ingest-lead";
+import { followUpLead, ingestLead } from "@/lib/ingest-lead";
 import { Lead } from "@/models/Lead";
 
 export async function GET(request: Request) {
@@ -53,6 +53,7 @@ export async function POST(request: Request) {
       source: "manual",
       utm: {},
     });
+    await followUpLead(result);
     await writeAudit({
       user: session.sub,
       action: "create",

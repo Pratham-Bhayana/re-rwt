@@ -170,10 +170,15 @@ export type RenderOptions = {
   preheader?: string;
   /** Set for marketing emails; shows an unsubscribe link in the footer. */
   unsubscribeUrl?: string;
+  /** Override logo URLs. Use cid: values when sending so inboxes can show the logo without remote images. */
+  logoSrc?: string;
+  iconSrc?: string;
 };
 
-export function renderEmail({ body, siteUrl, preheader = "", unsubscribeUrl }: RenderOptions) {
+export function renderEmail({ body, siteUrl, preheader = "", unsubscribeUrl, logoSrc, iconSrc }: RenderOptions) {
   const site = siteUrl.replace(/\/$/, "");
+  const headerLogo = logoSrc || `${site}/white-logo.png`;
+  const footerIcon = iconSrc || `${site}/logo-icon.png`;
   const year = new Date().getFullYear();
   return `<!doctype html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -210,7 +215,7 @@ export function renderEmail({ body, siteUrl, preheader = "", unsubscribeUrl }: R
       <!-- Header -->
       <tr><td class="rwt-head" bgcolor="${BRAND.ink}" style="background:${BRAND.ink};border-radius:20px 20px 0 0;padding:22px 32px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-          <td><a href="${site}" target="_blank"><img src="${site}/white-logo.png" alt="${BRAND.name}" height="32" style="display:block;height:32px;width:auto" /></a></td>
+          <td><a href="${site}" target="_blank"><img src="${headerLogo}" alt="${BRAND.name}" height="32" style="display:block;height:32px;width:auto" /></a></td>
           <td align="right" style="font-family:${FONT};font-size:12px;color:#a1a1aa">${BRAND.website}</td>
         </tr></table>
       </td></tr>
@@ -228,7 +233,7 @@ export function renderEmail({ body, siteUrl, preheader = "", unsubscribeUrl }: R
       </td></tr>
       <!-- Footer -->
       <tr><td class="rwt-foot" align="center" style="padding:26px 24px 8px">
-        <img src="${site}/logo-icon.png" alt="" width="32" height="32" style="display:block;margin:0 auto 10px;width:32px;height:32px" />
+        <img src="${footerIcon}" alt="" width="32" height="32" style="display:block;margin:0 auto 10px;width:32px;height:32px" />
         <p style="margin:0;font-family:${FONT};font-size:13px;font-weight:700;color:${BRAND.ink}">${BRAND.name}</p>
         <p style="margin:4px 0 0;font-family:${FONT};font-size:12px;line-height:1.6;color:${BRAND.muted}">${BRAND.tagline}</p>
         <p style="margin:12px 0 0;font-family:${FONT};font-size:12px;line-height:1.7;color:${BRAND.muted}">

@@ -138,8 +138,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       .then((r) => r.json())
       .then((json) => {
         if (json.ok) setMe(json.user);
+        else router.replace("/admin/login");
       })
-      .catch(() => undefined);
+      .catch(() => router.replace("/admin/login"));
     fetch("/api/admin/notifications?unread=1")
       .then((r) => r.json())
       .then((json) => {

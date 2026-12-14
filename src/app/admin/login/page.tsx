@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { Button, Input, Label } from "@/components/admin/ui";
 
@@ -15,6 +15,15 @@ function LoginForm() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/auth/me")
+      .then((r) => r.json())
+      .then((json) => {
+        if (json.ok) router.replace(params.get("next") || "/admin");
+      })
+      .catch(() => undefined);
+  }, [params, router]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

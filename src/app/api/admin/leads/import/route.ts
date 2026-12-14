@@ -1,7 +1,7 @@
 import { jsonError, jsonOk, publicError, readJson } from "@/lib/api";
 import { requireArea } from "@/lib/admin-guard";
 import { canMutateLeads } from "@/lib/permissions";
-import { ingestLead } from "@/lib/ingest-lead";
+import { followUpLead, ingestLead } from "@/lib/ingest-lead";
 import { Lead } from "@/models/Lead";
 
 export async function POST(request: Request) {
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
         duplicates += 1;
         continue;
       }
-      await ingestLead({
+      const result = await ingestLead({
         name,
         phone,
         whatsappOk: false,
@@ -43,6 +43,7 @@ export async function POST(request: Request) {
         source: "import",
         utm: {},
       });
+      await followUpLead(result);
       created += 1;
     }
     return jsonOk({ created, duplicates });

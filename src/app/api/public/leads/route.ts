@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { connectDb } from "@/lib/db";
-import { ingestLead } from "@/lib/ingest-lead";
+import { followUpLead, ingestLead } from "@/lib/ingest-lead";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { publicLeadSchema } from "@/lib/schemas";
+import { Lead } from "@/models/Lead";
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -54,6 +55,18 @@ export async function POST(request: Request) {
       data.variant === "quick"
         ? [data.need || data.services[0] || "Other"].filter(Boolean)
         : data.services;
+    const source = data.variant === "quick" ? "quick_popup" : "full_form";
+    const phone = data.phone.startsWith("+") ? data.phone : `+91${data.phone.replace(/\D/g, "").slice(-10)}`;
+    const recent = await Lead.findOne({
+      phone,
+      source,
+      createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) },
+    })
+      .sort({ createdAt: -1 })
+      .select("_id")
+      .lean();
+    if (recent) return NextResponse.json({ ok: true, id: String(recent._id), duplicate: true });
+
     const result = await ingestLead({
       name: data.fullName,
       phone: data.phone,
@@ -69,7 +82,7 @@ export async function POST(request: Request) {
       selectedPlan: data.selectedPlan,
       preferredDate: data.preferredDate,
       preferredTime: data.preferredTime,
-      source: data.variant === "quick" ? "quick_popup" : "full_form",
+      source,
       utm: {
         source: data.utm_source,
         medium: data.utm_medium,
@@ -82,6 +95,9 @@ export async function POST(request: Request) {
       referrer: data.referrer,
       ip,
       userAgent: request.headers.get("user-agent") || "",
+    });
+    after(() => {
+      void followUpLead(result).catch((error) => console.error("[public/leads follow-up]", error));
     });
     return NextResponse.json({ ok: true, id: String(result.lead._id) });
   } catch (error) {
