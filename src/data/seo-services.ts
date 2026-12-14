@@ -46,10 +46,10 @@ export const serviceSeoPages: ServiceSeo[] = [
   {
     slug: "website-design-development",
     serviceId: "websites",
-    title: "Website Design & Development Company in India | RWT",
+    title: "Website Design & Development Company in Delhi & India | RWT",
     description:
-      "Website design and development company in India. Custom, mobile-first business websites with CMS, SEO structure and lead capture. Delhi-based, pan-India delivery.",
-    h1: "Website Design & Development Company in India",
+      "Website design and development company in Delhi and India. Custom, mobile-first business websites with CMS, SEO structure and lead capture. Pan-India delivery.",
+    h1: "Website Design & Development Company in Delhi & India",
     intro: [
       "Rise With Tech designs and develops business websites for companies across India — from startups launching their first site to established brands rebuilding a full digital presence. We are based in Delhi and deliver nationwide through structured remote collaboration.",
       "For most Indian businesses the website is now the first sales conversation. Buyers check it on a phone, compare it with two or three competitors, and decide in seconds whether you look credible. Our job is to make that first impression fast, clear and trustworthy.",
@@ -168,10 +168,10 @@ export const serviceSeoPages: ServiceSeo[] = [
   {
     slug: "custom-software-development",
     serviceId: "software",
-    title: "Custom Software Development Company in India | RWT",
+    title: "Custom Software Development Company in Delhi & India | RWT",
     description:
-      "Custom software development company in India. Web apps, SaaS, portals, workflows and dashboards built for how your business actually operates.",
-    h1: "Custom Software Development Company in India",
+      "Custom software development company in Delhi and India. Web apps, SaaS, portals, workflows and dashboards built for how your business actually operates.",
+    h1: "Custom Software Development Company in Delhi & India",
     intro: [
       "Rise With Tech is a custom software development company in India that builds products and internal systems around real business workflows — not off-the-shelf compromises. We are Delhi-based and deliver across the country.",
       "Most businesses reach us after hitting the limits of spreadsheets, shared drives and generic tools. Work gets duplicated, data lives in five places, and nobody has a reliable view of what is happening. Custom software fixes this by fitting the tool to the process.",
@@ -1110,10 +1110,10 @@ export const serviceSeoPages: ServiceSeo[] = [
   {
     slug: "digital-marketing",
     serviceId: "marketing",
-    title: "Digital Marketing & SEO Company in India | RWT",
+    title: "Digital Marketing & SEO Company in Delhi & India | RWT",
     description:
-      "Digital marketing and SEO company in India. Content, creatives, landing pages and growth support for brands that need qualified demand.",
-    h1: "Digital Marketing & SEO Company in India",
+      "Digital marketing and SEO company in Delhi and India. Content, creatives, landing pages and growth support for brands that need qualified demand.",
+    h1: "Digital Marketing & SEO Company in Delhi & India",
     intro: [
       "Rise With Tech supports digital growth for Indian businesses through SEO-aware structure, performance creatives, campaign landing pages and content systems that feed real pipelines.",
       "We are Delhi-based and work pan-India. Our focus is commercial outcomes — visibility, qualified enquiries and conversion — rather than vanity metrics such as followers or impressions alone.",

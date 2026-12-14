@@ -17,10 +17,43 @@ export function organizationSchema() {
       addressRegion: ORGANIZATION.addressRegion,
       addressCountry: ORGANIZATION.addressCountry,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "India",
+    areaServed: [
+      { "@type": "City", name: "New Delhi" },
+      { "@type": "Country", name: "India" },
+    ],
+  };
+}
+
+export function localBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["ProfessionalService", "LocalBusiness"],
+    name: ORGANIZATION.name,
+    url: ORGANIZATION.url,
+    email: ORGANIZATION.email,
+    image: ORGANIZATION.logo,
+    logo: ORGANIZATION.logo,
+    description: ORGANIZATION.description,
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: ORGANIZATION.addressLocality,
+      addressRegion: ORGANIZATION.addressRegion,
+      addressCountry: ORGANIZATION.addressCountry,
     },
+    areaServed: [
+      { "@type": "City", name: "New Delhi" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      { "@type": "Country", name: "India" },
+    ],
+    knowsAbout: [
+      "Web development",
+      "Website design",
+      "SEO",
+      "Custom software",
+      "Mobile apps",
+      "AI automation",
+    ],
   };
 }
 

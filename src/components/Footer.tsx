@@ -9,6 +9,9 @@ const company = [
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/plans" },
   { label: "Contact", href: "/contact" },
+  { label: "Web development in Delhi", href: "/web-development-company-in-delhi" },
+  { label: "SEO company in Delhi", href: "/seo-company-in-delhi" },
+  { label: "Industry websites", href: "/services/websites" },
 ];
 
 function Col({ title, links }: { title: string; links: { label: string; href: string }[] }) {

@@ -43,21 +43,7 @@ export default function ServiceWebsiteTypes() {
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
-                  href={
-                    w.slug === "saas"
-                      ? "/services/websites/saas"
-                      : w.slug === "education"
-                        ? "/services/websites/education"
-                        : w.slug === "startup"
-                          ? "/services/websites/startup"
-                          : w.slug === "travel"
-                            ? "/services/websites/travel"
-                            : w.slug === "ecommerce"
-                              ? "/services/websites/ecommerce"
-                              : w.slug === "healthcare"
-                                ? "/services/websites/healthcare"
-                                : `/contact?topic=${encodeURIComponent(w.title)}`
-                  }
+                  href={`/services/websites/${w.slug}`}
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold tracking-[-0.01em] text-[#ff5a3c] transition-colors hover:text-[#0a0a0c]"
                 >
                   {w.cta}

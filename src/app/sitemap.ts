@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { allPlanSlugs } from "@/data/seo-plans";
+import { remainingWebsiteSlugs } from "@/data/seo-remaining-websites";
 import { allServiceSlugs } from "@/data/seo-services";
 import { SITE_URL } from "@/lib/seo/site";
 
@@ -12,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/plans",
     "/contact",
+    "/services/websites",
+    "/web-development-company-in-delhi",
+    "/seo-company-in-delhi",
+    "/software-development-company-in-delhi",
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
@@ -63,6 +68,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.85,
     },
+    ...remainingWebsiteSlugs.map((slug) => ({
+      url: `${SITE_URL}/services/websites/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
   ];
 
   const plans = allPlanSlugs().map((slug) => ({

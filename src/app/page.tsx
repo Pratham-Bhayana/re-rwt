@@ -6,6 +6,7 @@ import Hero from "@/components/lp/Hero";
 import Pricing from "@/components/lp/Pricing";
 import Process from "@/components/lp/Process";
 import Sectors from "@/components/lp/Sectors";
+import SeoLinks from "@/components/lp/SeoLinks";
 import Services from "@/components/lp/Services";
 import Story from "@/components/lp/Story";
 import JsonLd from "@/components/seo/JsonLd";
@@ -14,9 +15,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Web, Software & AI Development Company in India | RWT",
+  title: "Web Development Company in Delhi | Software & AI | RWT",
   description:
-    "Websites, custom software, mobile apps, AI automation, ERP and digital marketing for businesses across India. Delhi-based, one team end to end.",
+    "Web development company in Delhi for websites, custom software, mobile apps, AI automation, ERP and SEO. Serving Delhi NCR and businesses across India.",
   path: "/",
 });
 
@@ -33,6 +34,7 @@ export default function Home() {
         <Services />
         <Process />
         <Sectors />
+        <SeoLinks />
         <Pricing />
         <Faq />
         <Cta />
