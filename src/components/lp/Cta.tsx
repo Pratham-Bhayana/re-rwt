@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import LeadForm from "@/components/leads/LeadForm";
 import Ico from "./Ico";
 import { getGsapAsync } from "./gsap";
 
@@ -63,7 +64,10 @@ export default function Cta() {
               Book a free call
               <Ico name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
             </Link>
-            <a href="mailto:sales@risewithtech.com" className="lp-btn lp-btn-ghost-dark">sales@risewithtech.com</a>
+            <a href="mailto:sale@risewithtech.com" className="lp-btn lp-btn-ghost-dark">sale@risewithtech.com</a>
+          </div>
+          <div className="mx-auto mt-10 max-w-lg text-left">
+            <LeadForm variant="compact" />
           </div>
         </div>
       </div>

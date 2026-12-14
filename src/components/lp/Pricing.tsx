@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StartProjectButton from "@/components/leads/StartProjectButton";
 import Ico from "./Ico";
 import { PLANS } from "./data";
 
@@ -46,13 +47,14 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={`/plans/${plan.id}`}
+                <StartProjectButton
+                  plan={plan.name}
+                  services={["Website"]}
                   className={`lp-btn relative mt-7 w-full ${hot ? "bg-white text-[#0a0a0c] hover:bg-[#f4f4f5]" : "lp-btn-dark"}`}
                 >
                   Choose {plan.name.split(" ")[0]}
                   <span className="sr-only"> — {plan.name}</span>
-                </Link>
+                </StartProjectButton>
               </article>
             );
           })}

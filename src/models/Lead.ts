@@ -1,0 +1,60 @@
+import mongoose, { Schema, type InferSchemaType, type Model } from "mongoose";
+import { LEAD_SOURCES, LEAD_STAGES } from "@/lib/constants";
+
+const utmSchema = new Schema(
+  {
+    source: String,
+    medium: String,
+    campaign: String,
+    term: String,
+    content: String,
+  },
+  { _id: false },
+);
+
+const leadSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    phone: { type: String, required: true, trim: true },
+    whatsappOk: { type: Boolean, default: false },
+    email: { type: String, default: "", lowercase: true, trim: true },
+    company: { type: String, default: "" },
+    services: { type: [String], default: [] },
+    budget: { type: String, default: "" },
+    timeline: { type: String, default: "" },
+    details: { type: String, default: "" },
+    heardFrom: { type: String, default: "" },
+    consent: { type: Boolean, default: false },
+    selectedPlan: { type: String, default: "" },
+    preferredDate: { type: String, default: "" },
+    preferredTime: { type: String, default: "" },
+    source: { type: String, enum: LEAD_SOURCES, default: "full_form" },
+    stage: { type: String, enum: LEAD_STAGES, default: "new" },
+    lostReason: { type: String, default: "" },
+    score: { type: Number, default: 0 },
+    tags: { type: [String], default: [] },
+    assignedTo: { type: Schema.Types.ObjectId, ref: "User" },
+    utm: { type: utmSchema, default: {} },
+    landingPage: String,
+    pageUrl: String,
+    referrer: String,
+    ip: String,
+    userAgent: String,
+    nextFollowUpAt: Date,
+    lastContactedAt: Date,
+    convertedClient: { type: Schema.Types.ObjectId, ref: "Client" },
+    isDuplicateOf: { type: Schema.Types.ObjectId, ref: "Lead" },
+  },
+  { timestamps: true },
+);
+
+leadSchema.index({ stage: 1, createdAt: -1 });
+leadSchema.index({ assignedTo: 1, createdAt: -1 });
+leadSchema.index({ email: 1 });
+leadSchema.index({ phone: 1 });
+leadSchema.index({ score: -1 });
+leadSchema.index({ nextFollowUpAt: 1 });
+leadSchema.index({ "utm.campaign": 1 });
+
+export type LeadDoc = InferSchemaType<typeof leadSchema> & { _id: mongoose.Types.ObjectId };
+export const Lead: Model<LeadDoc> = mongoose.models.Lead || mongoose.model("Lead", leadSchema);

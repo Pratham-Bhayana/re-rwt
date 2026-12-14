@@ -6814,3 +6814,29 @@ html {
 
 }
 /* r 1796062270 */
+
+
+/* Admin panel — use the site's Geist typeface everywhere (incl. form controls & portals inside the tree). */
+.rwt-admin,
+.rwt-admin input,
+.rwt-admin select,
+.rwt-admin textarea,
+.rwt-admin button {
+  font-family: var(--font-geist), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+.rwt-admin {
+  /* Never let one wide element widen the whole page on phones. */
+  overflow-x: clip;
+  max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
+}
+.rwt-admin .font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping {
+    animation: none;
+  }
+}

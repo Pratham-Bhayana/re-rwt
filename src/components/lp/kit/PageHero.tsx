@@ -11,6 +11,7 @@ export default function PageHero({
   aside,
   center = false,
   asideFill = false,
+  asideAlign = "center",
 }: {
   crumbs?: Crumb[];
   eyebrow: ReactNode;
@@ -21,6 +22,7 @@ export default function PageHero({
   center?: boolean;
   /** Right visual fills the hero half (full height/width of that column). */
   asideFill?: boolean;
+  asideAlign?: "center" | "start";
 }) {
   const split = Boolean(aside && asideFill);
 
@@ -65,7 +67,7 @@ export default function PageHero({
   return (
     <section className="relative overflow-hidden bg-[#f7f7f8] pt-[104px] pb-16 md:pt-[128px] md:pb-24">
       <div
-        className={`lp-wrap relative grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center" : "items-center"} ${center ? "text-center" : ""}`}
+        className={`lp-wrap relative grid gap-12 ${aside ? `lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] ${asideAlign === "start" ? "lg:items-start" : "lg:items-center"}` : "items-center"} ${center ? "text-center" : ""}`}
       >
         <div className={`flex flex-col justify-center ${center ? "mx-auto max-w-[760px]" : "max-w-[640px]"}`}>
           {crumbs ? (

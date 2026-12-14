@@ -44,8 +44,8 @@ export default function Footer() {
             <p className="mt-5 max-w-[300px] text-[13px] leading-relaxed text-white/55">
               Delhi-based web, software, AI, ERP and digital marketing company serving businesses across India.
             </p>
-            <a href="mailto:sales@risewithtech.com" className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-white">
-              sales@risewithtech.com
+            <a href="mailto:sale@risewithtech.com" className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-white">
+              sale@risewithtech.com
               <Ico name="arrowUpRight" className="h-3.5 w-3.5 text-[#ff8a6b]" strokeWidth={2} />
             </a>
           </div>

@@ -496,7 +496,11 @@ export default function SaasWebsiteLanding() {
                 <p className="mb-2 font-semibold text-white">Contact</p>
                 <ul className="space-y-1.5">
                   <li><Link href="/contact" className="hover:text-white">Book a call</Link></li>
-                  <li><Link href="/contact" className="hover:text-white">Start a project</Link></li>
+                  <li>
+                    <button type="button" className="hover:text-white" data-track="start-project" onClick={() => window.dispatchEvent(new CustomEvent("rwt:open-lead"))}>
+                      Start a project
+                    </button>
+                  </li>
                 </ul>
               </div>
             </div>

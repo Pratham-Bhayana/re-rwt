@@ -1,7 +1,7 @@
 export const SITE_URL = "https://risewithtech.com";
 export const SITE_NAME = "Rise With Tech";
 export const SITE_SHORT = "RWT";
-export const SITE_EMAIL = "sales@risewithtech.com";
+export const SITE_EMAIL = "sale@risewithtech.com";
 export const SITE_LOCALE = "en_IN";
 
 export const ORGANIZATION = {

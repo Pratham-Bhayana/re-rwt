@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Ico from "../Ico";
 import { FAQS } from "../data";
 import FaqList from "../kit/FaqList";
@@ -24,8 +25,8 @@ export default function ContactView() {
         lead={
           <p>
             Delhi-based digital technology company serving clients across India. Email{" "}
-            <a href="mailto:sales@risewithtech.com" className="font-medium text-[#0a0a0c] underline decoration-[#ffb19c] underline-offset-4">
-              sales@risewithtech.com
+            <a href="mailto:sale@risewithtech.com" className="font-medium text-[#0a0a0c] underline decoration-[#ffb19c] underline-offset-4">
+              sale@risewithtech.com
             </a>{" "}
             or use the form below to book a free consultation (we work in IST).
           </p>
@@ -33,7 +34,7 @@ export default function ContactView() {
         actions={
           <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
             {[
-              { k: "Email", v: "sales@risewithtech.com", href: "mailto:sales@risewithtech.com", icon: "mail" as const },
+              { k: "Email", v: "sale@risewithtech.com", href: "mailto:sale@risewithtech.com", icon: "mail" as const },
               { k: "Based in", v: "New Delhi, India", icon: "building" as const },
               { k: "Time zone", v: "IST, clients across India", icon: "web" as const },
               { k: "Consultation", v: "Free 30-minute call", icon: "bolt" as const },
@@ -57,7 +58,12 @@ export default function ContactView() {
             })}
           </div>
         }
-        aside={<ContactForm />}
+        asideAlign="start"
+        aside={
+          <Suspense fallback={<div className="lp-card min-h-[420px] p-6" />}>
+            <ContactForm />
+          </Suspense>
+        }
       />
 
       <section className="pb-24 md:pb-28" aria-labelledby="next-heading">

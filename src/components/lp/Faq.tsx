@@ -17,7 +17,7 @@ export default function Faq() {
           <p className="lp-body mt-4 text-[#71717a]">Can&apos;t find what you need? Talk to the team directly.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link href="/contact" className="lp-btn lp-btn-dark">Book a call</Link>
-            <a href="mailto:sales@risewithtech.com" className="lp-btn lp-btn-light">Email us</a>
+            <a href="mailto:sale@risewithtech.com" className="lp-btn lp-btn-light">Email us</a>
           </div>
         </div>
 

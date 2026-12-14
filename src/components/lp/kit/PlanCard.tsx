@@ -7,6 +7,7 @@ export default function PlanCard({ plan, maxFeatures = 6, headingLevel = "h3" }:
   const H = headingLevel;
   return (
     <article
+      data-plan-card
       data-reveal
       className={`relative flex h-full flex-col rounded-[20px] p-6 ${hot ? "beam bg-[#0a0a0c] text-white shadow-[0_40px_80px_-30px_rgba(255,90,60,0.45)]" : "lp-card"}`}
     >

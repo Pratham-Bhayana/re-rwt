@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import Footer from "@/components/Footer";
+import PublicChrome from "@/components/PublicChrome";
 import JsonLd from "@/components/seo/JsonLd";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
@@ -38,9 +38,12 @@ export const metadata: Metadata = {
     "Web development company in Delhi for websites, custom software, mobile apps, AI automation, ERP and SEO. Serving Delhi NCR and businesses across India.",
   applicationName: SITE_NAME,
   icons: {
-    icon: [{ url: "/logo-icon.png", type: "image/png" }],
-    apple: [{ url: "/logo-icon.png", type: "image/png" }],
-    shortcut: "/logo-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
   openGraph: {
     title: "Web Development Company in Delhi | Software & AI | RWT",
@@ -69,11 +72,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={`${plusJakarta.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${plusJakarta.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <JsonLd data={[organizationSchema(), localBusinessSchema(), websiteSchema()]} />
-        {children}
-        <Footer />
+        <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
   );

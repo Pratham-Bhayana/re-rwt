@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  serverExternalPackages: ["mongoose", "bcryptjs", "jsonwebtoken", "nodemailer", "web-push", "@react-pdf/renderer"],
   images: {
     remotePatterns: [
       {

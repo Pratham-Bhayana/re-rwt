@@ -70,8 +70,8 @@ export default function FaqSection() {
             <p className="faq-contact-email-label">
               If you prefer email communication
             </p>
-            <a href="mailto:sales@risewithtech.com" className="faq-contact-email">
-              sales@risewithtech.com
+            <a href="mailto:sale@risewithtech.com" className="faq-contact-email">
+              sale@risewithtech.com
             </a>
           </aside>
 

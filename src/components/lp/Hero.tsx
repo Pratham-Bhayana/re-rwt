@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
+import StartProjectButton from "@/components/leads/StartProjectButton";
 import Ico from "./Ico";
 import { getGsapAsync } from "./gsap";
 
@@ -165,10 +165,10 @@ export default function Hero() {
             data-h-in
             className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
           >
-            <Link href="/contact" className="lp-btn lp-btn-dark">
+            <StartProjectButton className="lp-btn lp-btn-dark">
               Start a project
               <Ico name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
-            </Link>
+            </StartProjectButton>
             <a href="#services" className="lp-btn lp-btn-light">
               Explore services
             </a>
