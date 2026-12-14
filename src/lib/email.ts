@@ -1,5 +1,5 @@
 import { join } from "path";
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 import { connectDb } from "@/lib/db";
 import { escapeHtml } from "@/lib/format";
 import { siteUrl, signUnsubscribe } from "@/lib/tokens";
@@ -29,7 +29,7 @@ function smtpConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS && process.env.EMAIL_FROM);
 }
 
-let cachedTransport: nodemailer.Transporter | null = null;
+let cachedTransport: Transporter | null = null;
 
 function transporter() {
   if (cachedTransport) return cachedTransport;

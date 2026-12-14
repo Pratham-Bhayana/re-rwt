@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: "Admin | Rise With Tech",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
   manifest: "/rwt-admin.webmanifest",
   appleWebApp: { capable: true, title: "RWT Admin", statusBarStyle: "default" },
 };
