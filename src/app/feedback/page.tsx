@@ -6,6 +6,21 @@ export const metadata: Metadata = {
   title: "Share your feedback | Rise With Tech",
   description: "Tell us how we did. Your feedback helps Rise With Tech improve every project.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/feedback" },
+  openGraph: {
+    type: "website",
+    url: "/feedback",
+    siteName: "Rise With Tech",
+    title: "Share your feedback | Rise With Tech",
+    description: "Tell us how we did. It takes under a minute.",
+    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "Rise With Tech" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Share your feedback | Rise With Tech",
+    description: "Tell us how we did. It takes under a minute.",
+    images: ["/og-default.png"],
+  },
 };
 
 export default function FeedbackPage() {
