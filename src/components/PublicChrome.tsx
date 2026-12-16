@@ -13,6 +13,7 @@ function hideChrome(path: string) {
     path.startsWith("/admin") ||
     path.startsWith("/p/") ||
     path.startsWith("/i/") ||
+    path.startsWith("/feedback") ||
     path.startsWith("/unsubscribe")
   );
 }

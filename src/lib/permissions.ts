@@ -11,6 +11,7 @@ export type Area =
   | "sequences"
   | "campaigns"
   | "analytics"
+  | "feedback"
   | "team"
   | "audit";
 
@@ -25,6 +26,7 @@ const ACCESS: Record<Area, Role[]> = {
   sequences: ["admin", "marketing"],
   campaigns: ["admin", "marketing"],
   analytics: ["admin", "marketing"],
+  feedback: ["admin", "sales", "marketing"],
   team: ["admin"],
   audit: ["admin"],
 };
