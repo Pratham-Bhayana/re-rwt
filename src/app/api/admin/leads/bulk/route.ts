@@ -5,6 +5,7 @@ import { canDeleteLeads, canMutateLeads } from "@/lib/permissions";
 import { clientIp } from "@/lib/rate-limit";
 import { SequenceEnrollment } from "@/models/SequenceEnrollment";
 import { Lead } from "@/models/Lead";
+import { deleteLeads } from "@/lib/lead-delete";
 
 export async function POST(request: Request) {
   try {
@@ -31,7 +32,9 @@ export async function POST(request: Request) {
       }
     } else if (action === "delete") {
       if (!canDeleteLeads(session.role)) return jsonError("You do not have access.", 403);
-      await Lead.deleteMany({ _id: { $in: ids } });
+      const deleted = await deleteLeads(ids);
+      await writeAudit({ user: session.sub, action: "bulk_delete", entity: "Lead", diff: { deleted }, ip: clientIp(request) });
+      return jsonOk({ deleted: deleted.length });
     } else {
       return jsonError("Unknown action.");
     }

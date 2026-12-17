@@ -10,6 +10,7 @@ import { Activity } from "@/models/Activity";
 import { Lead } from "@/models/Lead";
 import { SequenceEnrollment } from "@/models/SequenceEnrollment";
 import { Task } from "@/models/Task";
+import { deleteLeads } from "@/lib/lead-delete";
 
 async function loadLead(id: string, role: "admin" | "sales" | "marketing", userId: string) {
   const lead = await Lead.findOne({ _id: id, ...leadVisibility(role, userId) })
@@ -110,12 +111,14 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
     const { session } = await requireArea("leads");
     if (!canDeleteLeads(session.role)) return jsonError("You do not have access.", 403);
     const { id } = await ctx.params;
-    await Lead.findByIdAndDelete(id);
+    const deleted = await deleteLeads([id]);
+    if (!deleted.length) return jsonError("Lead not found.", 404);
     await writeAudit({
       user: session.sub,
       action: "delete",
       entity: "Lead",
       entityId: id,
+      diff: { deleted },
       ip: clientIp(request),
     });
     return jsonOk({});

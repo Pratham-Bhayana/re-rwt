@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCIVYT — Medical news, reviewed by doctors</title>
+<meta name="claude:search" content="A design preview for SCIVYT, a medical news and health magazine website. Readers browse doctor-reviewed stories, topics and research briefs in a soft blue, rounded, modern layout with animated photo columns. Similar to a premium health news portal or telehealth brand site.">
+<meta name="description" content="SCIVYT is a medical news and health magazine. Research, clinical news and everyday health, reviewed by doctors.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5B7DB8">
+<link rel="preload" href="fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
+<script src="expiry.js"></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--blue:#5B7DB8;--blue-2:#7B9BD2;--blue-d:#3F5F98;--page:#EEF1F6;--card:#F4F6F9;--ok:#22C55E}
+body{background:var(--page);font-weight:400}
+h1,h2,h3,h4{font-family:var(--sans)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 12px}
+@media(min-width:768px){.wrap{padding:0 20px}}
+
+/* USP marquee */
+.usp{overflow:hidden;color:#4B5568;font-size:14px;height:46px;display:flex;align-items:center}
+.usp-track{display:flex;gap:56px;white-space:nowrap;animation:marq 38s linear infinite;padding-left:24px}
+.usp-track span{display:inline-flex;align-items:center;gap:10px}
+.usp-track svg{width:18px;height:18px;stroke:#7B8597;fill:none;stroke-width:1.7}
+.usp-track b{font-weight:500;color:#1E2533}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sheet */
+.sheet{background:#fff;border-radius:28px 28px 0 0;min-height:100vh;box-shadow:0 -1px 0 rgba(14,20,32,.04)}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-radius:28px 28px 0 0;transition:box-shadow .3s}
+.hdr.scrolled{box-shadow:0 8px 30px -12px rgba(14,20,32,.18);border-radius:0}
+.hbar{display:flex;align-items:center;gap:16px;height:72px;padding:0 20px}
+@media(min-width:1024px){.hbar{height:84px;padding:0 36px}}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:36px;height:36px;border-radius:11px;background:#0E1420;display:grid;place-items:center;flex:none}
+.mark svg{width:22px;height:22px}
+.word{font-weight:600;font-size:21px;letter-spacing:.32em}
+.menu{display:none;gap:30px;margin:0 auto;font-size:15.5px;color:#1E2533}
+.menu a{display:inline-flex;align-items:center;gap:4px;position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
+.menu a:hover::after{transform:scaleX(1)}
+.right{display:flex;align-items:center;gap:10px;margin-left:auto}
+@media(min-width:1024px){.menu{display:flex}.right{margin-left:0}}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid #DDE2EA;font-weight:500;font-size:15px;transition:border-color .2s,background .2s}
+.ghost:hover{border-color:var(--blue);background:var(--brand-50)}
+.ghost svg,.dark svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}
+.ghost:hover svg,.dark:hover svg{transform:translateX(3px)}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#5D6779}
+.ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7}
+.hide-s{display:none}@media(min-width:640px){.hide-s{display:inline-flex}}
+.only-s{display:grid}@media(min-width:1024px){.only-s{display:none}}
+
+/* hero */
+.hero{margin:6px 12px 0;border-radius:28px;background:linear-gradient(160deg,#86A4D6 0%,#6A8BC4 45%,#5574AE 100%);position:relative;overflow:hidden;color:#fff;display:grid}
+@media(min-width:1024px){.hero{margin:6px 24px 0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:740px}}
+.hero::before{content:"";position:absolute;left:-10%;right:30%;top:48%;height:520px;border-radius:50%;background:rgba(255,255,255,.07);transform:rotate(-6deg)}
+.hero-copy{position:relative;padding:40px 24px 36px;display:flex;flex-direction:column;justify-content:center}
+@media(min-width:1024px){.hero-copy{padding:56px 56px}}
+.live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1E2533;font-size:14px;font-weight:500;border-radius:999px;padding:7px 14px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.eyebrow{margin:32px 0 10px;font-size:15px;color:rgba(255,255,255,.85)}
+.hero h1{font-weight:500;font-size:clamp(2.4rem,6.2vw,4.4rem);line-height:1.04;letter-spacing:-.03em;margin:0}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p.lead{max-width:560px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.9);margin:22px 0 0;font-weight:300}
+.ticks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;font-size:16px;font-weight:300}
+.ticks li{display:flex;align-items:center;gap:12px}
+.ticks svg{width:22px;height:22px;flex:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.dark{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:#0E1420;color:#fff;font-weight:500;font-size:16px;transition:transform .2s,box-shadow .2s}
+.dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(14,20,32,.6)}
+.glass{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:500;backdrop-filter:blur(6px)}
+.glass:hover{background:rgba(255,255,255,.26)}
+.rating{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:14px;color:rgba(255,255,255,.85)}
+.faces{display:flex}
+.faces img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #7392C9;margin-left:-10px}
+.faces img:first-child{margin-left:0}
+.rating b{color:#fff;font-weight:600}
+.sample{font-size:12px;color:rgba(255,255,255,.65);margin-top:14px}
+
+/* mosaic */
+.mosaic{position:relative;height:440px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+@media(min-width:1024px){.mwrap{position:relative}.mosaic{position:absolute;inset:0;height:auto;padding:0 12px 0 0}}
+.col{display:flex;flex-direction:column;gap:12px;animation:colUp 46s linear infinite}
+.col.dn{animation-name:colDn;animation-duration:52s}
+.mosaic:hover .col{animation-play-state:paused}
+@keyframes colUp{to{transform:translateY(-50%)}}
+@keyframes colDn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.tile{position:relative;border-radius:20px;overflow:hidden;flex:none;background:#4E6CA3}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tile:hover img{transform:scale(1.06)}
+.tile.t1{height:300px}.tile.t2{height:230px}.tile.t3{height:340px}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,16,28,.72))}
+.tile .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.tile .n{font-size:clamp(2rem,3.4vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.tile .t{font-size:15px;line-height:1.35;margin-top:8px;font-weight:400}
+.tile mark{background:linear-gradient(transparent 58%,rgba(123,155,210,.9) 58%);color:#fff;padding:0 2px}
+
+/* sections */
+.sec{padding:72px 24px 0}
+@media(min-width:1024px){.sec{padding:110px 48px 0}}
+.inner{max-width:1240px;margin:0 auto}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.shead h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:500;line-height:1.06;letter-spacing:-.03em;margin:0}
+.shead h2 span,.two span{color:var(--blue)}
+.shead p{margin:10px 0 0;color:var(--mute);font-size:16.5px;max-width:520px;font-weight:300}
+
+/* bento */
+.bento{display:grid;gap:14px}
+@media(min-width:900px){.bento{grid-template-columns:repeat(12,1fr)}.b1{grid-column:span 7}.b2{grid-column:span 5}.b3{grid-column:span 5}.b4{grid-column:span 7}}
+.bx{position:relative;background:var(--card);border-radius:26px;padding:28px;min-height:320px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.bx:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(40,60,100,.28)}
+@media(min-width:1024px){.bx{padding:40px;min-height:430px}}
+.two{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:400;line-height:1.12;letter-spacing:-.02em;margin:0;position:relative;z-index:1}
+.bx p{color:#5D6779;font-size:15.5px;margin:14px 0 0;max-width:420px;font-weight:300;position:relative;z-index:1}
+.b1 .art{position:absolute;right:-40px;top:-40px;width:50%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,60,100,.5);transition:transform .6s}
+.b1:hover .art{transform:rotate(-4deg) scale(1.03)}
+.b1 .art img{width:100%;height:100%;object-fit:cover}
+.pillx{position:absolute;border-radius:999px;background:linear-gradient(145deg,#9DB6E2,#5B7DB8);box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),0 20px 30px -16px rgba(40,60,100,.5);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.b1 .p1{width:70px;height:28px;right:52%;top:44px;transform:rotate(-24deg)}
+.b1 .p2{width:44px;height:44px;right:8%;top:58%;animation-delay:-2s}
+.docs{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:center;align-items:center}
+.docs .d{border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 14px 28px -14px rgba(40,60,100,.45);position:relative}
+.docs .d img{width:100%;height:100%;object-fit:cover}
+.docs .s{width:84px;height:84px;margin:0 -10px}
+.docs .l{width:124px;height:124px;z-index:1}
+.docs .on{position:absolute;right:8px;bottom:8px;width:18px;height:18px;border-radius:50%;background:var(--ok);border:3px solid #fff;z-index:2}
+.ticker{position:absolute;left:28px;right:28px;top:28px;height:166px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.b3{min-height:400px}
+@media(min-width:1024px){.ticker{left:40px;right:40px}}
+.tk{display:flex;flex-direction:column;gap:10px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tk div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;box-shadow:0 1px 2px rgba(14,20,32,.04)}
+.tk time{flex:none;font-size:12px;font-weight:500;color:var(--blue);background:var(--brand-50);border-radius:999px;padding:3px 9px}
+.tk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b4 .phone{position:absolute;right:28px;top:28px;width:200px;height:400px;border-radius:34px;background:#0E1420;padding:9px;box-shadow:0 40px 60px -30px rgba(14,20,32,.6);transform:rotate(8deg);animation:float2 7s ease-in-out infinite}
+@keyframes float2{50%{transform:rotate(6deg) translateY(-10px)}}
+.screen{width:100%;height:100%;border-radius:26px;background:#fff;overflow:hidden;font-size:10px;color:#1E2533}
+.screen .top{background:var(--blue);color:#fff;padding:22px 14px 14px}
+.screen .top b{font-size:14px;font-weight:500;display:block}
+.screen .it{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #EEF1F5}
+.screen .it img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.screen .it span{line-height:1.3}
+@media(max-width:899px){.b4{min-height:420px;justify-content:flex-end}.b4 .phone{width:160px;height:320px;right:20px;top:20px}.b4 .two,.b4 p{max-width:55%}}
+@media(max-width:520px){.b4 .two,.b4 p{max-width:100%}.b4{padding-top:300px}.b4 .phone{left:50%;right:auto;margin-left:-80px;top:-24px}}
+
+@media(min-width:900px){.b1 .two,.b1 p,.b4 .two,.b4 p{max-width:52%}}
+@media(max-width:899px){.b1{padding-top:230px}.b1 .art{width:240px;right:-30px;top:-30px}.b2{padding-top:190px}.b3{padding-top:210px}}
+/* topics */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:44px;padding:0 18px;border-radius:999px;border:1px solid #DDE2EA;background:#fff;font:inherit;font-size:15px;color:#3A4456;transition:all .2s}
+.tab:hover{border-color:var(--blue)}
+.tab.on{background:#0E1420;border-color:#0E1420;color:#fff}
+.stories{display:grid;gap:18px;margin-top:26px}
+@media(min-width:640px){.stories{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.stories{grid-template-columns:repeat(3,1fr)}}
+.st{display:block;transition:opacity .35s,transform .35s}
+.st.out{opacity:0;transform:scale(.96)}
+.st.gone{display:none}
+.st .im{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.st .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.st:hover .im img{transform:scale(1.05)}
+.st .chip2{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.st .rd{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:translateY(8px);opacity:0;transition:all .3s}
+.st .rd svg{width:18px;height:18px;stroke:#0E1420;fill:none;stroke-width:2}
+.st:hover .rd{opacity:1;transform:none}
+.st h3{font-size:1.32rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin:16px 0 6px}
+.st .mt{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.st .mt i{width:3px;height:3px;border-radius:50%;background:currentColor}
+
+@media(max-width:639px){
+  .st:not(:first-child){display:grid;grid-template-columns:1fr 96px;gap:0 14px;align-items:start;padding-top:16px;border-top:1px solid #E8ECF2}
+  .st:not(:first-child) .im{grid-column:2;grid-row:1/span 2;aspect-ratio:1;border-radius:16px}
+  .st:not(:first-child) .chip2,.st:not(:first-child) .rd{display:none}
+  .st:not(:first-child) h3{grid-column:1;grid-row:1;font-size:1.08rem;margin:0 0 6px}
+  .st:not(:first-child) .mt{grid-column:1;grid-row:2}
+  .st.gone{display:none!important}
+  .stories{gap:16px}
+}
+/* research */
+.rs{display:grid;gap:14px}
+@media(min-width:1024px){.rs{grid-template-columns:1.05fr 1fr}}
+.rs-big{position:relative;border-radius:26px;overflow:hidden;min-height:420px;color:#fff;display:flex;align-items:flex-end}
+.rs-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rs-big:hover img{transform:scale(1.04)}
+.rs-big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,32,0) 30%,rgba(14,20,32,.8))}
+.rs-big .c{position:relative;z-index:1;padding:32px}
+.rs-big .c span{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:13px}
+.rs-big h3{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:14px 0 0;max-width:520px}
+.rs-list{background:var(--card);border-radius:26px;padding:12px 28px}
+.rs-item{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid #E2E7EF}
+.rs-item:last-child{border-bottom:0}
+.rs-item .k{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--blue)}
+.rs-item .k svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7}
+.rs-item h4{font-size:1.08rem;font-weight:500;margin:0;line-height:1.3}
+.rs-item small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.rs-item .go{width:40px;height:40px;border-radius:50%;border:1px solid #D6DCE6;display:grid;place-items:center;transition:all .25s}
+.rs-item .go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.rs-item:hover .go{background:#0E1420;color:#fff;border-color:#0E1420}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stt{background:var(--card);border-radius:24px;padding:28px}
+.stt .v{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:500;letter-spacing:-.03em;color:var(--blue);line-height:1}
+.stt .l{color:#4B5568;margin-top:10px;font-size:15px}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media(min-width:900px){.board{grid-template-columns:repeat(4,1fr)}}
+.dr{border:1px solid #E4E8EF;border-radius:24px;padding:24px;transition:border-color .25s,transform .25s}
+.dr:hover{border-color:var(--blue);transform:translateY(-3px)}
+.dr .av{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-weight:600;font-size:18px;color:var(--blue-d);background:var(--brand-50)}
+.dr h4{margin:16px 0 2px;font-size:16.5px;font-weight:500}
+.dr .sp{font-size:14px;color:var(--blue)}
+.dr p{font-size:14px;color:var(--mute);margin:10px 0 0;font-weight:300}
+
+/* newsletter */
+.nl{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(150deg,#86A4D6,#5574AE);color:#fff;padding:48px 24px;text-align:center}
+@media(min-width:1024px){.nl{padding:80px 48px}}
+.nl h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0 auto;max-width:760px;position:relative}
+.nl p{color:rgba(255,255,255,.88);max-width:520px;margin:16px auto 0;font-weight:300;font-size:17px;position:relative}
+.nl form{position:relative;display:flex;flex-direction:column;gap:10px;max-width:520px;margin:30px auto 0}
+@media(min-width:560px){.nl form{flex-direction:row;background:#fff;border-radius:999px;padding:6px}}
+.nl input{flex:1;height:52px;border:0;border-radius:999px;padding:0 22px;font:inherit;font-size:16px;color:#0E1420;outline:none}
+.nl input:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.nl button{height:52px;border:0;border-radius:999px;background:#0E1420;color:#fff;font:inherit;font-weight:500;padding:0 26px;cursor:pointer}
+.nl .ok{position:relative;margin-top:14px;font-size:14px;min-height:20px}
+.nl .pillx{opacity:.5}
+.nl .q1{width:120px;height:46px;left:6%;top:18%;transform:rotate(-20deg)}
+.nl .q2{width:70px;height:70px;right:8%;top:14%;animation-delay:-3s}
+.nl .q3{width:90px;height:34px;right:16%;bottom:14%;transform:rotate(30deg);animation-delay:-1.5s}
+
+/* footer */
+.foot{margin-top:110px;background:#0E1420;color:#97A3B8;border-radius:28px 28px 0 0;padding:56px 24px 28px;font-size:14.5px}
+@media(min-width:1024px){.foot{padding:72px 48px 32px}}
+.fgrid{display:grid;gap:36px}
+@media(min-width:900px){.fgrid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.foot h5{color:#fff;font-size:15px;font-weight:500;margin:0 0 16px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+.big-word{font-size:clamp(4rem,16vw,13rem);font-weight:600;letter-spacing:.12em;line-height:1;color:rgba(255,255,255,.05);margin-top:40px;text-align:center;user-select:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.preview-flag{bottom:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="arr2" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#5B7DB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="3" fill="#fff"/><rect x="3" y="9" width="18" height="6" rx="3" fill="#A9C3F0"/><circle cx="12" cy="12" r="2" fill="#0E1420"/></symbol>
+</svg>
+
+<div class="usp" aria-label="Why SCIVYT">
+  <div class="usp-track">
+    <span><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6z"/></svg><b>Why SCIVYT?</b></span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Reviewed by practising doctors</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Updated every hour</span>
+    <span><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 12h6M9 16h6"/></svg>Peer-reviewed sources, always cited</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg>120+ specialists on our board</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>No sponsored health claims</span>
+    <span><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Free daily newsletter</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6z"/></svg><b>Why SCIVYT?</b></span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Reviewed by practising doctors</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Updated every hour</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 12h6M9 16h6"/></svg>Peer-reviewed sources, always cited</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/></svg>120+ specialists on our board</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>No sponsored health claims</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Free daily newsletter</span>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="sheet">
+  <header class="hdr" id="hdr">
+    <div class="hbar">
+      <a href="index.html" class="brand" aria-label="SCIVYT home"><span class="mark"><svg><use href="#logo"/></svg></span><span class="word">SCIVYT</span></a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#topics">Topics <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a href="#research">Research</a><a href="#board">Our doctors</a><a href="article.html">Read a story</a>
+      </nav>
+      <div class="right">
+        <a href="admin.html" class="ico hide-s" aria-label="Editor sign in"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.2 3.3-3.4 5.8-3.4s4.5 1.2 5.8 3.4"/></svg></a>
+        <a href="#newsletter" class="ghost">Subscribe <svg viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="live"><i></i>1.2 lakh readers this week</span>
+      <div class="eyebrow">Today's lead story · Cardiology</div>
+      <h1><span class="w">A&nbsp;20-minute</span> <span class="w" style="animation-delay:.08s">walk&nbsp;a&nbsp;day</span> <span class="w" style="animation-delay:.16s">may&nbsp;protect</span> <span class="w" style="animation-delay:.24s">your&nbsp;heart.</span></h1>
+      <p class="lead">A ten-year study of 48,000 adults found daily walkers had a third fewer heart attacks, even when they started after 50.</p>
+      <ul class="ticks">
+        <li><svg><use href="#tick"/></svg>Reviewed by a cardiologist before publishing</li>
+        <li><svg><use href="#tick"/></svg>4 peer-reviewed studies cited</li>
+        <li><svg><use href="#tick"/></svg>Plain language, no jargon</li>
+      </ul>
+      <div class="cta-row">
+        <a href="article.html" class="dark">Read the story <svg viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+        <a href="#topics" class="glass">Browse topics</a>
+      </div>
+      <div class="rating">
+        <div class="faces"><img src="img/doctor-smile.jpg" alt=""><img src="img/telemedicine.jpg" alt=""><img src="img/consult.jpg" alt=""></div>
+        <div><b>4.8/5</b> reader rating · 2,300+ reviews</div>
+      </div>
+      <div class="sample">Design preview with sample content</div>
+    </div>
+
+    <div class="mwrap"><div class="mosaic" aria-label="Health stories in numbers">
+      <div class="col">
+        <div class="tile t1"><img src="img/senior-walk.jpg" alt="Senior couple walking in a park"><div class="cap"><div class="n">32%</div><div class="t">lower heart-attack risk with a <mark>daily walk</mark></div></div></div>
+        <div class="tile t2"><img src="img/sleep.jpg" alt="Man sleeping peacefully"><div class="cap"><div class="n">7 hrs</div><div class="t">of sleep linked to a sharper <mark>memory</mark></div></div></div>
+        <div class="tile t3"><img src="img/consult.jpg" alt="Doctor consulting a patient"><div class="cap"><div class="n">1 in 4</div><div class="t">doctor visits are now <mark>video consults</mark></div></div></div>
+        <div class="tile t1" aria-hidden="true"><img src="img/senior-walk.jpg" alt=""><div class="cap"><div class="n">32%</div><div class="t">lower heart-attack risk with a <mark>daily walk</mark></div></div></div>
+        <div class="tile t2" aria-hidden="true"><img src="img/sleep.jpg" alt=""><div class="cap"><div class="n">7 hrs</div><div class="t">of sleep linked to a sharper <mark>memory</mark></div></div></div>
+        <div class="tile t3" aria-hidden="true"><img src="img/consult.jpg" alt=""><div class="cap"><div class="n">1 in 4</div><div class="t">doctor visits are now <mark>video consults</mark></div></div></div>
+      </div>
+      <div class="col dn">
+        <div class="tile t3"><img src="img/yoga-couple.jpg" alt="Couple carrying yoga mats in a park"><div class="cap"><div class="n">10 min</div><div class="t">of mindfulness lowered <mark>blood pressure</mark></div></div></div>
+        <div class="tile t2"><img src="img/nutrition-bowl.jpg" alt="Colourful vegetable bowl"><div class="cap"><div class="n">30 g</div><div class="t">protein at breakfast steadied <mark>blood sugar</mark></div></div></div>
+        <div class="tile t1"><img src="img/microscope.jpg" alt="Scientist at a microscope"><div class="cap"><div class="n">12</div><div class="t">cancers one blood test may <mark>flag early</mark></div></div></div>
+        <div class="tile t3" aria-hidden="true"><img src="img/yoga-couple.jpg" alt=""><div class="cap"><div class="n">10 min</div><div class="t">of mindfulness lowered <mark>blood pressure</mark></div></div></div>
+        <div class="tile t2" aria-hidden="true"><img src="img/nutrition-bowl.jpg" alt=""><div class="cap"><div class="n">30 g</div><div class="t">protein at breakfast steadied <mark>blood sugar</mark></div></div></div>
+        <div class="tile t1" aria-hidden="true"><img src="img/microscope.jpg" alt=""><div class="cap"><div class="n">12</div><div class="t">cancers one blood test may <mark>flag early</mark></div></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec">
+    <div class="inner">
+      <div class="shead rv"><div><h2>Health news you can <span>actually trust.</span></h2><p>Every story is written by health journalists and checked by a specialist before it goes live.</p></div></div>
+      <div class="bento">
+        <article class="bx b1 rv">
+          <div class="art"><img src="img/research-lab.jpg" alt="Researcher at a microscope"></div>
+          <span class="pillx p1"></span><span class="pillx p2"></span>
+          <h3 class="two"><span>Evidence-based</span><br>medical journalism</h3>
+          <p>We read the journals so you don't have to, and link every claim to its source.</p>
+        </article>
+        <article class="bx b2 rv">
+          <div class="docs">
+            <div class="d s"><img src="img/doctor-smile.jpg" alt=""></div>
+            <div class="d l"><img src="img/telemedicine.jpg" alt=""><span class="on"></span></div>
+            <div class="d s"><img src="img/hero-cardiology.jpg" alt=""></div>
+          </div>
+          <h3 class="two"><span>Reviewed by</span><br>120+ specialists</h3>
+          <p>Cardiologists, psychiatrists and oncologists sign off on what we publish.</p>
+        </article>
+        <article class="bx b3 rv">
+          <div class="ticker"><div class="tk" id="tk">
+            <div><time>2 min</time><span>WHO updates antibiotic guidance for clinics</span></div>
+            <div><time>18 min</time><span>Price caps on 40 essential medicines</span></div>
+            <div><time>41 min</time><span>Dengue cases rise in three states</span></div>
+            <div><time>1 hr</time><span>New rules for teleconsult prescriptions</span></div>
+            <div><time>2 hr</time><span>Gene therapy trial for haemophilia reports results</span></div>
+            <div><time>3 hr</time><span>Screen time and teen anxiety: the new data</span></div>
+          </div></div>
+          <h3 class="two"><span>Updated</span><br>every hour</h3>
+          <p>Breaking medical news, explained the same day.</p>
+        </article>
+        <article class="bx b4 rv">
+          <div class="phone"><div class="screen">
+            <div class="top">The Morning Dose<b>Your 5-minute health brief</b></div>
+            <div class="it"><img src="img/senior-walk.jpg" alt=""><span><b>Walk 20 minutes</b><br>Why it protects your heart</span></div>
+            <div class="it"><img src="img/protein-bowl.jpg" alt=""><span><b>Protein first</b><br>A simple trick for sugar spikes</span></div>
+            <div class="it"><img src="img/sleep.jpg" alt=""><span><b>Sleep and memory</b><br>What 7 hours does</span></div>
+            <div class="it"><img src="img/medicines.jpg" alt=""><span><b>Cheaper medicines</b><br>The new price caps</span></div>
+          </div></div>
+          <h3 class="two"><span>Free daily</span><br>newsletter</h3>
+          <p>One email every weekday morning. The stories that matter, in five minutes.</p>
+          <a href="#newsletter" class="dark" style="align-self:flex-start;margin-top:22px;position:relative;z-index:1">Get the Morning Dose <svg viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="sec" id="topics">
+    <div class="inner">
+      <div class="shead rv"><div><h2>Latest <span>stories</span></h2><p>Pick a topic. New stories land through the day.</p></div><a href="#" class="ghost">All stories <svg viewBox="0 0 24 24"><use href="#arr"/></svg></a></div>
+      <div class="tabs rv" role="tablist">
+        <button class="tab on" data-f="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-f="heart" role="tab" aria-selected="false">Heart</button>
+        <button class="tab" data-f="mind" role="tab" aria-selected="false">Mental health</button>
+        <button class="tab" data-f="food" role="tab" aria-selected="false">Nutrition</button>
+        <button class="tab" data-f="research" role="tab" aria-selected="false">Research</button>
+        <button class="tab" data-f="policy" role="tab" aria-selected="false">Policy</button>
+      </div>
+      <div class="stories" id="stories">
+        <a href="article.html" class="st rv" data-c="heart"><div class="im"><img src="img/hero-cardiology.jpg" alt="Doctor holding a stethoscope" loading="lazy"><span class="chip2">Heart</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>A 20-minute walk a day may cut heart-attack risk by a third</h3><div class="mt">Dr. Ananya Rao<i></i>6 min read</div></a>
+        <a href="article.html" class="st rv" data-c="mind"><div class="im"><img src="img/mental-health.jpg" alt="Woman with eyes closed" loading="lazy"><span class="chip2">Mental health</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>Why short breathing breaks may beat a weekend off for burnout</h3><div class="mt">Dr. Sana Iyer<i></i>4 min read</div></a>
+        <a href="article.html" class="st rv" data-c="food"><div class="im"><img src="img/protein-bowl.jpg" alt="Bowl with eggs and vegetables" loading="lazy"><span class="chip2">Nutrition</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>The protein question: how much you really need after 40</h3><div class="mt">Meera Joshi<i></i>5 min read</div></a>
+        <a href="article.html" class="st rv" data-c="research"><div class="im"><img src="img/lab-scientist.jpg" alt="Lab scientist at a microscope" loading="lazy"><span class="chip2">Research</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>India's first gene-therapy trial for haemophilia reports results</h3><div class="mt">Dr. Priya Nair<i></i>7 min read</div></a>
+        <a href="article.html" class="st rv" data-c="policy"><div class="im"><img src="img/medicines.jpg" alt="Assorted tablets" loading="lazy"><span class="chip2">Policy</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>Price caps on 40 essential medicines take effect next month</h3><div class="mt">Rahul Verma<i></i>4 min read</div></a>
+        <a href="article.html" class="st rv" data-c="mind"><div class="im"><img src="img/meditation.jpg" alt="Woman meditating outdoors" loading="lazy"><span class="chip2">Mental health</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>Ten minutes of mindfulness lowered blood pressure in a new trial</h3><div class="mt">Dr. Sana Iyer<i></i>4 min read</div></a>
+        <a href="article.html" class="st rv" data-c="heart"><div class="im"><img src="img/senior-walk.jpg" alt="Senior couple walking" loading="lazy"><span class="chip2">Heart</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>Early signs of a heart attack in women are often missed</h3><div class="mt">Dr. Karan Mehta<i></i>5 min read</div></a>
+        <a href="article.html" class="st rv" data-c="food"><div class="im"><img src="img/nutrition-bowl.jpg" alt="Vegetable bowl" loading="lazy"><span class="chip2">Nutrition</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>The Mediterranean plate, rebuilt for an Indian kitchen</h3><div class="mt">Meera Joshi<i></i>8 min read</div></a>
+        <a href="article.html" class="st rv" data-c="policy"><div class="im"><img src="img/handshake.jpg" alt="Doctor greeting a patient" loading="lazy"><span class="chip2">Policy</span><span class="rd"><svg viewBox="0 0 24 24"><use href="#arr2"/></svg></span></div><h3>New rules let teleconsults issue more prescriptions</h3><div class="mt">Arjun Das<i></i>5 min read</div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="sec" id="research">
+    <div class="inner">
+      <div class="shead rv"><div><h2>The <span>research desk</span></h2><p>New studies, explained in plain language every week.</p></div></div>
+      <div class="rs">
+        <a href="article.html" class="rs-big rv"><img src="img/ultrasound.jpg" alt="Doctor performing an ultrasound scan" loading="lazy"><div class="c"><span>Study of the week · Women's health</span><h3>Earlier prenatal scans are catching heart defects sooner</h3></div></a>
+        <div class="rs-list rv">
+          <a href="article.html" class="rs-item"><span class="k"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><div><h4>Statins and memory: the largest review yet finds no link</h4><small>The Lancet · 210,000 patients</small></div><span class="go"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></span></a>
+          <a href="article.html" class="rs-item"><span class="k"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h4>Vitamin D in winter: who actually benefits</h4><small>BMJ · Randomised trial</small></div><span class="go"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></span></a>
+          <a href="article.html" class="rs-item"><span class="k"><svg viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg></span><div><h4>Air pollution days linked to a spike in asthma visits</h4><small>NEJM · Delhi, Mumbai, Kolkata</small></div><span class="go"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></span></a>
+          <a href="article.html" class="rs-item"><span class="k"><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10z"/></svg></span><div><h4>A blood test that spots 12 cancers early enters wider trials</h4><small>Nature Medicine · 25,000 adults</small></div><span class="go"><svg viewBox="0 0 24 24"><use href="#arr"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section class="sec" id="board">
+    <div class="inner">
+      <div class="shead rv"><div><h2>Checked by <span>real doctors.</span></h2><p>Our medical board is made up of practising specialists across India.</p></div></div>
+      <div class="stats">
+        <div class="stt rv"><div class="v" data-n="120" data-s="+">0</div><div class="l">Specialists on our board</div></div>
+        <div class="stt rv"><div class="v" data-n="2.4" data-d="1" data-s="M">0</div><div class="l">Readers every month</div></div>
+        <div class="stt rv"><div class="v" data-n="18">0</div><div class="l">Medical specialties covered</div></div>
+        <div class="stt rv"><div class="v" data-n="6500" data-s="+">0</div><div class="l">Stories reviewed so far</div></div>
+      </div>
+      <div class="board">
+        <div class="dr rv"><span class="av">KM</span><h4>Dr. Karan Mehta</h4><div class="sp">Cardiologist · MD, DM</div><p>18 years in interventional cardiology.</p></div>
+        <div class="dr rv"><span class="av">SI</span><h4>Dr. Sana Iyer</h4><div class="sp">Psychiatrist · MD</div><p>Focus on anxiety and adolescent care.</p></div>
+        <div class="dr rv"><span class="av">RK</span><h4>Dr. Rehan Khan</h4><div class="sp">Pulmonologist · MD</div><p>Researches air quality and asthma.</p></div>
+        <div class="dr rv"><span class="av">PN</span><h4>Dr. Priya Nair</h4><div class="sp">Oncologist · MD, DNB</div><p>Leads clinical trials at a cancer institute.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="sec" id="newsletter">
+    <div class="inner">
+      <div class="nl rv">
+        <span class="pillx q1"></span><span class="pillx q2"></span><span class="pillx q3"></span>
+        <h2>Start your day with the Morning Dose.</h2>
+        <p>Five minutes of health news that matters, written by doctors. Free, every weekday.</p>
+        <form id="nlf"><label for="em" class="sr">Email address</label><input id="em" type="email" placeholder="you@email.com" required autocomplete="email"><button type="submit">Subscribe free</button></form>
+        <div class="ok" id="ok" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="fgrid">
+      <div>
+        <a href="index.html" class="brand"><span class="mark" style="background:#1B2A44"><svg><use href="#logo"/></svg></span><span class="word" style="color:#fff">SCIVYT</span></a>
+        <p style="margin:18px 0 0;max-width:340px">Independent medical news and health journalism. For information only, not a substitute for advice from your doctor.</p>
+      </div>
+      <div><h5>Topics</h5><ul><li><a href="#">Heart</a></li><li><a href="#">Mental health</a></li><li><a href="#">Nutrition</a></li><li><a href="#">Research</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About us</a></li><li><a href="#board">Medical board</a></li><li><a href="#">Editorial policy</a></li><li><a href="admin.html">Editor login</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#">Contact</a></li><li><a href="#">Advertise</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="big-word">SCIVYT</div>
+    <div class="fb"><span>© 2026 SCIVYT Media. All rights reserved.</span><span>Design preview · sample content</span></div>
+  </footer>
+</div>
+</div>
+
+<script>
+{
+  const hdr=document.getElementById('hdr');
+  const onS=()=>hdr.classList.toggle('scrolled',scrollY>40);
+  addEventListener('scroll',onS,{passive:true});onS();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const el=e.target,n=parseFloat(el.dataset.n),d=+(el.dataset.d||0),s=el.dataset.s||'',t0=performance.now(),D=1600;
+    const step=t=>{const p=Math.min(1,(t-t0)/D),v=n*(1-Math.pow(1-p,3));el.textContent=(d?v.toFixed(d):Math.round(v).toLocaleString('en-IN'))+s;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }),{threshold:.5});
+  document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+  const tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.st');
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    const f=b.dataset.f;
+    cards.forEach(c=>{const show=f==='all'||c.dataset.c===f;
+      if(show){c.classList.remove('gone');requestAnimationFrame(()=>c.classList.remove('out'))}
+      else{c.classList.add('out');setTimeout(()=>{if(c.classList.contains('out'))c.classList.add('gone')},300)}
+    });
+  }));
+
+  const tk=document.getElementById('tk');let k=0;
+  setInterval(()=>{k=(k+1)%3;tk.style.transform='translateY('+(-k*58)+'px)'},2600);
+
+  const f=document.getElementById('nlf'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Thanks. This is a demo, so no email was sent.';f.reset()});
+}
+</script>
+</body>
+</html>

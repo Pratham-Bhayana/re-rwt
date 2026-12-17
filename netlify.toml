@@ -32,3 +32,21 @@
   for = "/api/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+
+# Client demos (static files in public/demo/*)
+[[redirects]]
+  from = "/demo/scivyt"
+  to = "/demo/scivyt/index.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/scivyt/"
+  to = "/demo/scivyt/index.html"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

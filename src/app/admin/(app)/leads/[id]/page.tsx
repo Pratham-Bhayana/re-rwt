@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/components/admin/api";
-import { Badge, Button, Card, Input, Select, Skeleton, Textarea, Toast } from "@/components/admin/ui";
+import { Badge, Button, Card, Input, Select, Sheet, Skeleton, Textarea, Toast } from "@/components/admin/ui";
 import { LEAD_STAGES, LOST_REASONS } from "@/lib/constants";
 import { formatIst } from "@/lib/format";
 
@@ -44,6 +45,10 @@ export default function LeadDetailPage() {
   const [note, setNote] = useState("");
   const [task, setTask] = useState("");
   const [toast, setToast] = useState("");
+  const [role, setRole] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const router = useRouter();
 
   async function load() {
     const json = await adminFetch<Detail>(`/api/admin/leads/${id}`);
@@ -52,6 +57,9 @@ export default function LeadDetailPage() {
 
   useEffect(() => {
     load().catch((e) => setToast(e.message));
+    adminFetch<{ user: { role: string } }>("/api/admin/auth/me")
+      .then((json) => setRole(json.user.role))
+      .catch(() => undefined);
     adminFetch<{ items: { _id: string; name: string }[] }>("/api/admin/users")
       .then((json) => setUsers(json.items || []))
       .catch(() => undefined);
@@ -106,6 +114,15 @@ export default function LeadDetailPage() {
             >
               Convert to client
             </Button>
+            {role === "admin" ? (
+              <Button
+                variant="ghost"
+                className="text-[#dc2626] hover:bg-[#fef2f2] hover:text-[#dc2626]"
+                onClick={() => setConfirmDelete(true)}
+              >
+                <Trash2 size={15} /> Delete
+              </Button>
+            ) : null}
           </div>
         </Card>
 
@@ -293,6 +310,40 @@ export default function LeadDetailPage() {
           </Card>
         ) : null}
       </div>
+      <Sheet
+        open={confirmDelete}
+        onClose={() => setConfirmDelete(false)}
+        title={`Delete ${lead.name}?`}
+        footer={
+          <>
+            <Button variant="light" onClick={() => setConfirmDelete(false)}>
+              Cancel
+            </Button>
+            <Button
+              className="bg-[#dc2626] hover:bg-[#b91c1c]"
+              disabled={deleting}
+              onClick={async () => {
+                setDeleting(true);
+                try {
+                  await adminFetch(`/api/admin/leads/${id}`, { method: "DELETE" });
+                  router.replace("/admin/leads");
+                } catch (e) {
+                  setToast(e instanceof Error ? e.message : "Could not delete");
+                  setDeleting(false);
+                  setConfirmDelete(false);
+                }
+              }}
+            >
+              <Trash2 size={15} /> {deleting ? "Deleting…" : "Delete permanently"}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-[14px] leading-relaxed text-[#3f3f46]">
+          This permanently removes the lead with its notes, tasks and activity history, and stops any follow-up emails. Clients, proposals and invoices
+          already created from it are kept. This can&apos;t be undone.
+        </p>
+      </Sheet>
       <Toast message={toast} />
     </div>
   );
