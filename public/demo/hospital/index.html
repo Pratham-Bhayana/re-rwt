@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Websites for Hospitals | Rise With Tech</title>
+<meta name="description" content="Premium websites for multi-speciality hospitals: department pages, doctor directory, OPD booking, emergency access and health packages.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your hospital, trusted before the first visit">
+<meta property="og:description" content="Department pages, doctor directory, OPD booking and 24/7 emergency access. A premium website for your hospital.">
+<meta property="og:image" content="https://risewithtech.com/demo/hospital/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://risewithtech.com/demo/hospital">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your hospital, trusted before the first visit">
+<meta name="twitter:description" content="A premium website for your hospital, built by Rise With Tech.">
+<meta name="twitter:image" content="https://risewithtech.com/demo/hospital/img/og-share.jpg">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Serif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Serif";src:url(fonts/Serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Serif";src:url(fonts/Serif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--navy:#071A33;--navy2:#0D2648;--navy3:#14315A;--aqua:#4BE3C9;--aqua-d:#11A98F;--cream:#F5F2EC;--paper:#FCFBF8;--ink:#0A1628;--mut:#5E6B7E;--red:#FF5A5F;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+i.s,.s{font-family:Serif,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.eb{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.eb::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font-size:clamp(36px,5.2vw,68px);line-height:1;letter-spacing:-.045em;font-weight:500}
+h2 .s{font-size:1.08em;letter-spacing:-.02em}
+.sec{padding:120px 0}
+.btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:8px 8px 8px 26px;font-weight:500;font-size:16px;transition:transform .3s,background .3s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .3s}
+.btn:hover i{transform:rotate(45deg)}
+.btn svg{width:17px;height:17px}
+.b-aqua{background:var(--aqua);color:var(--navy)}.b-aqua i{background:var(--navy);color:var(--aqua)}
+.b-navy{background:var(--navy);color:#fff}.b-navy i{background:var(--aqua);color:var(--navy)}
+.b-ghost{border:1px solid rgba(255,255,255,.28);color:#fff;padding:16px 26px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* HERO */
+.hero{position:relative;margin:12px;border-radius:36px;background:var(--navy);overflow:hidden;min-height:min(940px,calc(100vh - 24px));color:#fff;isolation:isolate;display:flex;flex-direction:column}
+.h-img{position:absolute;inset:0;z-index:-2}
+.h-img img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.h-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,26,51,.96) 0%,rgba(7,26,51,.82) 34%,rgba(7,26,51,.2) 64%,rgba(7,26,51,.1) 100%),linear-gradient(0deg,rgba(7,26,51,.85) 0%,rgba(7,26,51,0) 38%)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{margin:22px 22px 0;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 26px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);position:relative;z-index:5}
+nav .logo img{height:34px;width:auto}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-size:15px;color:rgba(255,255,255,.72);transition:color .2s}
+nav ul a:hover{color:#fff}
+nav .btn{padding:6px 6px 6px 20px;font-size:15px}
+nav .btn i{width:36px;height:36px}
+.h-c{flex:1;display:flex;flex-direction:column;justify-content:center;padding:70px 60px 60px;max-width:760px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 16px 8px 10px;font-size:14px;width:max-content;backdrop-filter:blur(8px);animation:fu 1s .1s both}
+.pill b{background:var(--aqua);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(52px,7.4vw,112px);line-height:.94;letter-spacing:-.055em;font-weight:500;margin:28px 0 26px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;animation:up 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.1s}.hero h1 .ln:nth-child(3)>span{animation-delay:.2s}
+.hero h1 .s{color:var(--aqua);font-size:1.1em;letter-spacing:-.02em}
+@keyframes up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lead{font-size:19px;line-height:1.55;color:rgba(255,255,255,.74);max-width:540px;animation:fu 1s .45s both}
+.ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;animation:fu 1s .6s both}
+.h-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 60px 48px}
+.built{font-size:14px;color:rgba(255,255,255,.6);max-width:300px;line-height:1.5;animation:fu 1s .8s both}
+.built b{color:#fff;font-weight:500}
+.glass{background:rgba(9,30,58,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(140%);border-radius:24px;padding:20px;color:#fff}
+.h-cards{display:flex;gap:14px;align-items:flex-end}
+.gc1{width:270px;animation:fu 1s .9s both}
+.gc2{width:300px;animation:fu 1s 1.05s both}
+.er{display:flex;align-items:center;gap:12px}
+.dot{position:relative;width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+.dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--red);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.gc1 small,.gc2 small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.gc1 strong{display:block;font-size:22px;font-weight:500;letter-spacing:-.03em;margin:10px 0 4px}
+.gc1 p{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.45}
+.call{margin-top:14px;display:flex;align-items:center;justify-content:space-between;background:var(--red);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:500}
+.srch{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0 12px;font-size:15px}
+.srch svg{width:16px;height:16px;color:var(--mut);flex:none}
+.srch .cur{width:2px;height:18px;background:var(--aqua-d);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slots span{border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 10px;font-size:12.5px}
+.slots span.on{background:var(--aqua);color:var(--navy);border-color:var(--aqua);font-weight:600}
+
+/* TICKER */
+.tk{padding:46px 0;overflow:hidden;border-bottom:1px solid rgba(10,22,40,.08)}
+.tk-t{display:flex;width:max-content;animation:mq 40s linear infinite}
+.tk-t span{font-family:Serif,serif;font-style:italic;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em;padding:0 34px;display:flex;align-items:center;gap:68px;white-space:nowrap;color:var(--ink)}
+.tk-t span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--aqua-d)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:start}
+.why h2{margin:22px 0 0}
+.rows{margin-top:52px;border-top:1px solid rgba(10,22,40,.12)}
+.row{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid rgba(10,22,40,.12)}
+.row .n{font-family:Serif,serif;font-style:italic;font-size:46px;line-height:.9;color:var(--aqua-d)}
+.row h3{font-size:22px;font-weight:500;letter-spacing:-.03em;margin-bottom:8px}
+.row p{color:var(--mut);line-height:1.6;font-size:16px}
+.why-img{position:sticky;top:30px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.why-img img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.why-img .cap{position:absolute;left:18px;right:18px;bottom:18px;color:#fff;background:rgba(7,26,51,.55);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px}
+.cap .s{font-size:28px;line-height:1.1;display:block;margin-bottom:6px}
+.cap small{font-size:14px;color:rgba(255,255,255,.75)}
+
+/* DEPARTMENTS */
+.dark{background:var(--navy);color:#fff;margin:0 12px;border-radius:36px;position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(75,227,201,.16),transparent 65%);right:-200px;top:-260px;pointer-events:none}
+.dark .eb{color:rgba(255,255,255,.55)}
+.dep-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.dep-h p{max-width:380px;color:rgba(255,255,255,.65);line-height:1.6;font-size:17px}
+.dep{display:grid;grid-template-columns:320px 1fr;gap:20px;margin-top:56px}
+.dl{display:flex;flex-direction:column;gap:6px}
+.dl button{display:flex;justify-content:space-between;align-items:center;background:none;border:1px solid transparent;color:rgba(255,255,255,.55);padding:16px 20px;border-radius:16px;font-size:18px;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.dl button:hover{color:#fff}
+.dl button.on{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.dl button .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--aqua)}
+.dl button.on .bar{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.dl button em{font-style:normal;font-size:12px;opacity:0;transition:.3s;color:var(--aqua)}
+.dl button.on em{opacity:1}
+.dp{background:var(--paper);color:var(--ink);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;min-height:480px}
+.dp-t{padding:38px;display:flex;flex-direction:column}
+.dp-t .crumb{font-size:13px;color:var(--mut)}
+.dp-t h3{font-size:44px;letter-spacing:-.045em;font-weight:500;margin:14px 0 12px;line-height:1}
+.dp-t h3 .s{color:var(--aqua-d)}
+.dp-t p{color:var(--mut);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tags span{background:var(--cream);border-radius:999px;padding:8px 14px;font-size:13.5px}
+.dp-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid rgba(10,22,40,.08)}
+.docs{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.docs .av{display:flex}
+.docs .av b{width:34px;height:34px;border-radius:50%;margin-left:-8px;border:2px solid var(--paper);display:grid;place-items:center;font-size:12px;color:#fff;font-weight:500}
+.docs .av b:first-child{margin-left:0}
+.dp-f .mini{background:var(--navy);color:#fff;border-radius:999px;padding:11px 18px;font-size:14px}
+.dp-i{position:relative}
+.dp-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dp-i .stamp{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center}
+.dp-i .stamp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua-d)}
+.fade{animation:fd .6s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* FEATURES BENTO */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.c{background:var(--paper);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;border:1px solid rgba(10,22,40,.05)}
+.c h3{font-size:23px;font-weight:500;letter-spacing:-.03em;margin-bottom:8px}
+.c p{color:var(--mut);line-height:1.55;font-size:15.5px}
+.c-dir{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.fil button{border:1px solid rgba(10,22,40,.14);background:none;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;transition:.25s;color:var(--ink)}
+.fil button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dc{background:var(--cream);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;transition:opacity .3s,transform .3s}
+.dc.hide{display:none}
+.dc b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:500;flex:none}
+.dc strong{display:block;font-size:15px;font-weight:500;letter-spacing:-.02em}
+.dc small{font-size:12.5px;color:var(--mut)}
+.c-dir .ft{margin-top:auto;padding-top:20px;font-size:13px;color:var(--mut)}
+.c-em{background:var(--navy);color:#fff}
+.c-em p{color:rgba(255,255,255,.7)}
+.c-em .er{margin-bottom:28px}
+.c-em .er span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.big-n{font-family:Serif,serif;font-style:italic;font-size:76px;line-height:.9;letter-spacing:-.02em;color:var(--aqua);margin-bottom:12px}
+.c-opd .slots span{border-color:rgba(10,22,40,.14)}
+.c-opd .slots{margin-bottom:22px}
+.c-opd .slots span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cal{display:flex;gap:6px;margin-bottom:12px}
+.cal div{flex:1;text-align:center;border-radius:12px;padding:8px 0;background:var(--cream);font-size:12px;color:var(--mut)}
+.cal div b{display:block;font-size:17px;color:var(--ink);font-weight:500}
+.cal div.on{background:var(--aqua)}.cal div.on b,.cal div.on{color:var(--navy)}
+.pk{display:grid;gap:8px;margin-bottom:22px}
+.pk div{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:14px;padding:13px 16px;font-size:14.5px}
+.pk div em{font-style:normal;font-weight:600}
+.ins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ins span{border:1px dashed rgba(10,22,40,.25);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut)}
+.c-ai{background:linear-gradient(135deg,var(--aqua),#9AF2E1);}
+.c-ai p{color:#16423b}
+.c-ai .lg{font-family:Serif,serif;font-style:italic;font-size:40px;line-height:1;margin-bottom:22px;color:var(--navy)}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--cream);display:grid;place-items:center;margin-bottom:26px;color:var(--navy)}
+.ic svg{width:24px;height:24px}
+
+/* SAMPLE */
+.smp{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:center}
+.smp ul{list-style:none;margin-top:30px;border-top:1px solid rgba(10,22,40,.12)}
+.smp li{padding:16px 0;border-bottom:1px solid rgba(10,22,40,.12);display:flex;justify-content:space-between;font-size:16px}
+.smp li span{color:var(--mut)}
+.smp .fine{font-size:13px;color:var(--mut);margin-top:16px}
+.br{background:#0B1322;border-radius:24px;padding:10px;box-shadow:0 50px 100px rgba(7,26,51,.25)}
+.bb{display:flex;align-items:center;gap:7px;padding:6px 8px 12px}
+.bb i{width:10px;height:10px;border-radius:50%;background:#2B3547}
+.bb span{margin-left:12px;background:#18202F;color:#8E9AB0;border-radius:999px;padding:6px 14px;font-size:12.5px}
+.ms{border-radius:16px;overflow:hidden;background:#fff}
+.ms-em{background:var(--red);color:#fff;font-size:12px;display:flex;justify-content:space-between;padding:7px 18px;font-weight:500}
+.ms-n{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-size:12px;color:var(--mut);border-bottom:1px solid #eef0f3}
+.ms-n b{color:var(--navy);font-size:15px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.ms-n b i{width:22px;height:22px;border-radius:7px;background:var(--navy);display:grid;place-items:center}
+.ms-n b i::after{content:"+";color:var(--aqua);font-style:normal;font-weight:700;font-size:15px}
+.ms-n span{display:flex;gap:16px}
+.ms-n em{font-style:normal;background:var(--navy);color:#fff;border-radius:999px;padding:6px 12px}
+.ms-h{position:relative;height:270px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.ms-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+.ms-h::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,26,51,.9),rgba(7,26,51,.2));z-index:1}
+.ms-h>*{position:relative;z-index:2}
+.ms-h h4{font-size:32px;font-weight:500;letter-spacing:-.04em;line-height:1;max-width:330px}
+.ms-h h4 .s{color:var(--aqua)}
+.ms-h .q{display:flex;gap:8px;margin-top:14px;background:#fff;border-radius:12px;padding:6px;max-width:380px}
+.ms-h .q span{flex:1;color:var(--mut);font-size:12px;padding:8px}
+.ms-h .q em{font-style:normal;background:var(--aqua);color:var(--navy);border-radius:9px;padding:8px 14px;font-size:12px;font-weight:600}
+.ms-d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px}
+.ms-d div{background:var(--cream);border-radius:12px;padding:12px;font-size:12.5px;font-weight:500}
+.ms-d small{display:block;color:var(--mut);font-weight:400;font-size:11px;margin-top:2px}
+
+
+/* AICLINZY */
+.az{background:var(--navy);color:#fff;margin:0 12px;border-radius:36px;position:relative;overflow:hidden}
+.az::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(75,227,201,.18),transparent 62%);left:-240px;bottom:-320px;pointer-events:none}
+.az .eb{color:rgba(255,255,255,.55)}
+.az-g{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;position:relative}
+.az h2 .s{color:var(--aqua)}
+.az .lead2{color:rgba(255,255,255,.7);font-size:17px;line-height:1.6;margin:22px 0 30px;max-width:470px}
+.az-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:34px}
+.az-f div{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:16px;padding:16px}
+.az-f b{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.02em;margin-bottom:4px}
+.az-f small{font-size:13px;color:rgba(255,255,255,.6);line-height:1.45;display:block}
+.az-c{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.az-c .note{font-size:13px;color:rgba(255,255,255,.55)}
+.app{background:#F7F8FA;color:var(--ink);border-radius:22px;padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.4);display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:13px}
+.app aside{background:var(--navy);border-radius:14px;padding:14px 10px;color:rgba(255,255,255,.7);display:flex;flex-direction:column;gap:4px}
+.app aside .al{font-family:Serif,serif;font-style:italic;font-size:22px;color:#fff;padding:2px 8px 12px}
+.app aside span{padding:8px 10px;border-radius:10px;font-size:12.5px}
+.app aside span.on{background:rgba(75,227,201,.16);color:var(--aqua)}
+.app main{display:grid;gap:10px}
+.ab{background:#fff;border-radius:14px;padding:14px;border:1px solid #EEF0F3}
+.ab h5{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:10px;display:flex;justify-content:space-between}
+.ab h5 em{font-style:normal;color:var(--aqua-d);letter-spacing:0;text-transform:none}
+.brief{background:linear-gradient(135deg,#0D2648,#14315A);color:#fff;border:0}
+.brief h5{color:rgba(255,255,255,.6)}
+.brief p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp div{background:#F7F8FA;border-radius:10px;padding:10px}
+.kp b{display:block;font-size:20px;font-weight:500;letter-spacing:-.03em}
+.kp small{color:var(--mut);font-size:11.5px}
+.qu{display:grid;gap:6px}
+.qu div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#F7F8FA}
+.qu div i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.qu div.now{background:rgba(75,227,201,.18)}
+.qu div.now i{background:var(--aqua-d)}
+.qu div span{flex:1}
+.qu div em{font-style:normal;font-size:11.5px;color:var(--mut)}
+.scribe{display:flex;align-items:center;gap:10px}
+.wave{display:flex;gap:3px;align-items:center;height:22px}
+.wave i{width:3px;border-radius:2px;background:var(--aqua-d);animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.scribe span{font-size:12.5px;color:var(--mut)}
+@media(max-width:1080px){.az-g{grid-template-columns:1fr}}
+@media(max-width:680px){.az{margin:0 8px;border-radius:28px}.az-f{grid-template-columns:1fr}.app{grid-template-columns:1fr}.app aside{display:none}.kp b{font-size:17px}}
+
+/* PROCESS + PRICE */
+.pp{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:56px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.st{background:var(--paper);border-radius:var(--r);padding:28px;border:1px solid rgba(10,22,40,.05)}
+.st .n{font-family:Serif,serif;font-style:italic;font-size:44px;color:var(--aqua-d);line-height:1}
+.st h3{font-size:20px;font-weight:500;letter-spacing:-.03em;margin:30px 0 8px}
+.st p{color:var(--mut);font-size:15px;line-height:1.55}
+.price{background:var(--navy);color:#fff;border-radius:var(--r);padding:40px;position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(75,227,201,.22),transparent 65%);right:-160px;top:-160px}
+.price>*{position:relative}
+.price h3{font-size:24px;font-weight:500;letter-spacing:-.03em}
+.price .amt{display:flex;align-items:baseline;gap:8px;margin:26px 0 6px}
+.price .amt small{font-size:15px;color:rgba(255,255,255,.7)}
+.price .amt strong{font-size:74px;font-weight:500;letter-spacing:-.06em;line-height:1}
+.price .sub{font-size:14px;color:rgba(255,255,255,.65)}
+.price ul{list-style:none;display:grid;gap:12px;margin:28px 0 32px}
+.price li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.price li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071A33' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
+.faq .lft p{color:var(--mut);font-size:17px;line-height:1.6;margin:22px 0 30px}
+.q{border-bottom:1px solid rgba(10,22,40,.12)}
+.q:first-child{border-top:1px solid rgba(10,22,40,.12)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;font-size:19px;font-weight:500;letter-spacing:-.025em;padding:26px 0;text-align:left;color:var(--ink);cursor:pointer}
+.q button i{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(10,22,40,.15);display:grid;place-items:center;font-style:normal;transition:transform .35s,background .35s}
+.q.open button i{transform:rotate(45deg);background:var(--aqua);border-color:var(--aqua)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 50px 26px 0;color:var(--mut);line-height:1.65;font-size:16px}
+
+/* CONTACT */
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;background:var(--navy);border-radius:36px;padding:16px;color:#fff;margin:0 12px}
+.ct-l{padding:44px;display:flex;flex-direction:column;position:relative;border-radius:26px;overflow:hidden;min-height:620px}
+.ct-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:0}
+.ct-l::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,51,.92) 20%,rgba(7,26,51,.35) 65%,rgba(7,26,51,.7));z-index:1}
+.ct-l>:not(img){position:relative;z-index:2}
+.ct-l .eb{color:rgba(255,255,255,.6)}
+.ct-l h2{margin-top:20px}
+.ct-l h2 .s{color:var(--aqua)}
+.ct-l p{color:rgba(255,255,255,.75);margin-top:20px;font-size:17px;line-height:1.6;max-width:400px}
+.ct-l .inf{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-l .inf div{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px}
+.ct-l .inf small{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.08em;text-transform:uppercase}
+.ct-l .inf b{display:block;font-weight:500;margin-top:4px}
+form{background:var(--paper);color:var(--ink);border-radius:26px;padding:44px}
+form h3{font-size:28px;font-weight:500;letter-spacing:-.035em;margin-bottom:6px}
+form>p{color:var(--mut);margin-bottom:26px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:7px}
+input,select{width:100%;font:inherit;font-size:16px;padding:15px 16px;border-radius:14px;border:1px solid rgba(10,22,40,.12);background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--aqua-d);box-shadow:0 0 0 4px rgba(75,227,201,.18)}
+.full{grid-column:1/-1}
+form .btn{width:100%;justify-content:space-between;margin-top:24px}
+form .fine{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* FOOTER */
+footer{padding:100px 0 30px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.ft img{height:40px;width:auto}
+.ft p{color:var(--mut);margin:20px 0 0;line-height:1.6;max-width:400px}
+.ft h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:16px}
+.ft ul{list-style:none;display:grid;gap:11px}
+.ft ul a:hover{color:var(--aqua-d)}
+.giant{font-size:clamp(58px,13.2vw,200px);letter-spacing:-.06em;font-weight:500;line-height:.9;margin-top:80px;white-space:nowrap;color:var(--navy)}
+.giant .s{color:var(--aqua-d);letter-spacing:-.03em}
+.fb{display:flex;justify-content:space-between;gap:20px;color:var(--mut);font-size:13.5px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(10,22,40,.12);flex-wrap:wrap}
+
+/* RESPONSIVE */
+@media(max-width:1080px){
+ nav ul{display:none}
+ .h-foot{flex-direction:column;align-items:flex-start}
+ .why,.smp,.faq,.pp{grid-template-columns:1fr}
+ .why-img{position:relative;top:0;aspect-ratio:16/11}
+ .dep{grid-template-columns:1fr}
+ .dl{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .dl::-webkit-scrollbar{display:none}
+ .dl button{white-space:nowrap;font-size:16px;padding:12px 18px;flex:none}
+ .dl button em{display:none}
+ .bento{grid-template-columns:1fr 1fr}
+ .c-dir{grid-column:1/-1;grid-row:auto}
+ .ct{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+}
+@media(max-width:680px){
+ .sec{padding:84px 0}
+ .hero{margin:8px;border-radius:28px;min-height:auto}
+ nav{margin:12px 12px 0;padding:8px 8px 8px 18px}
+ nav .logo img{height:28px}
+ nav .btn{font-size:14px;padding:4px 4px 4px 14px}
+ nav .btn i{width:32px;height:32px}
+ .h-img img{object-position:78% 50%}
+ .h-img::after{background:linear-gradient(180deg,rgba(7,26,51,.88) 0%,rgba(7,26,51,.72) 40%,rgba(7,26,51,.25) 62%,rgba(7,26,51,.7) 100%)}
+ .h-c{padding-bottom:200px}
+ .why-img{aspect-ratio:4/5}
+ .cap .s{font-size:22px}
+ .dc{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+ .dc b{width:40px;height:40px;border-radius:12px}
+ .h-c{padding:56px 22px 36px}
+ .hero h1{font-size:13.4vw}
+ .lead{font-size:17px}
+ .ctas .btn{width:100%;justify-content:space-between}
+ .ctas .b-ghost{justify-content:center}
+ .h-foot{padding:0 16px 16px}
+ .built{display:none}
+ .h-cards{flex-direction:column;width:100%;align-items:stretch}
+ .gc1,.gc2{width:100%}
+ .tk{padding:32px 0}
+ .row{grid-template-columns:60px 1fr}
+ .row .n{font-size:36px}
+ .dark,.ct{margin:0 8px;border-radius:28px}
+ .dp{grid-template-columns:1fr}
+ .dp-i{height:220px;order:-1}
+ .dp-t{padding:26px}
+ .dp-t h3{font-size:34px}
+ .dp-f{flex-wrap:wrap}
+ .bento{grid-template-columns:1fr}
+ .dgrid{grid-template-columns:1fr 1fr}
+ .c{padding:24px}
+ .ms-n span{display:none}
+ .ms-h{height:230px}
+ .ms-h h4{font-size:24px}
+ .ms-d{grid-template-columns:1fr 1fr}
+ .ms-em span:last-child{display:none}
+ .steps{grid-template-columns:1fr}
+ .price{padding:30px}
+ .price .amt strong{font-size:58px}
+ .q button{font-size:17px}
+ .q .a p{padding-right:0}
+ .ct{padding:8px}
+ .ct-l{padding:28px;min-height:520px}
+ .ct-l .inf{grid-template-columns:1fr}
+ form{padding:28px}
+ .fg{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr}
+ .giant{font-size:13.6vw;margin-top:56px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="h-img"><img src="img/hero.webp" alt="Modern multi-speciality hospital building at dusk" width="1536" height="1024"></div>
+ <div class="grain"></div>
+ <nav>
+  <a class="logo" href="#top"><img src="img/logo-white.webp" alt="Rise With Tech" width="160" height="40"></a>
+  <ul><li><a href="#why">Why</a></li><li><a href="#departments">Departments</a></li><li><a href="#features">Features</a></li><li><a href="#sample">Sample</a></li><li><a href="#aiclinzy">AiClinzy</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn b-aqua" href="#contact">Get started <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+ </nav>
+ <div class="h-c">
+  <span class="pill"><b>New</b>Premium websites for hospitals</span>
+  <h1><span class="ln"><span>Your hospital,</span></span><span class="ln"><span><i class="s">trusted</i> before</span></span><span class="ln"><span>the first visit.</span></span></h1>
+  <p class="lead">Departments, doctors, OPD booking and 24/7 emergency access, brought together in one premium website that patients and families trust.</p>
+  <div class="ctas">
+   <a class="btn b-aqua" href="#contact">Get my hospital website <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+   <a class="btn b-ghost" href="#sample">See a sample</a>
+  </div>
+ </div>
+ <div class="h-foot">
+  <p class="built">Built for <b>multi-speciality hospitals</b>, nursing homes, maternity and diagnostic centres across India.</p>
+  <div class="h-cards">
+   <div class="glass gc1"><div class="er"><span class="dot"></span><small>Emergency 24/7</small></div><strong>One tap to call</strong><p>An emergency button on every page, on every phone.</p><div class="call"><span>Call emergency</span><span>&#8599;</span></div></div>
+   <div class="glass gc2"><small>Find a doctor</small><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="typed">Cardiologist</span><span class="cur"></span></div><div class="slots"><span>10:00</span><span class="on">10:30</span><span>11:15</span><span>12:00</span></div></div>
+  </div>
+ </div>
+</header>
+
+<div class="tk" aria-hidden="true"><div class="tk-t">
+ <span>Multi-speciality hospitals</span><span>Nursing homes</span><span>Maternity hospitals</span><span>Eye hospitals</span><span>IVF centres</span><span>Diagnostic centres</span><span>Cancer centres</span>
+ <span>Multi-speciality hospitals</span><span>Nursing homes</span><span>Maternity hospitals</span><span>Eye hospitals</span><span>IVF centres</span><span>Diagnostic centres</span><span>Cancer centres</span>
+</div></div>
+
+<section class="sec" id="why"><div class="wrap why">
+ <div>
+  <span class="eb rv">Why it matters</span>
+  <h2 class="rv d1">Families choose a hospital <i class="s">online</i>, long before they arrive.</h2>
+  <div class="rows">
+   <div class="row rv"><span class="n">01</span><div><h3>They search</h3><p>"Best hospital near me", "cardiologist in my city", your hospital's name. If your website is outdated or missing, the search ends somewhere else.</p></div></div>
+   <div class="row rv d1"><span class="n">02</span><div><h3>They compare</h3><p>Departments, doctors, facilities, insurance and reviews. A clear, premium website signals the same standard of care you deliver on the ward.</p></div></div>
+   <div class="row rv d2"><span class="n">03</span><div><h3>They decide fast</h3><p>In an emergency or when booking OPD, every second counts. One tap to call, a simple booking form and directions make the decision easy.</p></div></div>
+  </div>
+ </div>
+ <div class="why-img rv d2"><img src="img/team.webp" alt="Hospital doctors and nurses standing together" loading="lazy"><div class="cap"><span class="s">Show the people behind the care.</span><small>Doctor profiles, departments and your team, presented with the polish they deserve.</small></div></div>
+</div></section>
+
+<section class="sec dark" id="departments"><div class="wrap" style="position:relative">
+ <div class="dep-h">
+  <div><span class="eb rv">Department pages</span><h2 class="rv d1" style="margin-top:22px">Every department gets a page<br>that shows its <i class="s">expertise</i>.</h2></div>
+  <p class="rv d2">Each speciality has its own page with treatments, doctors and booking, built to rank on Google for searches in your city.</p>
+ </div>
+ <div class="dep rv">
+  <div class="dl" id="dl"></div>
+  <div class="dp" id="dp"></div>
+ </div>
+</div></section>
+
+<section class="sec" id="features"><div class="wrap">
+ <span class="eb rv">What you get</span>
+ <h2 class="rv d1" style="margin-top:22px">Everything a modern hospital<br>needs, <i class="s">beautifully</i> done.</h2>
+ <div class="bento">
+  <div class="c c-dir rv">
+   <h3>Doctor directory</h3><p>Patients filter by speciality and book with the right doctor in seconds. Try it below.</p>
+   <div class="fil" id="fil"><button class="on" data-f="all">All</button><button data-f="card">Cardiology</button><button data-f="ortho">Orthopaedics</button><button data-f="gyn">Gynaecology</button><button data-f="paed">Paediatrics</button></div>
+   <div class="dgrid" id="dgrid"></div>
+   <p class="ft">Sample doctors shown are fictional.</p>
+  </div>
+  <div class="c c-em rv d1"><div class="er"><span class="dot"></span><span>Emergency</span></div><div class="big-n">24/7</div><h3>Emergency, always visible</h3><p>A sticky emergency call button and ambulance number on every page and every screen.</p></div>
+  <div class="c c-opd rv d2"><h3 style="margin-bottom:16px">OPD booking</h3><div class="cal"><div>Mon<b>22</b></div><div class="on">Tue<b>23</b></div><div>Wed<b>24</b></div><div>Thu<b>25</b></div></div><div class="slots"><span>09:30</span><span class="on">10:15</span><span>11:00</span><span>12:30</span></div><p>Appointment requests go straight to your front desk on WhatsApp.</p></div>
+  <div class="c rv"><h3 style="margin-bottom:16px">Health packages</h3><div class="pk"><div>Full body checkup<em>Book</em></div><div>Heart health package<em>Book</em></div><div>Women's wellness<em>Book</em></div></div><p>Sell preventive checkups online, with your own packages and prices.</p></div>
+  <div class="c rv d1"><h3 style="margin-bottom:16px">Insurance and TPA</h3><div class="ins"><span>Cashless partners</span><span>TPA desk</span><span>Govt. schemes</span><span>Corporate tie-ups</span></div><p>Show the insurers and schemes you accept, which is one of the first things families check.</p></div>
+  <div class="c c-ai rv d2"><div class="lg">AiClinzy</div><h3>Connect your software</h3><p>Link appointments with AiClinzy, our clinic and hospital management software, for records and billing.</p></div>
+  <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Branches and directions</h3><p>Multiple locations, each with its own map, timings and contacts.</p></div>
+  <div class="c rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Patient stories and blog</h3><p>Health articles and patient stories that build trust and bring visitors from Google.</p></div>
+  <div class="c rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Fast, secure and found</h3><p>SSL, speed optimisation, basic SEO and Google Business Profile setup.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="sample" style="padding-top:0"><div class="wrap smp">
+ <div>
+  <span class="eb rv">Sample</span>
+  <h2 class="rv d1" style="margin-top:22px">See what your hospital website <i class="s">could</i> look like.</h2>
+  <ul class="rv d2"><li>Home and about the hospital<span>01</span></li><li>Departments and specialities<span>02</span></li><li>Find a doctor<span>03</span></li><li>Facilities and health packages<span>04</span></li><li>Insurance, blog and contact<span>05</span></li></ul>
+  <p class="fine">Sample design with a fictional hospital and demo images.</p>
+ </div>
+ <div class="rv d2">
+  <div class="br">
+   <div class="bb"><i></i><i></i><i></i><span>avanyahospital.in</span></div>
+   <div class="ms">
+    <div class="ms-em"><span>&#9679; Emergency 24/7: 1800 XXX XXXX</span><span>Ambulance on call</span></div>
+    <div class="ms-n"><b><i></i>Avanya Hospital</b><span>Departments<i style="font-style:normal">Doctors</i>Packages<i style="font-style:normal">Insurance</i></span><em>Book OPD</em></div>
+    <div class="ms-h"><img src="img/hero.webp" alt="" loading="lazy"><h4>Advanced care, <i class="s">close to home.</i></h4><div class="q"><span>Search doctor or speciality</span><em>Search</em></div></div>
+    <div class="ms-d"><div>Cardiology<small>Heart care</small></div><div>Orthopaedics<small>Bones and joints</small></div><div>Gynaecology<small>Women's health</small></div><div>Paediatrics<small>Child care</small></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec az" id="aiclinzy"><div class="wrap az-g">
+ <div>
+  <span class="eb rv">Also from Rise With Tech</span>
+  <h2 class="rv d1" style="margin-top:22px">Your website brings patients in. <i class="s">AiClinzy</i> runs the day.</h2>
+  <p class="lead2 rv d2">AiClinzy is our AI-powered clinic and OPD management software, built for Indian healthcare. Connect it to your website and appointment requests flow straight into your OPD queue.</p>
+  <div class="az-f rv d2">
+   <div><b>Live OPD queue</b><small>Front desk in one tap, right up to the waiting-room TV.</small></div>
+   <div><b>AI Scribe</b><small>Writes the prescription while the doctor talks. Review and sign.</small></div>
+   <div><b>Patient records</b><small>History, visits, prescriptions and lab reports in one place.</small></div>
+   <div><b>GST-ready billing</b><small>Every rupee tracked, with WhatsApp reminders sent automatically.</small></div>
+  </div>
+  <div class="az-c rv d3"><a class="btn b-aqua" href="https://aiclinzy.com" target="_blank" rel="noopener">Explore AiClinzy <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a><span class="note">Launching soon. Join the waitlist at aiclinzy.com</span></div>
+ </div>
+ <div class="rv d2">
+  <div class="app" aria-hidden="true">
+   <aside><span class="al">AiClinzy</span><span class="on">Dashboard</span><span>OPD queue</span><span>Patients</span><span>Prescriptions</span><span>Lab reports</span><span>Billing</span><span>Pharmacy</span></aside>
+   <main>
+    <div class="ab brief"><h5>AI briefing <em style="color:var(--aqua)">Today</em></h5><p>Good morning. 42 appointments today, 6 from the website. Dr. Rao's OPD is fully booked after 11 AM.</p></div>
+    <div class="ab"><div class="kp"><div><b>42</b><small>Appointments</small></div><div><b>6</b><small>From website</small></div><div><b>18</b><small>Lab reports</small></div></div></div>
+    <div class="ab"><h5>OPD queue <em>Live</em></h5><div class="qu"><div class="now"><i>12</i><span>Ritika Sharma</span><em>With doctor</em></div><div><i>13</i><span>Aman Verma</span><em>Next</em></div><div><i>14</i><span>Sunita Rao</span><em>Booked online</em></div></div></div>
+    <div class="ab scribe"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>AI Scribe is listening and drafting the prescription</span></div>
+   </main>
+  </div>
+  <p style="font-size:12.5px;color:rgba(255,255,255,.45);margin-top:14px">Illustrative preview with sample data.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+ <span class="eb rv">Process and pricing</span>
+ <h2 class="rv d1" style="margin-top:22px">Live in <i class="s">3 weeks.</i><br>One transparent price.</h2>
+ <div class="pp">
+  <div class="steps">
+   <div class="st rv"><span class="n">01</span><h3>Discovery call</h3><p>We understand your departments, doctors, branches and goals.</p></div>
+   <div class="st rv d1"><span class="n">02</span><h3>Content and design</h3><p>We write the content and design a premium look around your hospital.</p></div>
+   <div class="st rv d2"><span class="n">03</span><h3>Review with your team</h3><p>Management reviews every page. We refine until it is right.</p></div>
+   <div class="st rv d3"><span class="n">04</span><h3>Launch and support</h3><p>Go live on your domain with SSL, SEO setup and a year of support.</p></div>
+  </div>
+  <div class="price rv d1">
+   <h3>Hospital website</h3>
+   <div class="amt"><small>Starting at ₹</small><strong>29,999</strong></div>
+   <p class="sub">One-time project fee. Final quote depends on departments and branches.</p>
+   <ul><li>Custom 15+ page website</li><li>Department pages and doctor directory</li><li>OPD booking, WhatsApp and emergency call</li><li>Health packages and insurance pages</li><li>Multi-branch support</li><li>1 year of hosting, SSL and support</li></ul>
+   <a class="btn b-aqua" href="#contact">Get my hospital website <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap faq">
+ <div class="lft"><span class="eb rv">FAQ</span><h2 class="rv d1" style="margin-top:22px">Questions from <i class="s">hospital</i> teams.</h2><p class="rv d2">Anything else? Message us on WhatsApp and we will answer within a few hours.</p><a class="btn b-navy rv d2" href="#contact">Talk to us <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a></div>
+ <div class="rv d1">
+  <div class="q open"><button>We already have a website. Can you redesign it? <i>+</i></button><div class="a"><div><p>Yes. We move your existing content, improve it, and rebuild the site with a modern design, department pages and booking. Your domain stays the same.</p></div></div></div>
+  <div class="q"><button>How many departments and doctors can we add? <i>+</i></button><div class="a"><div><p>As many as you need. Each department gets its own page, and the doctor directory grows with your team.</p></div></div></div>
+  <div class="q"><button>Can our staff update doctors and timings? <i>+</i></button><div class="a"><div><p>Yes. We can add a simple admin panel so your team can update doctors, timings and packages without technical help.</p></div></div></div>
+  <div class="q"><button>Will it work for multiple branches? <i>+</i></button><div class="a"><div><p>Yes. Each branch can have its own address, map, timings, departments and contact numbers.</p></div></div></div>
+  <div class="q"><button>Will the website rank on Google? <i>+</i></button><div class="a"><div><p>We set up SEO for every department page, Google Search Console and your Google Business Profile. No one can guarantee a position, but a well-built site gives you the strongest start.</p></div></div></div>
+  <div class="q"><button>Can it connect with hospital software? <i>+</i></button><div class="a"><div><p>Yes. Appointments can connect with AiClinzy, our clinic and hospital management software, or we can discuss your existing system.</p></div></div></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="ct rv">
+ <div class="ct-l"><img src="img/ward.webp" alt="" loading="lazy"><span class="eb">Get started</span><h2>Let's build a website worthy of your <i class="s">hospital.</i></h2><p>Share a few details and we will reply on WhatsApp with a plan, timeline and quote.</p><div class="inf"><div><small>WhatsApp</small><b>+91 70428 38377</b></div><div><small>Serving</small><b>Hospitals across India</b></div></div></div>
+ <form id="lead">
+  <h3>Tell us about your hospital</h3><p>Takes less than a minute.</p>
+  <div class="fg">
+   <div class="full"><label for="hn">Hospital name</label><input id="hn" required placeholder="e.g. Avanya Multispeciality Hospital"></div>
+   <div><label for="nm">Your name</label><input id="nm" required placeholder="Full name"></div>
+   <div><label for="rl">Your role</label><select id="rl"><option>Owner or director</option><option>Administrator</option><option>Marketing</option><option>Doctor</option></select></div>
+   <div><label for="ci">City</label><input id="ci" required placeholder="e.g. Lucknow"></div>
+   <div><label for="bd">Beds</label><select id="bd"><option>Under 50 beds</option><option>50 to 150 beds</option><option>150+ beds</option></select></div>
+   <div><label for="br">Branches</label><select id="br"><option>1 location</option><option>2 to 3 locations</option><option>4 or more</option></select></div>
+   <div><label for="ws">Current website</label><select id="ws"><option>No website yet</option><option>Have one, needs redesign</option></select></div>
+  </div>
+  <button class="btn b-navy" type="submit">Continue on WhatsApp <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
+  <p class="fine">We reply on WhatsApp, usually within a few hours.</p>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="ft">
+  <div><img src="img/logo-dark.webp" alt="Rise With Tech" width="160" height="40"><p>Rise With Tech builds premium websites and software for doctors, clinics and hospitals, including AiClinzy, our clinic management software.</p></div>
+  <div><h4>Quick links</h4><ul><li><a href="#why">Why it matters</a></li><li><a href="#departments">Departments</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>More samples</h4><ul><li><a href="/demo/ortho">Orthopaedic doctor</a></li><li><a href="/demo/derma">Dermatologist</a></li><li><a href="/demo/dental">Dental clinic</a></li><li><a href="https://aiclinzy.com">AiClinzy</a></li></ul></div>
+ </div>
+ <div class="giant">Rise With <i class="s">Tech</i></div>
+ <div class="fb"><span>© 2026 Rise With Tech Web Services OPC Pvt Ltd</span><span>Sample hospital content on this page is fictional.</span></div>
+</div></footer>
+
+<script>
+const WA_NUMBER="917042838377";
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// typing
+const words=["Cardiologist","Orthopaedic surgeon","Gynaecologist","Paediatrician","Neurologist"];let wi=0;const ty=document.getElementById('typed');
+setInterval(()=>{wi=(wi+1)%words.length;ty.textContent=words[wi]},2200);
+
+// departments
+const D=[
+ ["Cardiology","Heart care,","with precision.","Advanced cardiac care from diagnosis to recovery, with a dedicated cath lab and cardiac ICU.",["Angiography","Angioplasty","Bypass surgery","Cardiac ICU"],"consult",6],
+ ["Orthopaedics","Move freely,","again.","Joint replacement, spine care and sports injury treatment with faster recovery.",["Knee replacement","Spine surgery","Arthroscopy","Fracture care"],"team",5],
+ ["Gynaecology","Care for women,","at every stage.","Maternity, high-risk pregnancy, fertility and women's wellness under one roof.",["Normal delivery","High-risk pregnancy","Laparoscopy","NICU"],"ward",7],
+ ["Paediatrics","Gentle care for","little ones.","Child-friendly care from newborn checks to vaccinations and paediatric ICU.",["Vaccination","Newborn care","PICU","Growth clinic"],"ward",4],
+ ["Neurology","Expert care for","brain and spine.","Stroke response, epilepsy care and neurosurgery with round-the-clock support.",["Stroke unit","EEG and EMG","Neurosurgery","Headache clinic"],"consult",3],
+ ["Surgery and OT","Modern theatres,","skilled hands.","Modular operation theatres for general, laparoscopic and advanced surgery.",["Laparoscopic","Modular OT","Day care","Post-op ICU"],"ot",8]
+];
+const cols=["#11A98F","#14315A","#3E7BFA","#E28A5A","#8A6CF0"];
+const dl=document.getElementById('dl'),dp=document.getElementById('dp');let di=0,dt;
+D.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`${d[0]}<em>View page</em><span class="bar"></span>`;b.onclick=()=>{show(i);restart()};dl.appendChild(b)});
+function show(i){di=i;const d=D[i];[...dl.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i){const bar=b.querySelector('.bar');bar.style.animation='none';bar.offsetWidth;bar.style.animation=''}});
+ const av=Array.from({length:4},(_,k)=>`<b style="background:${cols[(i+k)%5]}">${"ARSMKP"[(i+k)%6]}</b>`).join('');
+ dp.innerHTML=`<div class="dp-t fade"><span class="crumb">Departments / ${d[0]}</span><h3>${d[1]} <i class="s">${d[2]}</i></h3><p>${d[3]}</p><div class="tags">${d[4].map(t=>`<span>${t}</span>`).join('')}</div><div class="dp-f"><span class="docs"><span class="av">${av}</span>${d[6]} specialists</span><span class="mini">Book OPD</span></div></div><div class="dp-i fade"><img src="img/${d[5]}.webp" alt=""><span class="stamp">${d[0]} department</span></div>`}
+function restart(){clearInterval(dt);dt=setInterval(()=>show((di+1)%D.length),5000)}
+show(0);restart();
+
+// doctor directory
+const DOC=[["Dr. Arvind Rao","Cardiology","card"],["Dr. Meera Iyer","Gynaecology","gyn"],["Dr. Sameer Khan","Orthopaedics","ortho"],["Dr. Priya Nair","Paediatrics","paed"],["Dr. Rohit Sinha","Cardiology","card"],["Dr. Kavya Menon","Gynaecology","gyn"],["Dr. Vikram Joshi","Orthopaedics","ortho"],["Dr. Ananya Das","Paediatrics","paed"],["Dr. Neha Kapoor","Cardiology","card"]];
+const dg=document.getElementById('dgrid');
+DOC.forEach((d,i)=>{const e=document.createElement('div');e.className='dc';e.dataset.f=d[2];e.innerHTML=`<b style="background:${cols[i%5]}">${d[0].split(' ')[1][0]}${d[0].split(' ')[2][0]}</b><div><strong>${d[0]}</strong><small>${d[1]}</small></div>`;dg.appendChild(e)});
+document.querySelectorAll('#fil button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;dg.querySelectorAll('.dc').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.f!==f))});
+
+// faq
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.contains('open');document.querySelectorAll('.q').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')}));
+
+// form
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+const msg=`Hi Rise With Tech, I would like a website for our hospital.\n\nHospital: ${v('hn')}\nName: ${v('nm')} (${v('rl')})\nCity: ${v('ci')}\nBeds: ${v('bd')}\nBranches: ${v('br')}\nCurrent website: ${v('ws')}`;
+window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank')});
+</script>
+</body>
+</html>
