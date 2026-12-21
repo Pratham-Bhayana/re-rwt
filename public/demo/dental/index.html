@@ -48,7 +48,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.045em;font-w
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 0%,var(--blue) 30%,rgba(114,174,231,0) 52%)}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 nav{display:flex;align-items:center;justify-content:space-between;padding:28px 48px;position:relative;z-index:3}
-nav .logo img{height:38px}
+nav .logo img{height:38px;width:auto}
 nav ul{display:flex;gap:40px;list-style:none}
 nav ul a{color:rgba(255,255,255,.72);font-size:16px;transition:color .2s}
 nav ul a:hover,nav ul a.on{color:#fff}
@@ -62,8 +62,8 @@ nav .btn i{width:34px;height:34px}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
 .row3{display:flex;align-items:center;gap:18px;margin-top:30px;animation:fade 1s .5s both}
 .row3 .rt{max-width:240px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
-.avs{display:flex;animation:fade 1s .6s both}
-.avs img,.avs>span{width:64px;height:64px;border-radius:50%;border:3px solid var(--blue);margin-left:-14px;object-fit:cover}
+.avs{display:flex;flex:none;animation:fade 1s .6s both}
+.avs img,.avs>span{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--blue);margin-left:-14px;object-fit:cover}
 .avs img:first-child{margin-left:0}
 .avs>span{background:#fff;color:var(--blue-d);display:grid;place-items:center;font-size:15px;font-weight:500;text-align:center;line-height:1.05}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -231,7 +231,7 @@ form .fine{font-size:13px;color:var(--mut);margin-top:12px}
 /* FOOTER */
 footer{background:var(--ink);color:#fff;margin:110px 12px 12px;border-radius:36px;padding:64px 0 28px;overflow:hidden}
 .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.ft img{height:40px}
+.ft img{height:40px;width:auto}
 .ft p{color:#9FB0C7;margin:20px 0 24px;line-height:1.6;max-width:400px}
 .ft h4{font-size:14px;color:#6F829C;font-weight:500;margin-bottom:16px}
 .ft ul{list-style:none;display:grid;gap:11px}
@@ -242,9 +242,10 @@ footer{background:var(--ink);color:#fff;margin:110px 12px 12px;border-radius:36p
 /* RESPONSIVE */
 @media(max-width:1020px){
  nav ul{display:none}
- .hero-img img{height:62%;right:-22%}
- .hero-img::after{background:linear-gradient(180deg,var(--blue) 40%,rgba(114,174,231,0) 62%)}
- .hero{min-height:auto;padding-bottom:440px}
+ .spark{display:none}
+ .hero-img img{height:auto;width:110%;right:-12%}
+ .hero-img::after{background:linear-gradient(180deg,var(--blue) 0%,var(--blue) calc(100% - 72vw),rgba(114,174,231,0) calc(100% - 62vw))}
+ .hero{min-height:auto;padding-bottom:min(640px,68vw)}
  .blob{display:none}
  .badge{left:auto;right:24px;bottom:24px;width:130px;height:130px}
  .bento{grid-template-columns:1fr 1fr}
@@ -262,10 +263,22 @@ footer{background:var(--ink);color:#fff;margin:110px 12px 12px;border-radius:36p
  .hero h1{font-size:15.5vw}
  .avs img,.avs span{width:58px;height:58px}
  .hero p.lead{font-size:17px}
- .hero{padding-bottom:300px}
- .hero-img img{height:44%;right:-40%}
- .hero-img::after{background:linear-gradient(180deg,var(--blue) 52%,rgba(114,174,231,0) 70%)}
- .badge{width:112px;height:112px;right:16px;bottom:16px}
+ .hero{padding-bottom:calc(100vw - 10px)}
+ .hero-img img{height:auto;width:160%;right:-14%;bottom:0}
+ .hero-img::after{background:linear-gradient(180deg,var(--blue) 0%,var(--blue) calc(100% - 100vw - 20px),rgba(114,174,231,0) calc(100% - 100vw + 60px))}
+ .badge{width:104px;height:104px;left:16px;right:auto;bottom:16px}
+ .row3{gap:14px}
+ .row3 .rt{font-size:14px}
+ .avs img,.avs>span{width:52px;height:52px;margin-left:-12px}
+ .avs>span svg{width:22px;height:22px}
+ .hero-ctas .btn{width:100%;justify-content:space-between}
+ .hero-ctas .btn-ghost{justify-content:center}
+ .ic{margin-bottom:26px}
+ .b-photo{min-height:340px}
+ .big{font-size:52px}
+ .price .amt strong{font-size:58px}
+ .ct-l img{width:150%;right:-55%}
+ .giant{font-size:14.2vw}
  .badge .ar{width:30px;height:30px}
  .mq-t{font-size:18px}
  .bento,.feat{grid-template-columns:1fr}
