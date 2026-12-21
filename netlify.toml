@@ -58,6 +58,18 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/demo/derma"
+  to = "/demo/derma/index.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/derma/"
+  to = "/demo/derma/index.html"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/demo/*"
   [headers.values]
