@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Websites for Dental Clinics | Rise With Tech</title>
+<meta name="description" content="Modern websites for dental clinics: treatment pages, dentist profiles, smile gallery and online appointments. Live in 7 days.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your dental clinic deserves a website that smiles back">
+<meta property="og:description" content="Treatments, dentists, smile gallery and online booking. A custom website for your clinic, live in 7 days.">
+<meta property="og:image" content="https://risewithtech.com/demo/dental/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://risewithtech.com/demo/dental">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your dental clinic deserves a website that smiles back">
+<meta name="twitter:description" content="A custom website for your clinic, live in 7 days.">
+<meta name="twitter:image" content="https://risewithtech.com/demo/dental/img/og-share.jpg">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--blue:#72AEE7;--blue-d:#2E6DB8;--blue-l:#E8F1FB;--lime:#E4F86A;--ink:#0E1A2B;--mut:#5B6B80;--bg:#F3F7FC;--card:#fff;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.045em;font-weight:500}
+.sec{padding:110px 0}
+.btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:8px 8px 8px 24px;font-weight:500;font-size:16px;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--ink);font-style:normal}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-d{background:var(--ink);color:#fff}
+.arr{width:16px;height:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{position:relative;margin:12px;border-radius:36px;background:var(--blue);overflow:hidden;min-height:min(920px,calc(100vh - 24px));color:#fff;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-1}
+.hero-img img{position:absolute;right:-2%;bottom:0;height:100%;width:auto;max-width:none;object-fit:cover;animation:zoom 14s ease-out both}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 0%,var(--blue) 30%,rgba(114,174,231,0) 52%)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
+nav{display:flex;align-items:center;justify-content:space-between;padding:28px 48px;position:relative;z-index:3}
+nav .logo img{height:38px}
+nav ul{display:flex;gap:40px;list-style:none}
+nav ul a{color:rgba(255,255,255,.72);font-size:16px;transition:color .2s}
+nav ul a:hover,nav ul a.on{color:#fff}
+nav .btn{padding:6px 6px 6px 22px}
+nav .btn i{width:34px;height:34px}
+.hero-c{padding:40px 48px 60px;max-width:660px;position:relative;z-index:2}
+.hero h1{font-size:clamp(56px,8.6vw,132px);line-height:.92;letter-spacing:-.06em;font-weight:400}
+.hero h1>span{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1>span>b{display:inline-block;font-weight:400;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1>span:nth-child(2)>b{animation-delay:.1s}.hero h1>span:nth-child(3)>b{animation-delay:.2s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.row3{display:flex;align-items:center;gap:18px;margin-top:30px;animation:fade 1s .5s both}
+.row3 .rt{max-width:240px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85)}
+.avs{display:flex;animation:fade 1s .6s both}
+.avs img,.avs>span{width:64px;height:64px;border-radius:50%;border:3px solid var(--blue);margin-left:-14px;object-fit:cover}
+.avs img:first-child{margin-left:0}
+.avs>span{background:#fff;color:var(--blue-d);display:grid;place-items:center;font-size:15px;font-weight:500;text-align:center;line-height:1.05}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero p.lead{margin-top:26px;font-size:19px;line-height:1.5;color:rgba(255,255,255,.75);max-width:520px;animation:fade 1s .4s both}
+.hero p.lead b{color:#fff;font-weight:500}
+.hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;animation:fade 1s .55s both}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff;padding:14px 24px}
+.blob{position:absolute;left:48px;bottom:48px;z-index:2;display:flex;align-items:flex-end;gap:0;animation:fade 1s .8s both}
+.blob .cardb{background:#fff;color:var(--blue-d);padding:26px 30px;width:210px;border-radius:38px 46px 30px 52px/48px 36px 52px 34px;text-align:center}
+.blob .cardb strong{display:block;font-size:46px;letter-spacing:-.05em;font-weight:400;line-height:1}
+.blob .cardb small{font-size:16px;line-height:1.25;display:block;margin-top:6px}
+.badge{position:absolute;left:47%;bottom:36px;width:170px;height:170px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;z-index:3;transition:transform .3s}
+.badge:hover{transform:scale(1.06)}
+.badge svg.t{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge .ar{width:44px;height:44px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;z-index:1;animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.burger{display:none;background:none;border:0;color:#fff}
+
+/* MARQUEE */
+.mq{background:var(--lime);margin:0 12px;border-radius:20px;overflow:hidden;padding:20px 0}
+.mq-t{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite;font-size:22px;letter-spacing:-.03em}
+.mq-t span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.mq-t span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* WHY */
+.why-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.why-h p{max-width:380px;color:var(--mut);font-size:17px;line-height:1.55}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.b{background:var(--card);border-radius:var(--r);padding:30px;position:relative;overflow:hidden}
+.b h3{font-size:24px;letter-spacing:-.03em;font-weight:500;margin-bottom:10px}
+.b p{color:var(--mut);line-height:1.55;font-size:15.5px}
+.b-photo{grid-row:span 2;padding:0;min-height:520px;color:#fff}
+.b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(14,26,43,.78))}
+.b-photo .in{position:absolute;left:30px;right:30px;bottom:30px;z-index:2}
+.b-photo p{color:rgba(255,255,255,.8)}
+.b-blue{background:var(--blue);color:#fff}
+.b-blue p{color:rgba(255,255,255,.82)}
+.b-lime{background:var(--lime)}
+.b-lime p{color:#3c4a1a}
+.gsearch{background:#fff;border-radius:999px;display:flex;align-items:center;gap:10px;padding:12px 18px;color:var(--ink);font-size:15px;margin-bottom:22px}
+.gsearch .cur{width:2px;height:18px;background:var(--blue-d);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.big{font-size:64px;letter-spacing:-.06em;line-height:1;font-weight:400;margin:8px 0 14px}
+.res{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.res div{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.res div.me{background:var(--blue-l);outline:2px solid var(--blue)}
+.res em{font-style:normal;font-size:12px;color:var(--blue-d);font-weight:500}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.f{background:#fff;border-radius:var(--r);padding:30px;transition:transform .35s,background .35s;position:relative}
+.f:hover{transform:translateY(-6px);background:var(--blue);color:#fff}
+.f:hover p{color:rgba(255,255,255,.85)}
+.f:hover .ic{background:var(--lime);color:var(--ink)}
+.ic{width:56px;height:56px;border-radius:18px;background:var(--blue-l);color:var(--blue-d);display:grid;place-items:center;margin-bottom:46px;transition:.35s}
+.ic svg{width:26px;height:26px}
+.f h3{font-size:21px;letter-spacing:-.03em;font-weight:500;margin-bottom:10px}
+.f p{color:var(--mut);font-size:15px;line-height:1.55;transition:color .35s}
+.f .n{position:absolute;top:30px;right:30px;font-size:14px;color:var(--mut)}
+.f:hover .n{color:rgba(255,255,255,.7)}
+
+/* BEFORE AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.ba-wrap p.d{color:var(--mut);font-size:17px;line-height:1.6;margin:22px 0 28px}
+.ba-wrap ul{list-style:none;display:grid;gap:12px}
+.ba-wrap li{display:flex;gap:12px;align-items:center;font-size:16px}
+.ba-wrap li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A2B' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;flex:none}
+.ba{--p:46%;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--blue)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ba .bf{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0);filter:sepia(.55) saturate(1.5) hue-rotate(-8deg) brightness(.93)}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A2B' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ba .lb{position:absolute;top:18px;background:rgba(255,255,255,.9);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500}
+.ba .l1{left:18px}.ba .l2{right:18px}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* SAMPLE */
+.sample{background:var(--ink);color:#fff;margin:0 12px;border-radius:36px}
+.sample .tag{color:rgba(255,255,255,.6)}
+.s-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;margin-top:48px;align-items:start}
+.browser{background:#1B2A40;border-radius:22px;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.bbar{display:flex;align-items:center;gap:7px;padding:6px 8px 12px}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#3A4C66}
+.bbar span{margin-left:12px;background:#0E1A2B;border-radius:999px;padding:6px 14px;font-size:12.5px;color:#9FB0C7}
+.mock{background:var(--blue);border-radius:14px;overflow:hidden;position:relative;color:#fff;aspect-ratio:16/10}
+.mock img{position:absolute;right:-6%;bottom:0;height:100%;width:auto;max-width:none}
+.mock::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 25%,transparent 60%)}
+.mock .mn{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:12px}
+.mock .mn b{font-size:15px;font-weight:600;display:flex;gap:6px;align-items:center}
+.mock .mn b svg{width:18px;height:18px;color:var(--lime)}
+.mock .mn span{display:flex;gap:16px;opacity:.85}
+.mock .mn em{font-style:normal;background:#fff;color:var(--ink);padding:6px 12px;border-radius:999px}
+.mock .mc{position:relative;z-index:2;padding:10px 22px}
+.mock h4{font-size:clamp(26px,4vw,46px);font-weight:400;letter-spacing:-.05em;line-height:.95;max-width:330px}
+.mock p{font-size:12.5px;opacity:.85;max-width:250px;margin:12px 0 14px;line-height:1.45}
+.mock .mb{display:inline-block;background:var(--lime);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.chips div{background:#0E1A2B;border-radius:12px;padding:12px;font-size:13px}
+.chips small{display:block;color:#8597B0;font-size:11.5px;margin-top:3px}
+.s-side{display:grid;gap:14px}
+.s-side .sc{background:#18263A;border-radius:22px;padding:26px}
+.s-side h3{font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:8px}
+.s-side p{color:#9FB0C7;font-size:15px;line-height:1.55}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pages span{border:1px solid #2E405A;border-radius:999px;padding:7px 12px;font-size:13px;color:#C9D5E4}
+.s-side .fine{font-size:13px;color:#6F829C}
+
+/* PROCESS + PRICE */
+.pp{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:48px}
+.steps{background:#fff;border-radius:var(--r);padding:16px}
+.st{display:flex;gap:20px;padding:22px;border-radius:20px;transition:background .3s}
+.st:hover{background:var(--bg)}
+.st b{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blue-l);color:var(--blue-d);display:grid;place-items:center;font-weight:500}
+.st h3{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.st p{color:var(--mut);font-size:15px;line-height:1.5}
+.price{background:var(--blue);color:#fff;border-radius:var(--r);padding:38px;position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.3);right:-110px;top:-110px}
+.price h3{font-size:24px;font-weight:500;letter-spacing:-.03em}
+.price .amt{display:flex;align-items:baseline;gap:8px;margin:26px 0 6px}
+.price .amt small{font-size:15px;opacity:.85}
+.price .amt strong{font-size:72px;font-weight:400;letter-spacing:-.06em;line-height:1}
+.price .sub{font-size:14px;opacity:.85}
+.price ul{list-style:none;display:grid;gap:12px;margin:28px 0 32px}
+.price li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.price li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A2B' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.faq .lft p{color:var(--mut);font-size:17px;line-height:1.55;margin:20px 0 28px}
+.q{background:#fff;border-radius:22px;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;font:inherit;font-size:17px;font-weight:500;letter-spacing:-.02em;padding:22px 24px;text-align:left;color:var(--ink);cursor:pointer}
+.q button i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;transition:transform .3s,background .3s}
+.q.open button i{transform:rotate(45deg);background:var(--lime)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 24px 22px;color:var(--mut);line-height:1.6;font-size:15.5px}
+
+/* CONTACT */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ct-l{background:var(--blue);border-radius:var(--r);color:#fff;padding:44px;position:relative;overflow:hidden;min-height:560px}
+.ct-l img{position:absolute;right:-30%;bottom:-6%;width:120%;max-width:none;z-index:0}
+.ct-l::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--blue) 30%,rgba(114,174,231,0) 70%)}
+.ct-l>:not(img){position:relative;z-index:2}
+.ct-l h2{color:#fff}
+.ct-l p{color:rgba(255,255,255,.85);margin-top:18px;font-size:17px;line-height:1.55;max-width:380px}
+form{background:#fff;border-radius:var(--r);padding:40px}
+form h3{font-size:24px;font-weight:500;letter-spacing:-.03em;margin-bottom:24px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:7px}
+input,select{width:100%;font:inherit;font-size:16px;padding:15px 16px;border-radius:14px;border:1px solid #DCE5F0;background:var(--bg);color:var(--ink);outline:none;transition:border .2s}
+input:focus,select:focus{border-color:var(--blue)}
+.full{grid-column:1/-1}
+form .btn{width:100%;justify-content:space-between;margin-top:22px;border:0;cursor:pointer;font:inherit;font-weight:500;font-size:16px}
+form .fine{font-size:13px;color:var(--mut);margin-top:12px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.info div{background:#fff;border-radius:22px;padding:24px}
+.info small{color:var(--mut);font-size:13px}
+.info b{display:block;font-weight:500;font-size:18px;margin-top:6px;letter-spacing:-.02em}
+
+/* FOOTER */
+footer{background:var(--ink);color:#fff;margin:110px 12px 12px;border-radius:36px;padding:64px 0 28px;overflow:hidden}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.ft img{height:40px}
+.ft p{color:#9FB0C7;margin:20px 0 24px;line-height:1.6;max-width:400px}
+.ft h4{font-size:14px;color:#6F829C;font-weight:500;margin-bottom:16px}
+.ft ul{list-style:none;display:grid;gap:11px}
+.ft ul a:hover{color:var(--lime)}
+.giant{font-size:clamp(60px,13.4vw,196px);letter-spacing:-.065em;font-weight:500;line-height:.85;margin-top:70px;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;gap:20px;color:#6F829C;font-size:13.5px;margin-top:28px;flex-wrap:wrap}
+
+/* RESPONSIVE */
+@media(max-width:1020px){
+ nav ul{display:none}
+ .hero-img img{height:62%;right:-22%}
+ .hero-img::after{background:linear-gradient(180deg,var(--blue) 40%,rgba(114,174,231,0) 62%)}
+ .hero{min-height:auto;padding-bottom:440px}
+ .blob{display:none}
+ .badge{left:auto;right:24px;bottom:24px;width:130px;height:130px}
+ .bento{grid-template-columns:1fr 1fr}
+ .b-photo{grid-row:auto;grid-column:1/-1;min-height:380px}
+ .feat{grid-template-columns:1fr 1fr}
+ .ba-wrap,.s-grid,.pp,.faq,.ct{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .sec{padding:80px 0}
+ nav{padding:20px 20px}
+ nav .logo img{height:30px}
+ nav .btn{font-size:14px;padding:4px 4px 4px 16px}
+ .hero-c{padding:24px 20px 40px}
+ .hero h1{font-size:15.5vw}
+ .avs img,.avs span{width:58px;height:58px}
+ .hero p.lead{font-size:17px}
+ .hero{padding-bottom:300px}
+ .hero-img img{height:44%;right:-40%}
+ .hero-img::after{background:linear-gradient(180deg,var(--blue) 52%,rgba(114,174,231,0) 70%)}
+ .badge{width:112px;height:112px;right:16px;bottom:16px}
+ .badge .ar{width:30px;height:30px}
+ .mq-t{font-size:18px}
+ .bento,.feat{grid-template-columns:1fr}
+ .chips{grid-template-columns:1fr 1fr}
+ .mock{aspect-ratio:4/5}
+ .mock img{height:58%;right:-30%}
+ .mock::after{background:linear-gradient(180deg,var(--blue) 45%,transparent 70%)}
+ .mock .mn span{display:none}
+ .fg{grid-template-columns:1fr}
+ form,.ct-l,.price{padding:28px}
+ .ct-l{min-height:460px}
+ .info{grid-template-columns:1fr}
+ .ft{grid-template-columns:1fr}
+ .sample,.mq{margin:0 8px}
+ .hero{margin:8px}
+ footer{margin:80px 8px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="hero-img"><img src="img/hero.webp" alt="Giant white tooth on a dental implant being polished by miniature dentists" width="1536" height="1024"></div>
+ <nav>
+  <a class="logo" href="#top"><img src="img/logo-white.webp" alt="Rise With Tech" width="160" height="40"></a>
+  <ul>
+   <li><a class="on" href="#why">Why</a></li>
+   <li><a href="#features">Features</a></li>
+   <li><a href="#sample">Sample</a></li>
+   <li><a href="#pricing">Pricing</a></li>
+   <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn btn-w" href="#contact">Contact <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+ </nav>
+ <div class="hero-c">
+  <h1><span><b>Bring More</b></span><span><b>Smiles To</b></span><span><b>Your Clinic</b></span></h1>
+  <div class="row3"><span class="avs"><img src="img/av1.webp" alt="" width="64" height="64"><img src="img/av2.webp" alt="" width="64" height="64"><span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.6 1 5.5 2.5 5.5S9 18 10 15.5c.5-1.2 1-1.5 2-1.5s1.5.3 2 1.5c1 2.5 1 5.5 2.5 5.5S18.6 18.1 19 15.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></span></span><p class="rt">Treatments, dentists and booking in one place. Live in 7 days.</p></div>
+  <p class="lead">We build <b>modern websites for dental clinics</b>, with treatment pages, your dentists, a smile gallery and <b>online appointments</b>.</p>
+  <div class="hero-ctas">
+   <a class="btn btn-w" href="#contact">Get my clinic website <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+   <a class="btn btn-ghost" href="#sample">See a sample</a>
+  </div>
+ </div>
+ <a class="badge" href="#contact" aria-label="Book a free demo">
+  <svg class="t" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-size="16.5" font-family="Inter" font-weight="600" letter-spacing="3.2" fill="#0E1A2B"><textPath href="#c">BOOK A FREE DEMO • BOOK A FREE DEMO •</textPath></text></svg>
+  <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 18L18 6M8 6h10v10"/></svg>
+ </a>
+ <i class="spark" style="left:62%;top:22%"></i><i class="spark" style="left:88%;top:30%;animation-delay:1.2s"></i><i class="spark" style="left:70%;top:58%;animation-delay:2.1s"></i><i class="spark" style="left:93%;top:66%;animation-delay:.6s"></i>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-t">
+ <span>Dental implants</span><span>Clear aligners</span><span>Root canal</span><span>Teeth whitening</span><span>Smile design</span><span>Kids dentistry</span><span>Braces</span><span>Crowns and bridges</span>
+ <span>Dental implants</span><span>Clear aligners</span><span>Root canal</span><span>Teeth whitening</span><span>Smile design</span><span>Kids dentistry</span><span>Braces</span><span>Crowns and bridges</span>
+</div></div>
+
+<section class="sec" id="why"><div class="wrap">
+ <div class="why-h rv">
+  <div><span class="tag">Why your clinic needs a website</span><h2 style="margin-top:16px">Your next patient is<br>searching right now.</h2></div>
+  <p>Before booking an implant or aligners, patients compare clinics online. A clear, trustworthy website is often what decides which chair they sit in.</p>
+ </div>
+ <div class="bento">
+  <div class="b b-photo rv"><img src="img/consult.webp" alt="Dentist explaining a treatment plan to a patient on a tablet" loading="lazy"><div class="in"><h3>Trust before the first visit</h3><p>Patients see your clinic, your dentists and your treatments before they ever walk in.</p></div></div>
+  <div class="b b-blue rv">
+   <div class="gsearch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B80" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>dentist near me<span class="cur"></span></div>
+   <h3>Be found on Google</h3><p>Show up for "dentist near me", treatment searches and your clinic name, with Maps, timings and directions.</p>
+  </div>
+  <div class="b rv">
+   <div class="res"><div>Other clinic <em>No website</em></div><div class="me">Your clinic <em>Website and booking</em></div><div>Other clinic <em>Old site</em></div></div>
+   <h3>Stand out locally</h3><p>A modern site makes you the obvious choice among clinics nearby.</p>
+  </div>
+  <div class="b b-lime rv"><div class="big">24/7</div><h3>Bookings while you sleep</h3><p>Patients request appointments any time, straight to your WhatsApp.</p></div>
+  <div class="b rv"><div class="big" style="color:var(--blue-d)">1 link</div><h3>Share it everywhere</h3><p>Instagram bio, Google profile, visiting cards and WhatsApp. One link that shows everything.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="features" style="padding-top:0"><div class="wrap">
+ <div class="rv"><span class="tag">What you get</span><h2 style="margin-top:16px">Everything a dental<br>clinic website needs.</h2></div>
+ <div class="feat">
+  <div class="f rv"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.6 1 5.5 2.5 5.5S9 18 10 15.5c.5-1.2 1-1.5 2-1.5s1.5.3 2 1.5c1 2.5 1 5.5 2.5 5.5S18.6 18.1 19 15.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></div><h3>Treatment pages</h3><p>A clear page for each service, from implants and aligners to RCT and whitening, written so patients understand it.</p></div>
+  <div class="f rv"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg></div><h3>Meet the dentists</h3><p>Profiles with qualifications, specialities and experience, so patients know who will treat them.</p></div>
+  <div class="f rv"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M8 12h-2M18 12h-2"/></svg></div><h3>Smile gallery</h3><p>Before and after results with an interactive slider, shared with patient consent.</p></div>
+  <div class="f rv"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></div><h3>Online appointments</h3><p>Booking form, WhatsApp and call buttons on every page. Requests reach you instantly.</p></div>
+  <div class="f rv"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Maps, timings and branches</h3><p>Location, directions, clinic hours and multiple branches, each with its own details.</p></div>
+  <div class="f rv"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>SEO, hosting and support</h3><p>Basic SEO, fast hosting, SSL and a year of support, so your site keeps working while you treat patients.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap ba-wrap">
+ <div class="rv">
+  <span class="tag">Smile gallery</span>
+  <h2 style="margin-top:16px">Let your results<br>do the talking.</h2>
+  <p class="d">Nothing convinces a patient like real results. Your website gets a before and after gallery that patients can slide through themselves.</p>
+  <ul><li>Works on mobile and desktop</li><li>Organised by treatment</li><li>Shared only with patient consent</li></ul>
+ </div>
+ <div class="rv">
+  <div class="ba" id="ba"><img src="img/ba.webp" alt="After" loading="lazy"><img class="bf" src="img/ba.webp" alt="Before" loading="lazy"><span class="hd"></span><span class="lb l1">Before</span><span class="lb l2">After</span></div>
+  <p class="note">Drag the slider. Demo images only; your real patient cases go here.</p>
+ </div>
+</div></section>
+
+<section class="sec sample" id="sample"><div class="wrap">
+ <div class="rv"><span class="tag">Sample</span><h2 style="margin-top:16px">See what your clinic<br>website could look like.</h2></div>
+ <div class="s-grid">
+  <div class="rv">
+   <div class="browser">
+    <div class="bbar"><i></i><i></i><i></i><span>smilecraftdental.in</span></div>
+    <div class="mock">
+     <img src="img/hero-sm.webp" alt="" loading="lazy">
+     <div class="mn"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 5 2 8 .4 2.6 1 5.5 2.5 5.5S9 18 10 15.5c.5-1.2 1-1.5 2-1.5s1.5.3 2 1.5c1 2.5 1 5.5 2.5 5.5S18.6 18.1 19 15.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>SmileCraft</b><span>Treatments<i>Dentists</i>Gallery</span><em>Book now</em></div>
+     <div class="mc"><h4>Restore your confident smile.</h4><p>Implants, aligners and painless root canals with advanced technology.</p><span class="mb">Book a consultation</span></div>
+    </div>
+    <div class="chips"><div>Implants<small>Fixed teeth</small></div><div>Aligners<small>Invisible braces</small></div><div>Root canal<small>Single sitting</small></div><div>Whitening<small>Brighter smile</small></div></div>
+   </div>
+  </div>
+  <div class="s-side rv">
+   <div class="sc"><h3>Designed around your clinic</h3><p>Your colours, your photos, your treatments and your team. Nothing is a generic template.</p></div>
+   <div class="sc"><h3>Pages included</h3><div class="pages"><span>Home</span><span>About the clinic</span><span>Our dentists</span><span>Treatments</span><span>Smile gallery</span><span>Blog</span><span>Contact and booking</span></div></div>
+   <p class="fine">Sample design with a fictional clinic and demo images.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+ <div class="rv"><span class="tag">Process and pricing</span><h2 style="margin-top:16px">Live in 7 days.<br>One simple price.</h2></div>
+ <div class="pp">
+  <div class="steps rv">
+   <div class="st"><b>01</b><div><h3>Share your details</h3><p>Clinic info, treatments, dentists, timings and photos, all on WhatsApp.</p></div></div>
+   <div class="st"><b>02</b><div><h3>We design your website</h3><p>A custom design for your clinic, ready for review in about 3 days.</p></div></div>
+   <div class="st"><b>03</b><div><h3>Review and refine</h3><p>Tell us what to change. We polish the content and design with you.</p></div></div>
+   <div class="st"><b>04</b><div><h3>Go live</h3><p>Launched with SSL and basic SEO, on your own domain.</p></div></div>
+  </div>
+  <div class="price rv">
+   <h3>Dental clinic website</h3>
+   <div class="amt"><small>Starting at ₹</small><strong>14,999</strong></div>
+   <p class="sub">One-time project fee. Domain not included, we connect it for free.</p>
+   <ul><li>Custom 7 to 10 page website</li><li>Treatment pages and dentist profiles</li><li>Smile gallery with before and after slider</li><li>Booking form, WhatsApp and call buttons</li><li>1 year of hosting, SSL and support</li></ul>
+   <a class="btn btn-w" href="#contact">Get my clinic website <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap faq">
+ <div class="lft rv"><span class="tag">FAQs</span><h2 style="margin-top:16px">Common<br>questions.</h2><p>Anything else? Message us on WhatsApp and we will answer within a few hours.</p><a class="btn btn-d" href="#contact">Ask a question <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a></div>
+ <div class="rv" id="qs">
+  <div class="q open"><button>We already have an Instagram page. Why a website? <i>+</i></button><div class="a"><div><p>Instagram is great for updates, but patients searching on Google find websites, not posts. A website explains your treatments properly, shows up on search and Maps, and lets patients book directly.</p></div></div></div>
+  <div class="q"><button>Can you show before and after photos? <i>+</i></button><div class="a"><div><p>Yes. We add a smile gallery with a before and after slider. Please share only cases where the patient has given consent.</p></div></div></div>
+  <div class="q"><button>We have more than one branch. Is that supported? <i>+</i></button><div class="a"><div><p>Yes. Each branch can have its own address, timings, map and contact number, with patients choosing a branch when they book.</p></div></div></div>
+  <div class="q"><button>Will the website rank on Google? <i>+</i></button><div class="a"><div><p>We set up basic SEO: page titles, descriptions, speed, Google Search Console and links with your Google Business Profile. Rankings depend on competition and time, so no one can guarantee a position, but a proper site gives you a strong start.</p></div></div></div>
+  <div class="q"><button>Are there any monthly charges? <i>+</i></button><div class="a"><div><p>No monthly fees in the first year. Hosting, SSL and support are included. After that there is a simple yearly renewal.</p></div></div></div>
+  <div class="q"><button>Can we manage appointments with software too? <i>+</i></button><div class="a"><div><p>Yes. We also build AiClinzy, our clinic management software, which can be connected for appointments, patient records and billing.</p></div></div></div>
+ </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+ <div class="ct">
+  <div class="ct-l rv"><span class="tag" style="color:rgba(255,255,255,.8)">Get started</span><h2 style="margin-top:16px">Let's give your clinic a better smile online.</h2><p>Tell us a little about your clinic and we will reply on WhatsApp with a plan and timeline.</p><img src="img/hero-sm.webp" alt="" loading="lazy"></div>
+  <form id="lead" class="rv">
+   <h3>Tell us about your clinic</h3>
+   <div class="fg">
+    <div class="full"><label for="cn">Clinic name</label><input id="cn" required placeholder="e.g. SmileCraft Dental Studio"></div>
+    <div><label for="nm">Your name</label><input id="nm" required placeholder="Dr. Your Name"></div>
+    <div><label for="ci">City</label><input id="ci" required placeholder="e.g. Jaipur"></div>
+    <div><label for="br">Branches</label><select id="br"><option>1 branch</option><option>2 branches</option><option>3 or more</option></select></div>
+    <div><label for="dm">Do you have a domain?</label><select id="dm"><option>Not yet</option><option>Yes, I have one</option></select></div>
+   </div>
+   <button class="btn btn-d" type="submit">Continue on WhatsApp <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></button>
+   <p class="fine">We reply on WhatsApp, usually within a few hours.</p>
+  </form>
+ </div>
+ <div class="info rv"><div><small>WhatsApp</small><b>+91 70428 38377</b></div><div><small>Delivery</small><b>Live in 7 days</b></div><div><small>Serving</small><b>Clinics across India</b></div></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="ft">
+  <div><img src="img/logo-white.webp" alt="Rise With Tech" width="160" height="40"><p>Rise With Tech builds professional websites and software for doctors and clinics, including AiClinzy, our clinic management software for Indian clinics.</p><a class="btn btn-w" href="#contact">Get your website <i><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a></div>
+  <div><h4>Quick links</h4><ul><li><a href="#why">Why a website</a></li><li><a href="#features">Features</a></li><li><a href="#sample">Sample</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>More samples</h4><ul><li><a href="/demo/ortho">Orthopaedic doctor</a></li><li><a href="/demo/derma">Dermatologist</a></li><li><a href="https://aiclinzy.com">AiClinzy</a></li><li><a href="https://risewithtech.com">risewithtech.com</a></li></ul></div>
+ </div>
+ <div class="giant">Rise With Tech</div>
+ <div class="fb"><span>© 2026 Rise With Tech Web Services OPC Pvt Ltd</span><span>Sample clinic content on this page is fictional.</span></div>
+</div></footer>
+
+<script>
+const WA_NUMBER="917042838377";
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// faq
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.contains('open');document.querySelectorAll('.q').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')}));
+// before/after
+const ba=document.getElementById('ba');let drag=false;
+const setP=x=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--p',Math.max(3,Math.min(97,(x-r.left)/r.width*100))+'%')};
+ba.addEventListener('pointerdown',e=>{drag=true;setP(e.clientX);ba.setPointerCapture(e.pointerId)});
+ba.addEventListener('pointermove',e=>{if(drag)setP(e.clientX)});
+ba.addEventListener('pointerup',()=>drag=false);
+// nav active
+const links=[...document.querySelectorAll('nav ul a')];
+window.addEventListener('scroll',()=>{let cur='why';['why','features','sample','pricing','faq'].forEach(id=>{const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<200)cur=id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+// form
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+const msg=`Hi Rise With Tech, I would like a website for my dental clinic.\n\nClinic: ${v('cn')}\nName: ${v('nm')}\nCity: ${v('ci')}\nBranches: ${v('br')}\nDomain: ${v('dm')}`;
+window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank')});
+</script>
+</body>
+</html>

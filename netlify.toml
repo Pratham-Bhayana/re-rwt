@@ -70,6 +70,18 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/demo/dental"
+  to = "/demo/dental/index.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/demo/dental/"
+  to = "/demo/dental/index.html"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/demo/*"
   [headers.values]
