@@ -38,19 +38,22 @@ export default function ProposalDetailPage() {
       <ul className="text-[13px]">
         {item.lineItems.map((l, i) => (
           <li key={i}>
-            {l.description} × {l.qty} · {formatInr(l.qty * l.rate)}
+            {l.description} × {l.qty} · {l.rate ? formatInr(l.qty * l.rate) : "Included"}
           </li>
         ))}
       </ul>
       <p className="font-medium">Total {formatInr(item.total)}</p>
       <div className="flex flex-wrap gap-2">
+        <a href={`/api/admin/proposals/${id}/pdf?view=1`} target="_blank" rel="noreferrer">
+          <Button variant="light">Preview quotation</Button>
+        </a>
         <a href={`/api/admin/proposals/${id}/pdf`}>
           <Button variant="light">Download PDF</Button>
         </a>
         <Button
           onClick={async () => {
             await adminFetch(`/api/admin/proposals/${id}/send`, { method: "POST" });
-            setToast("Proposal sent");
+            setToast("Quotation sent");
             load();
           }}
         >
@@ -68,8 +71,15 @@ export default function ProposalDetailPage() {
         <Button
           variant="light"
           onClick={async () => {
-            await adminFetch("/api/admin/invoices", { method: "POST", body: JSON.stringify({ proposalId: id, client: undefined }) });
-            setToast("Invoice created from proposal");
+            try {
+              const json = await adminFetch<{ item: { _id: string } }>("/api/admin/invoices", {
+                method: "POST",
+                body: JSON.stringify({ proposalId: id }),
+              });
+              window.location.href = `/admin/invoices/${json.item._id}`;
+            } catch (error) {
+              setToast(error instanceof Error ? error.message : "Could not create invoice");
+            }
           }}
         >
           Create invoice

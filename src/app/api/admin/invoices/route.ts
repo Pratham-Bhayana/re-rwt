@@ -5,6 +5,9 @@ import { nextInvoiceNumber } from "@/lib/numbers";
 import { randomToken } from "@/lib/tokens";
 import { Invoice } from "@/models/Invoice";
 import { Proposal } from "@/models/Proposal";
+import { Client } from "@/models/Client";
+import { Lead } from "@/models/Lead";
+import { DEFAULT_INVOICE_NOTES } from "@/lib/business";
 
 export async function GET(request: Request) {
   try {
@@ -41,8 +44,34 @@ export async function POST(request: Request) {
         lineItems = proposal.lineItems;
         discount = proposal.discount;
         client = proposal.client || client;
+        // Quotation made for a lead: turn the lead into a client so the invoice has someone to bill.
+        if (!client && proposal.lead) {
+          const lead = await Lead.findById(proposal.lead);
+          if (lead) {
+            const existing = lead.convertedClient ? await Client.findById(lead.convertedClient) : null;
+            const created =
+              existing ||
+              (await Client.create({
+                name: lead.name,
+                company: lead.company || "",
+                email: lead.email || "",
+                phone: lead.phone || "",
+                address: lead.city || "",
+                fromLead: lead._id,
+                assignedTo: lead.assignedTo,
+              }));
+            if (!existing) {
+              lead.convertedClient = created._id;
+              await lead.save();
+            }
+            client = created._id;
+            proposal.client = created._id;
+            await proposal.save();
+          }
+        }
       }
     }
+    if (!client) return jsonError("Choose a client for this invoice.");
     const totals = documentTotals(lineItems as { qty: number; rate: number }[], discount);
     const item = await Invoice.create({
       number: await nextInvoiceNumber(),
@@ -54,7 +83,8 @@ export async function POST(request: Request) {
       tax: totals.tax,
       total: totals.total,
       dueDate: body.dueDate ? new Date(String(body.dueDate)) : undefined,
-      notes: String(body.notes || ""),
+      notes: String(body.notes || DEFAULT_INVOICE_NOTES),
+      issueDate: body.issueDate ? new Date(String(body.issueDate)) : new Date(),
       publicToken: randomToken(24),
       createdBy: session.sub,
     });

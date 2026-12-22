@@ -4,6 +4,7 @@ import { formatIst, istDayBounds } from "@/lib/format";
 import { sendCampaignBatch } from "@/lib/campaigns";
 import { notifyUser } from "@/lib/notify";
 import { runDueSequences } from "@/lib/sequences";
+import { runDueLeadSyncs } from "@/lib/lead-sync";
 import { Campaign } from "@/models/Campaign";
 import { Invoice } from "@/models/Invoice";
 import { Lead } from "@/models/Lead";
@@ -18,6 +19,14 @@ const globalCron = globalThis as typeof globalThis & { __rwtDaily?: string };
 export async function runCron() {
   await connectDb();
   await runDueSequences();
+
+  // Pull new leads from connected Google Sheets / Meta API.
+  let leadSyncs: Awaited<ReturnType<typeof runDueLeadSyncs>> = [];
+  try {
+    leadSyncs = await runDueLeadSyncs();
+  } catch (error) {
+    console.error("[cron lead sync]", error);
+  }
 
   const now = new Date();
   await Proposal.updateMany(
@@ -93,7 +102,7 @@ export async function runCron() {
     await sendDailySummary();
   }
 
-  return { ok: true, at: now.toISOString() };
+  return { ok: true, at: now.toISOString(), leadSyncs };
 }
 
 async function sendDailySummary() {

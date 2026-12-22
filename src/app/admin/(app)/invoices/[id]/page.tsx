@@ -1,79 +1,239 @@
 "use client";
 
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Download, Eye, Trash2 } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
-import { Badge, Button, Card, Input, Skeleton, Toast } from "@/components/admin/ui";
-import { formatInr } from "@/lib/format";
+import { Badge, Button, Card, Input, Label, PageHeader, Select, Skeleton, Toast } from "@/components/admin/ui";
+import { PAYMENT_METHODS } from "@/lib/constants";
+import { formatInr, formatIst } from "@/lib/format";
+
+type Payment = { amount: number; method: string; reference?: string; date?: string; receiptNumber?: string; note?: string };
+type Item = {
+  _id: string;
+  number: string;
+  status: string;
+  total: number;
+  discount: number;
+  publicToken: string;
+  issueDate?: string;
+  dueDate?: string;
+  client?: { _id: string; name?: string; company?: string } | null;
+  lineItems: { description: string; details?: string; qty: number; rate: number }[];
+  payments: Payment[];
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
 
 export default function InvoiceDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [item, setItem] = useState<{
-    number: string;
-    status: string;
-    total: number;
-    publicToken: string;
-    payments: { amount: number; method: string }[];
-  } | null>(null);
+  const [item, setItem] = useState<Item | null>(null);
   const [amount, setAmount] = useState("");
+  const [method, setMethod] = useState<string>("UPI");
+  const [reference, setReference] = useState("");
+  const [date, setDate] = useState(today());
+  const [note, setNote] = useState("");
   const [toast, setToast] = useState("");
+  const [saving, setSaving] = useState(false);
+
   async function load() {
-    const json = await adminFetch<{ item: typeof item }>(`/api/admin/invoices/${id}`);
+    const json = await adminFetch<{ item: Item }>(`/api/admin/invoices/${id}`);
     setItem(json.item);
   }
   useEffect(() => {
-    load();
+    Promise.resolve().then(load);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
   if (!item) return <Skeleton className="h-64" />;
+  const paid = (item.payments || []).reduce((s, p) => s + (p.amount || 0), 0);
+  const due = Math.max(0, item.total - paid);
+  const clientName = item.client?.company || item.client?.name || "Client";
+
   return (
-    <Card className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-semibold tracking-[-0.04em]">{item.number}</h1>
-        <Badge>{item.status}</Badge>
+    <div className="max-w-4xl space-y-4">
+      <PageHeader
+        title={item.number}
+        subtitle={
+          <>
+            {clientName} · issued {formatIst(item.issueDate, false)}
+            {item.dueDate ? ` · due ${formatIst(item.dueDate, false)}` : ""}
+          </>
+        }
+        actions={
+          <>
+            <Badge tone={item.status === "paid" ? "good" : item.status === "overdue" ? "bad" : item.status === "partially_paid" ? "warn" : "neutral"}>
+              {item.status.replace(/_/g, " ")}
+            </Badge>
+            <a href={`/api/admin/invoices/${id}/pdf?view=1`} target="_blank" rel="noreferrer">
+              <Button variant="light" tabIndex={-1}>
+                <Eye size={15} /> Preview
+              </Button>
+            </a>
+            <a href={`/api/admin/invoices/${id}/pdf`}>
+              <Button variant="light" tabIndex={-1}>
+                <Download size={15} /> PDF
+              </Button>
+            </a>
+            <Button
+              onClick={async () => {
+                try {
+                  await adminFetch(`/api/admin/invoices/${id}/send`, { method: "POST" });
+                  setToast("Invoice emailed");
+                  load();
+                } catch (error) {
+                  setToast(error instanceof Error ? error.message : "Could not send");
+                }
+              }}
+            >
+              Send by email
+            </Button>
+          </>
+        }
+      />
+
+      <div className="grid gap-3 md:grid-cols-3">
+        <Card>
+          <p className="text-[12px] text-[#71717a]">Total</p>
+          <p className="text-[22px] font-semibold">{formatInr(item.total)}</p>
+        </Card>
+        <Card>
+          <p className="text-[12px] text-[#71717a]">Received</p>
+          <p className="text-[22px] font-semibold text-[#15803d]">{formatInr(paid)}</p>
+        </Card>
+        <Card>
+          <p className="text-[12px] text-[#71717a]">Balance due</p>
+          <p className="text-[22px] font-semibold text-[#ff6149]">{formatInr(due)}</p>
+        </Card>
       </div>
-      <p>Total {formatInr(item.total)}</p>
-      <div className="flex flex-wrap gap-2">
-        <a href={`/api/admin/invoices/${id}/pdf`}>
-          <Button variant="light">PDF</Button>
+
+      <Card>
+        <h2 className="text-[15px] font-semibold">Items</h2>
+        <ul className="mt-2 divide-y divide-[#f1f1f2] text-[13px]">
+          {item.lineItems.map((l, i) => (
+            <li key={i} className="flex justify-between gap-3 py-2">
+              <span>
+                <span className="font-medium">{l.description}</span> × {l.qty}
+                {l.details ? <span className="block text-[12px] text-[#71717a]">{l.details}</span> : null}
+              </span>
+              <span className="font-medium">{l.rate ? formatInr(l.qty * l.rate) : "Included"}</span>
+            </li>
+          ))}
+        </ul>
+        <a className="mt-2 inline-block text-[12.5px] underline" href={`/i/${item.publicToken}`} target="_blank" rel="noreferrer">
+          Client link
         </a>
-        <Button
-          onClick={async () => {
-            await adminFetch(`/api/admin/invoices/${id}/send`, { method: "POST" });
-            setToast("Invoice sent");
-            load();
-          }}
-        >
-          Send
-        </Button>
-        <a className="text-[13px] underline" href={`/i/${item.publicToken}`} target="_blank" rel="noreferrer">
-          Public link
-        </a>
-      </div>
-      <div className="flex gap-2">
-        <Input placeholder="Payment amount" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <Button
-          variant="light"
-          onClick={async () => {
-            await adminFetch(`/api/admin/invoices/${id}/pay`, {
-              method: "POST",
-              body: JSON.stringify({ amount: Number(amount), method: "bank" }),
-            });
-            setAmount("");
-            load();
-          }}
-        >
-          Record payment
-        </Button>
-      </div>
-      <ul className="text-[13px]">
-        {item.payments?.map((p, i) => (
-          <li key={i}>
-            {formatInr(p.amount)} · {p.method}
-          </li>
-        ))}
-      </ul>
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-[15px] font-semibold">Record a payment</h2>
+        <div className="grid gap-3 md:grid-cols-4">
+          <div>
+            <Label>Amount (₹)</Label>
+            <Input type="number" min={0} placeholder={String(due)} value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </div>
+          <div>
+            <Label>Mode</Label>
+            <Select value={method} onChange={(e) => setMethod(e.target.value)}>
+              {PAYMENT_METHODS.map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label>UTR / reference</Label>
+            <Input value={reference} onChange={(e) => setReference(e.target.value)} />
+          </div>
+          <div>
+            <Label>Date</Label>
+            <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </div>
+        </div>
+        <div>
+          <Label>Towards (shown on receipt, optional)</Label>
+          <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. 60% advance for website project" />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            disabled={saving || !Number(amount)}
+            onClick={async () => {
+              setSaving(true);
+              try {
+                const json = await adminFetch<{ receiptIndex: number; receiptNumber: string }>(`/api/admin/invoices/${id}/pay`, {
+                  method: "POST",
+                  body: JSON.stringify({ amount: Number(amount), method, reference, date, note }),
+                });
+                setAmount("");
+                setReference("");
+                setNote("");
+                setToast(`Payment saved · receipt ${json.receiptNumber}`);
+                load();
+              } catch (error) {
+                setToast(error instanceof Error ? error.message : "Could not save");
+              } finally {
+                setSaving(false);
+              }
+            }}
+          >
+            Save payment & create receipt
+          </Button>
+          {due ? (
+            <Button variant="light" onClick={() => setAmount(String(due))}>
+              Fill balance {formatInr(due)}
+            </Button>
+          ) : null}
+        </div>
+      </Card>
+
+      <Card>
+        <h2 className="text-[15px] font-semibold">Payments & receipts</h2>
+        {!item.payments?.length ? (
+          <p className="mt-2 text-[13px] text-[#71717a]">No payments yet.</p>
+        ) : (
+          <ul className="mt-2 divide-y divide-[#f1f1f2] text-[13px]">
+            {item.payments.map((p, i) => (
+              <li key={i} className="flex flex-wrap items-center gap-3 py-2.5">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">
+                    {formatInr(p.amount)} · {p.method || "—"}
+                    {p.reference ? ` · ${p.reference}` : ""}
+                  </p>
+                  <p className="text-[12px] text-[#71717a]">
+                    {formatIst(p.date, false)} · {p.receiptNumber || "receipt number on first download"}
+                  </p>
+                </div>
+                <a href={`/api/admin/invoices/${id}/receipts/${i}/pdf?view=1`} target="_blank" rel="noreferrer">
+                  <Button variant="light" className="h-9" tabIndex={-1}>
+                    <Eye size={14} /> Receipt
+                  </Button>
+                </a>
+                <a href={`/api/admin/invoices/${id}/receipts/${i}/pdf`}>
+                  <Button variant="light" className="h-9" tabIndex={-1}>
+                    <Download size={14} /> PDF
+                  </Button>
+                </a>
+                <Button
+                  variant="ghost"
+                  className="h-9 text-[#dc2626]"
+                  aria-label="Remove payment"
+                  onClick={async () => {
+                    if (!window.confirm("Remove this payment? Its receipt will no longer be valid.")) return;
+                    await adminFetch(`/api/admin/invoices/${id}/pay?index=${i}`, { method: "DELETE" });
+                    load();
+                  }}
+                >
+                  <Trash2 size={14} />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link href="/admin/receipts" className="mt-2 inline-block text-[12.5px] font-medium text-[#ff6149]">
+          All receipts →
+        </Link>
+      </Card>
       <Toast message={toast} />
-    </Card>
+    </div>
   );
 }

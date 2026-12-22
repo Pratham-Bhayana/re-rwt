@@ -32,6 +32,29 @@ export type IngestInput = {
   referrer?: string;
   ip?: string;
   userAgent?: string;
+  /** Extra fields used by Meta / sheet imports. */
+  city?: string;
+  website?: string;
+  extraTags?: string[];
+  answers?: { question: string; answer: string }[];
+  meta?: {
+    leadId?: string;
+    formId?: string;
+    formName?: string;
+    campaignId?: string;
+    campaignName?: string;
+    adsetId?: string;
+    adsetName?: string;
+    adId?: string;
+    adName?: string;
+    platform?: string;
+    isOrganic?: boolean;
+    createdTime?: Date;
+    syncSource?: string;
+    lastSyncedAt?: Date;
+  };
+  /** Original submission time (e.g. Meta created_time) so imported leads keep their real date. */
+  createdAt?: Date;
 };
 
 function digits(phone: string) {
@@ -112,7 +135,15 @@ export async function ingestLead(input: IngestInput) {
     source: input.source,
     stage: "new",
     score,
-    tags: input.source === "quick_popup" ? ["Quick popup"] : input.source === "full_form" ? ["Full form"] : [],
+    tags: [
+      ...(input.source === "quick_popup" ? ["Quick popup"] : input.source === "full_form" ? ["Full form"] : input.source === "meta_ads" ? ["Meta ads"] : []),
+      ...(input.extraTags || []),
+    ].filter((tag, i, all) => tag && all.indexOf(tag) === i),
+    city: input.city || "",
+    website: input.website || "",
+    answers: input.answers || [],
+    ...(input.meta ? { meta: input.meta } : {}),
+    ...(input.createdAt ? { createdAt: input.createdAt } : {}),
     assignedTo: assignee?._id,
     utm: input.utm,
     landingPage: input.landingPage,

@@ -7,7 +7,7 @@ export async function GET(_: Request, ctx: { params: Promise<{ id: string }> }) 
   try {
     await requireArea("proposals");
     const { id } = await ctx.params;
-    const item = await Proposal.findById(id).populate("lead", "name email").populate("client", "name company email").lean();
+    const item = await Proposal.findById(id).populate("lead", "name email phone company city").populate("client", "name company email").lean();
     if (!item) return jsonError("Proposal not found.", 404);
     return jsonOk({ item });
   } catch (error) {
@@ -27,6 +27,10 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
     if (body.notes !== undefined) current.notes = String(body.notes);
     if (body.terms !== undefined) current.terms = String(body.terms);
     if (body.validUntil) current.validUntil = new Date(String(body.validUntil));
+    if (body.intro !== undefined) current.intro = String(body.intro);
+    if (body.deliveryText !== undefined) current.deliveryText = String(body.deliveryText);
+    if (body.renewalText !== undefined) current.renewalText = String(body.renewalText);
+    if (body.advancePercent !== undefined) current.advancePercent = Math.min(100, Math.max(0, Number(body.advancePercent)));
     if (body.status) current.status = body.status as typeof current.status;
     const totals = documentTotals(current.lineItems as { qty: number; rate: number }[], Number(body.discount ?? current.discount));
     current.discount = totals.discount;

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { adminFetch } from "@/components/admin/api";
-import { Check, CheckSquare, Download, Plus, Search, Trash2, Upload, X } from "lucide-react";
+import { Check, CheckSquare, Contact, Download, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import { Avatar, Button, Card, Empty, Input, PageHeader, Segmented, Select, Sheet, Skeleton, StageBadge, Toast } from "@/components/admin/ui";
 import { LEAD_STAGES, LOST_REASONS } from "@/lib/constants";
 import { formatIst } from "@/lib/format";
@@ -20,6 +20,33 @@ type Lead = {
   assignedTo?: { name?: string } | null;
   createdAt: string;
   nextFollowUpAt?: string;
+  company?: string;
+  city?: string;
+  meta?: { campaignName?: string; adsetName?: string; formName?: string; platform?: string };
+  utm?: { campaign?: string };
+};
+
+type Facets = {
+  origins: Record<string, number>;
+  campaigns: { name: string; count: number }[];
+  forms: { name: string; count: number }[];
+  adsets: { name: string; count: number }[];
+};
+
+const ORIGIN_TABS = [
+  { value: "", label: "All leads", key: "all" },
+  { value: "meta", label: "Meta ads", key: "meta" },
+  { value: "website", label: "Website", key: "website" },
+  { value: "import", label: "Imported", key: "import" },
+  { value: "manual", label: "Manual", key: "manual" },
+] as const;
+
+const SOURCE_LABEL: Record<string, string> = {
+  full_form: "Website form",
+  quick_popup: "Quick popup",
+  manual: "Manual",
+  import: "Import",
+  meta_ads: "Meta ads",
 };
 
 export default function LeadsPage() {
@@ -30,6 +57,10 @@ export default function LeadsPage() {
   const [q, setQ] = useState("");
   const [stage, setStage] = useState("");
   const [source, setSource] = useState("");
+  const [origin, setOrigin] = useState("");
+  const [metaCampaign, setMetaCampaign] = useState("");
+  const [metaForm, setMetaForm] = useState("");
+  const [facets, setFacets] = useState<Facets | null>(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string[]>([]);
   const [toast, setToast] = useState("");
@@ -74,8 +105,18 @@ export default function LeadsPage() {
   }
 
   useEffect(() => {
-    const st = new URLSearchParams(window.location.search).get("stage");
-    if (st) Promise.resolve().then(() => setStage(st));
+    const params = new URLSearchParams(window.location.search);
+    const st = params.get("stage");
+    const or = params.get("origin");
+    const camp = params.get("metaCampaign");
+    Promise.resolve().then(() => {
+      if (st) setStage(st);
+      if (or) setOrigin(or);
+      if (camp) setMetaCampaign(camp);
+    });
+    adminFetch<Facets>("/api/admin/leads/facets")
+      .then(setFacets)
+      .catch(() => undefined);
   }, []);
 
   const query = useMemo(() => {
@@ -83,8 +124,11 @@ export default function LeadsPage() {
     if (q) p.set("q", q);
     if (stage) p.set("stage", stage);
     if (source) p.set("source", source);
+    if (origin) p.set("origin", origin);
+    if (metaCampaign) p.set("metaCampaign", metaCampaign);
+    if (metaForm) p.set("metaForm", metaForm);
     return p.toString();
-  }, [page, q, stage, source, view]);
+  }, [page, q, stage, source, origin, metaCampaign, metaForm, view]);
 
   async function load() {
     setLoading(true);
@@ -146,16 +190,25 @@ export default function LeadsPage() {
                 {selectMode ? <X size={15} /> : <CheckSquare size={15} />} {selectMode ? "Cancel" : "Select"}
               </Button>
             ) : null}
-            <Link href="/admin/leads/import" className="hidden sm:block">
+            <Link href="/admin/leads/import">
               <Button variant="light" tabIndex={-1}>
-                <Upload size={15} /> Import
+                <Upload size={15} /> Import & sync
               </Button>
             </Link>
-            <a href={`/api/admin/leads/export?${query}`} className="hidden sm:block">
-              <Button variant="light" tabIndex={-1}>
-                <Download size={15} /> Export
-              </Button>
-            </a>
+            {role === "admin" ? (
+              <>
+                <a href={`/api/admin/leads/export?${query}`} className="hidden sm:block">
+                  <Button variant="light" tabIndex={-1}>
+                    <Download size={15} /> Export CSV
+                  </Button>
+                </a>
+                <a href={`/api/admin/leads/export?${query}&format=vcf`} title="Save these leads to your phone contacts (works with WhatsApp)">
+                  <Button variant="light" tabIndex={-1}>
+                    <Contact size={15} /> Contacts
+                  </Button>
+                </a>
+              </>
+            ) : null}
             <Link href="/admin/leads/new" className="hidden md:block">
               <Button tabIndex={-1}>
                 <Plus size={16} /> Add lead
@@ -164,6 +217,70 @@ export default function LeadsPage() {
           </>
         }
       />
+
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
+        {ORIGIN_TABS.map((t) => {
+          const active = origin === t.value;
+          const count = facets?.origins?.[t.key];
+          return (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => {
+                setOrigin(t.value);
+                setPage(1);
+                if (t.value !== "meta") {
+                  setMetaCampaign("");
+                  setMetaForm("");
+                }
+              }}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
+                active ? "border-[#0a0a0a] bg-[#0a0a0a] text-white" : "border-[#e7e7e9] bg-white text-[#3f3f46] hover:border-[#d4d4d8]"
+              }`}
+            >
+              {t.label}
+              {count !== undefined ? <span className={`ml-1.5 ${active ? "text-white/60" : "text-[#a1a1aa]"}`}>{count}</span> : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {facets && (facets.campaigns.length || facets.forms.length) && (origin === "" || origin === "meta") ? (
+        <Card className="grid gap-2 !p-2.5 md:grid-cols-2 md:!p-3">
+          <Select
+            value={metaCampaign}
+            onChange={(e) => {
+              setMetaCampaign(e.target.value);
+              if (e.target.value) setOrigin("meta");
+              setPage(1);
+            }}
+            className="!mt-0"
+          >
+            <option value="">All campaigns</option>
+            {facets.campaigns.map((c) => (
+              <option key={c.name} value={c.name}>
+                {c.name} ({c.count})
+              </option>
+            ))}
+          </Select>
+          <Select
+            value={metaForm}
+            onChange={(e) => {
+              setMetaForm(e.target.value);
+              if (e.target.value) setOrigin("meta");
+              setPage(1);
+            }}
+            className="!mt-0"
+          >
+            <option value="">All lead forms</option>
+            {facets.forms.map((c) => (
+              <option key={c.name} value={c.name}>
+                {c.name} ({c.count})
+              </option>
+            ))}
+          </Select>
+        </Card>
+      ) : null}
 
       <Card className="grid grid-cols-2 gap-2 !p-2.5 md:grid-cols-[minmax(0,2fr)_1fr_1fr] md:items-center md:gap-2.5 md:!p-3">
         <div className="relative col-span-2 md:col-span-1">
@@ -182,6 +299,7 @@ export default function LeadsPage() {
           <option value="quick_popup">Quick popup</option>
           <option value="manual">Manual</option>
           <option value="import">Import</option>
+          <option value="meta_ads">Meta ads</option>
         </Select>
       </Card>
 
@@ -234,7 +352,9 @@ export default function LeadsPage() {
                     <p className="truncate text-[15px] font-semibold">{lead.name}</p>
                     <span className="ml-auto shrink-0 text-[11.5px] text-[#a1a1aa]">{formatIst(lead.createdAt, false)}</span>
                   </div>
-                  <p className="mt-0.5 truncate text-[12.5px] text-[#71717a]">{lead.services?.join(", ") || lead.phone}</p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-[#71717a]">
+                    {lead.meta?.campaignName ? `${lead.company || lead.services?.join(", ") || lead.phone} · ${lead.meta.campaignName}` : lead.services?.join(", ") || lead.phone}
+                  </p>
                   <div className="mt-2 flex items-center gap-2">
                     <StageBadge stage={lead.stage} />
                     {lead.budget ? <span className="truncate text-[11.5px] font-medium text-[#3f3f46]">{lead.budget}</span> : null}
@@ -253,7 +373,9 @@ export default function LeadsPage() {
                     <p className="truncate text-[15px] font-semibold">{lead.name}</p>
                     <span className="ml-auto shrink-0 text-[11.5px] text-[#a1a1aa]">{formatIst(lead.createdAt, false)}</span>
                   </div>
-                  <p className="mt-0.5 truncate text-[12.5px] text-[#71717a]">{lead.services?.join(", ") || lead.phone}</p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-[#71717a]">
+                    {lead.meta?.campaignName ? `${lead.company || lead.services?.join(", ") || lead.phone} · ${lead.meta.campaignName}` : lead.services?.join(", ") || lead.phone}
+                  </p>
                   <div className="mt-2 flex items-center gap-2">
                     <StageBadge stage={lead.stage} />
                     {lead.budget ? <span className="truncate text-[11.5px] font-medium text-[#3f3f46]">{lead.budget}</span> : null}
@@ -304,7 +426,12 @@ export default function LeadsPage() {
                   <td className="p-3">{lead.phone}</td>
                   <td className="p-3">{lead.services?.join(", ")}</td>
                   <td className="p-3">{lead.budget || "—"}</td>
-                  <td className="p-3">{lead.source}</td>
+                  <td className="p-3">
+                    <span className="whitespace-nowrap">{SOURCE_LABEL[lead.source] || lead.source}</span>
+                    {lead.meta?.campaignName || lead.utm?.campaign ? (
+                      <span className="block max-w-[180px] truncate text-[11.5px] text-[#a1a1aa]">{lead.meta?.campaignName || lead.utm?.campaign}</span>
+                    ) : null}
+                  </td>
                   <td className="p-3">
                     <StageBadge stage={lead.stage} />
                   </td>

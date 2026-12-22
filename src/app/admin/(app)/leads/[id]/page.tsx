@@ -26,6 +26,21 @@ type Detail = {
     tags: string[];
     whatsappOk: boolean;
     utm?: Record<string, string>;
+    city?: string;
+    website?: string;
+    meta?: {
+      leadId?: string;
+      formName?: string;
+      campaignName?: string;
+      adsetName?: string;
+      adName?: string;
+      platform?: string;
+      isOrganic?: boolean;
+      createdTime?: string;
+      syncSource?: string;
+      lastSyncedAt?: string;
+    };
+    answers?: { question: string; answer: string }[];
     landingPage?: string;
     pageUrl?: string;
     referrer?: string;
@@ -102,7 +117,7 @@ export default function LeadDetailPage() {
               </a>
             ) : null}
             <Link href={`/admin/proposals/new?lead=${lead._id}`}>
-              <Button>Create proposal</Button>
+              <Button>Create quotation</Button>
             </Link>
             <Button
               variant="accent"
@@ -132,6 +147,8 @@ export default function LeadDetailPage() {
             {[
               ["Phone", lead.phone],
               ["Email", lead.email || "—"],
+              ["Clinic / company", lead.company || "—"],
+              ["City", lead.city || "—"],
               ["WhatsApp", lead.whatsappOk ? "Yes" : "No"],
               ["Services", lead.services?.join(", ")],
               ["Budget", lead.budget || "—"],
@@ -145,11 +162,67 @@ export default function LeadDetailPage() {
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-[#a1a1aa]">{k}</dt>
-                <dd>{v}</dd>
+                <dd className="break-words whitespace-pre-line">{v}</dd>
               </div>
             ))}
+            {lead.website ? (
+              <div>
+                <dt className="text-[#a1a1aa]">Website / profile</dt>
+                <dd className="break-all">
+                  <a className="text-[#ff6149] underline" href={/^https?:/.test(lead.website) ? lead.website : `https://${lead.website}`} target="_blank" rel="noreferrer">
+                    {lead.website}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </Card>
+
+        {lead.meta ? (
+          <Card>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[15px] font-medium">Meta lead ad</h2>
+              <Badge tone="accent">{lead.meta.platform === "instagram" ? "Instagram" : lead.meta.platform === "facebook" ? "Facebook" : "Meta"}{lead.meta.isOrganic ? " · organic" : ""}</Badge>
+            </div>
+            <dl className="mt-3 grid gap-2 text-[13px] sm:grid-cols-2">
+              {[
+                ["Campaign", lead.meta.campaignName],
+                ["Ad set", lead.meta.adsetName],
+                ["Ad", lead.meta.adName],
+                ["Form", lead.meta.formName],
+                ["Submitted", lead.meta.createdTime ? formatIst(lead.meta.createdTime) : ""],
+                ["Synced from", lead.meta.syncSource],
+                ["Meta lead id", lead.meta.leadId],
+              ]
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-[#a1a1aa]">{k}</dt>
+                    <dd className="break-words">{v}</dd>
+                  </div>
+                ))}
+            </dl>
+            {lead.meta.campaignName ? (
+              <Link href={`/admin/leads?metaCampaign=${encodeURIComponent(lead.meta.campaignName)}`} className="mt-3 inline-block text-[12.5px] font-medium text-[#ff6149]">
+                All leads from this campaign →
+              </Link>
+            ) : null}
+          </Card>
+        ) : null}
+
+        {lead.answers?.length ? (
+          <Card>
+            <h2 className="text-[15px] font-medium">Form answers</h2>
+            <dl className="mt-3 space-y-2 text-[13px]">
+              {lead.answers.map((a, i) => (
+                <div key={i} className="rounded-xl bg-[#fafafa] px-3 py-2">
+                  <dt className="text-[#71717a]">{a.question}</dt>
+                  <dd className="font-medium break-words">{a.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </Card>
+        ) : null}
 
         <Card>
           <h2 className="text-[15px] font-medium">Timeline</h2>

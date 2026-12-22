@@ -1,5 +1,5 @@
 import { leadVisibility } from "@/lib/permissions";
-import type { Role } from "@/lib/constants";
+import { LEAD_ORIGINS, type LeadOrigin, type Role } from "@/lib/constants";
 
 export function buildLeadFilter(url: URL, role: Role, userId: string) {
   const filter: Record<string, unknown> = { ...leadVisibility(role, userId) };
@@ -9,13 +9,23 @@ export function buildLeadFilter(url: URL, role: Role, userId: string) {
   const q = (url.searchParams.get("q") || "").trim();
   if (q) {
     const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
-    and.push({ $or: [{ name: rx }, { email: rx }, { phone: rx }, { company: rx }] });
+    and.push({ $or: [{ name: rx }, { email: rx }, { phone: rx }, { company: rx }, { city: rx }, { "meta.campaignName": rx }] });
   }
 
   const stage = url.searchParams.get("stage");
   if (stage) and.push({ stage });
   const source = url.searchParams.get("source");
   if (source) and.push({ source });
+  const origin = url.searchParams.get("origin") as LeadOrigin | null;
+  if (origin && origin in LEAD_ORIGINS) and.push({ source: { $in: [...LEAD_ORIGINS[origin]] } });
+  const metaCampaign = url.searchParams.get("metaCampaign");
+  if (metaCampaign) and.push({ "meta.campaignName": metaCampaign });
+  const metaForm = url.searchParams.get("metaForm");
+  if (metaForm) and.push({ "meta.formName": metaForm });
+  const metaAdset = url.searchParams.get("metaAdset");
+  if (metaAdset) and.push({ "meta.adsetName": metaAdset });
+  const platform = url.searchParams.get("platform");
+  if (platform) and.push({ "meta.platform": platform });
   const budget = url.searchParams.get("budget");
   if (budget) and.push({ budget });
   const timeline = url.searchParams.get("timeline");

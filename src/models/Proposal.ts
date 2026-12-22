@@ -4,6 +4,7 @@ import { PROPOSAL_STATUSES } from "@/lib/constants";
 const lineSchema = new Schema(
   {
     description: { type: String, required: true },
+    details: { type: String, default: "" },
     qty: { type: Number, default: 1 },
     rate: { type: Number, default: 0 },
   },
@@ -22,6 +23,10 @@ const proposalSchema = new Schema(
     validUntil: Date,
     notes: { type: String, default: "" },
     terms: { type: String, default: "" },
+    intro: { type: String, default: "" },
+    deliveryText: { type: String, default: "" },
+    renewalText: { type: String, default: "" },
+    advancePercent: { type: Number, default: 60 },
     status: { type: String, enum: PROPOSAL_STATUSES, default: "draft" },
     publicToken: { type: String, required: true, unique: true },
     viewedAt: Date,

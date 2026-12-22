@@ -4,6 +4,7 @@ import { INVOICE_STATUSES } from "@/lib/constants";
 const lineSchema = new Schema(
   {
     description: { type: String, required: true },
+    details: { type: String, default: "" },
     qty: { type: Number, default: 1 },
     rate: { type: Number, default: 0 },
   },
@@ -16,8 +17,11 @@ const paymentSchema = new Schema(
     date: { type: Date, default: Date.now },
     method: { type: String, default: "" },
     reference: { type: String, default: "" },
+    receiptNumber: { type: String, default: "" },
+    note: { type: String, default: "" },
+    recordedBy: { type: Schema.Types.ObjectId, ref: "User" },
   },
-  { _id: false },
+  { _id: true, timestamps: false },
 );
 
 const invoiceSchema = new Schema(
@@ -43,6 +47,7 @@ const invoiceSchema = new Schema(
 
 invoiceSchema.index({ status: 1, dueDate: 1 });
 invoiceSchema.index({ client: 1 });
+invoiceSchema.index({ "payments.receiptNumber": 1 });
 
 export type InvoiceDoc = InferSchemaType<typeof invoiceSchema> & { _id: mongoose.Types.ObjectId };
 export const Invoice: Model<InvoiceDoc> =

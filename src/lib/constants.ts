@@ -16,7 +16,7 @@ export const LEAD_STAGES = [
 ] as const;
 export type LeadStage = (typeof LEAD_STAGES)[number];
 
-export const LEAD_SOURCES = ["full_form", "quick_popup", "manual", "import"] as const;
+export const LEAD_SOURCES = ["full_form", "quick_popup", "manual", "import", "meta_ads"] as const;
 export type LeadSource = (typeof LEAD_SOURCES)[number];
 
 export const LOST_REASONS = [
@@ -70,3 +70,17 @@ export const DEFAULT_PACKAGES = [
   { name: "Business Website Suite", rate: 250000, unit: "project" },
   { name: "Care plan", rate: 25000, unit: "month" },
 ] as const;
+
+/** Where a lead came from, for the "All / Meta ads / Website / Imported / Manual" tabs. */
+export const LEAD_ORIGINS = {
+  meta: ["meta_ads"],
+  website: ["full_form", "quick_popup"],
+  import: ["import"],
+  manual: ["manual"],
+} as const;
+export type LeadOrigin = keyof typeof LEAD_ORIGINS;
+
+export const LEAD_SYNC_KINDS = ["google_sheet", "sheet_push", "meta_api"] as const;
+export type LeadSyncKind = (typeof LEAD_SYNC_KINDS)[number];
+
+export const PAYMENT_METHODS = ["UPI", "Bank transfer", "Cash", "Cheque", "Card", "Other"] as const;

@@ -20,3 +20,4 @@ export { ProductPackage } from "./ProductPackage";
 export { SavedFilter } from "./SavedFilter";
 export { RoundRobin } from "./RoundRobin";
 export { Feedback } from "./Feedback";
+export { LeadSync } from "./LeadSync";
