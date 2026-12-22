@@ -1,5 +1,5 @@
 import { connectDb } from "@/lib/db";
-import { importRows, normalizeRow, type ImportSummary } from "@/lib/meta-leads";
+import { importRows, normalizeRow, realignByTestLeads, type ImportSummary } from "@/lib/meta-leads";
 import { fetchMetaLeads, metaConfigured } from "@/lib/meta-api";
 import { parseTable, type TableRow } from "@/lib/table-parse";
 import { Lead } from "@/models/Lead";
@@ -37,7 +37,8 @@ export async function fetchSheetRows(sheetId: string, gid: string): Promise<{ he
 }
 
 /** Keeps only rows that are not in the CRM yet (by Meta lead id), oldest first. */
-async function onlyNewRows(rows: TableRow[], tags: string[]) {
+async function onlyNewRows(input: TableRow[], tags: string[]) {
+  const rows = realignByTestLeads(input);
   const ids = rows.map((r) => {
     const n = normalizeRow(r, { tags });
     return "error" in n ? "" : n.meta?.leadId || "";

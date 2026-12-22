@@ -112,6 +112,43 @@ function cleanPhone(v: string) {
   return digits;
 }
 
+/**
+ * Meta test leads say which field each cell really is ("<test lead: dummy data for full_name>").
+ * If the sheet's header row is out of line with the data (a column added or moved by hand),
+ * use those rows to put every column back under the right name.
+ */
+export function realignByTestLeads(rows: TableRow[]): TableRow[] {
+  const rename = new Map<string, string>();
+  for (const row of rows) {
+    for (const [header, value] of Object.entries(row)) {
+      const m = /dummy data for ([^>]+)>/i.exec(String(value || ""));
+      if (m && !rename.has(header)) rename.set(header, m[1].trim());
+    }
+  }
+  const moved = [...rename.entries()].filter(([from, to]) => key(from) !== key(to));
+  if (!moved.length) return rows;
+  return rows.map((row) => {
+    const out: TableRow = {};
+    for (const [header, value] of Object.entries(row)) {
+      if (!rename.has(header)) out[header] = value;
+    }
+    for (const [header, value] of Object.entries(row)) {
+      const target = rename.get(header);
+      if (target) out[target] = value;
+    }
+    return out;
+  });
+}
+
+/** Last resort: find a phone number anywhere in the row. */
+function findPhone(row: Record<string, string>) {
+  for (const v of Object.values(row)) {
+    const t = String(v || "").trim();
+    if (/^(p:)?\+?\d[\d\s-]{8,}$/.test(t)) return cleanPhone(t);
+  }
+  return "";
+}
+
 export type NormalizedLead = IngestInput & { meta?: NonNullable<IngestInput["meta"]> };
 
 /** Picks the CRM field for a free-form Meta question key. */
@@ -139,7 +176,8 @@ export function normalizeRow(row: TableRow, opts: ImportOptions = {}): Normalize
 
   let name = pick("name", "full_name", "name", "fullname", "contact_name", "client_name");
   if (!name && (byKey.first_name || byKey.last_name)) name = `${byKey.first_name || ""} ${byKey.last_name || ""}`.trim();
-  const phone = cleanPhone(pick("phone", "phone_number", "phone", "mobile", "mobile_number", "whatsapp_number", "contact_number"));
+  const phone =
+    cleanPhone(pick("phone", "phone_number", "phone", "mobile", "mobile_number", "whatsapp_number", "contact_number")) || findPhone(byKey);
   const rawEmail = pick("email", "email", "email_address", "work_email").toLowerCase();
   const email = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(rawEmail) ? rawEmail : "";
   let company = pick("company", "company_name", "company", "business_name", "clinic_name", "hospital_name");
@@ -244,7 +282,9 @@ const last10 = (phone: string) => phone.replace(/\D/g, "").slice(-10);
  */
 export async function importRows(rows: TableRow[], opts: ImportOptions = {}, limit = 400): Promise<ImportSummary> {
   const summary: ImportSummary = { created: 0, updated: 0, duplicates: 0, skipped: 0, errors: [] };
-  const normalized = rows.slice(0, limit).map((row, i) => ({ i, n: normalizeRow(row, opts) }));
+  const normalized = realignByTestLeads(rows)
+    .slice(0, limit)
+    .map((row, i) => ({ i, n: normalizeRow(row, opts) }));
 
   const leadIds = normalized.flatMap(({ n }) => ("error" in n ? [] : n.meta?.leadId ? [n.meta.leadId] : []));
   const phones = normalized.flatMap(({ n }) => ("error" in n ? [] : [last10(n.phone)])).filter(Boolean);
