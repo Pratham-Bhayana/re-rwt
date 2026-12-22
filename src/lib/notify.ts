@@ -11,6 +11,7 @@ export async function notifyUser(input: {
   userId: string;
   type: string;
   title: string;
+  body?: string;
   link?: string;
   push?: boolean;
 }) {
@@ -31,26 +32,46 @@ export async function notifyUser(input: {
       process.env.VAPID_PUBLIC_KEY as string,
       process.env.VAPID_PRIVATE_KEY as string,
     );
-    const payload = JSON.stringify({ title: input.title, url: input.link || "/admin" });
-    for (const sub of user.pushSubscriptions) {
-      try {
-        await webpush.sendNotification(
-          {
-            endpoint: sub.endpoint || "",
-            keys: { p256dh: sub.keys?.p256dh || "", auth: sub.keys?.auth || "" },
-          },
-          payload,
-        );
-      } catch (error) {
-        console.error("[push]", error);
-      }
+    const payload = JSON.stringify({
+      title: input.title,
+      body: input.body || "",
+      url: input.link || "/admin",
+      tag: input.type === "new_lead" ? `lead-${input.link || Date.now()}` : input.type,
+    });
+    const dead: string[] = [];
+    await Promise.all(
+      user.pushSubscriptions.map(async (sub) => {
+        try {
+          await webpush.sendNotification(
+            {
+              endpoint: sub.endpoint || "",
+              keys: { p256dh: sub.keys?.p256dh || "", auth: sub.keys?.auth || "" },
+            },
+            payload,
+            { TTL: 60 * 60 * 24, urgency: "high" },
+          );
+        } catch (error) {
+          const status = (error as { statusCode?: number }).statusCode;
+          // 404/410: the phone or browser unsubscribed; forget it.
+          if (status === 404 || status === 410) dead.push(sub.endpoint || "");
+          else console.error("[push]", status, error);
+        }
+      }),
+    );
+    if (dead.length) {
+      await User.updateOne({ _id: user._id }, { $pull: { pushSubscriptions: { endpoint: { $in: dead } } } });
     }
   }
+}
+
+export function pushConfigured() {
+  return vapidReady();
 }
 
 export async function notifyAdminsAndSales(input: {
   type: string;
   title: string;
+  body?: string;
   link?: string;
   assignedTo?: string;
 }) {
@@ -62,8 +83,9 @@ export async function notifyAdminsAndSales(input: {
       userId: String(user._id),
       type: input.type,
       title: input.title,
+      body: input.body,
       link: input.link,
-      push: input.type === "new_lead" || input.type === "assigned",
+      push: input.type === "new_lead" || input.type === "assigned" || input.type === "invoice_paid" || input.type === "proposal_accepted",
     });
   }
 }

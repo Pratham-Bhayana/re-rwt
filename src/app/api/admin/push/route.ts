@@ -1,6 +1,7 @@
 import { jsonOk, publicError, readJson } from "@/lib/api";
 import { requireUser } from "@/lib/api";
 import { User } from "@/models/User";
+import { notifyUser, pushConfigured } from "@/lib/notify";
 
 export async function POST(request: Request) {
   try {
@@ -22,6 +23,40 @@ export async function POST(request: Request) {
       push: true,
     };
     await user.save();
+    return jsonOk({});
+  } catch (error) {
+    return publicError(error);
+  }
+}
+
+/** Is push set up on the server, and how many devices does this user have? */
+export async function GET() {
+  try {
+    const { session } = await requireUser();
+    const user = await User.findById(session.sub).lean();
+    return jsonOk({
+      configured: pushConfigured(),
+      publicKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.VAPID_PUBLIC_KEY || "",
+      devices: user?.pushSubscriptions?.length || 0,
+      enabled: Boolean(user?.notificationPrefs?.push),
+    });
+  } catch (error) {
+    return publicError(error);
+  }
+}
+
+/** Sends a test notification to all of this user's devices. */
+export async function PUT() {
+  try {
+    const { session } = await requireUser();
+    await notifyUser({
+      userId: session.sub,
+      type: "test",
+      title: "Notifications are on ✓",
+      body: "You'll get an alert here every time a new lead arrives.",
+      link: "/admin/leads",
+      push: true,
+    });
     return jsonOk({});
   } catch (error) {
     return publicError(error);

@@ -217,9 +217,19 @@ export async function followUpLead(result: Awaited<ReturnType<typeof ingestLead>
     }
   }
 
+  const where = input.meta?.campaignName ? "Meta ads" : input.source === "meta_ads" ? "Meta ads" : input.source === "quick_popup" ? "Website popup" : input.source === "full_form" ? "Website form" : "";
   await notifyAdminsAndSales({
     type: "new_lead",
     title: `New lead: ${input.name}`,
+    body: [
+      [input.company, input.city].filter(Boolean).join(", "),
+      input.services.join(", "),
+      input.budget,
+      input.timeline,
+      where,
+    ]
+      .filter(Boolean)
+      .join(" · ") || input.phone,
     link: `/admin/leads/${lead._id}`,
     assignedTo: assignee || undefined,
   });

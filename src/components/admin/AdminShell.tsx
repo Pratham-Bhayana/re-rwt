@@ -129,7 +129,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const mobileSearch = searchAt === pathname;
   const setSheet = (v: boolean) => setSheetAt(v ? pathname : null);
   const setMobileSearch = (v: boolean) => setSearchAt(v ? pathname : null);
-  const [pushState, setPushState] = useState<"idle" | "on" | "unsupported">("idle");
+  const [pushState, setPushState] = useState<"idle" | "on" | "denied" | "unsupported">("idle");
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushBanner, setPushBanner] = useState(false);
+  const [pushToast, setPushToast] = useState("");
   const desk = useSearch();
   const mob = useSearch();
   const mobInput = useRef<HTMLInputElement>(null);
@@ -172,24 +175,87 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     router.replace("/admin/login");
   }
 
-  async function enablePush() {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      setPushState("unsupported");
-      return;
-    }
-    const vapid = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-    if (!vapid) {
-      setPushState("unsupported");
-      return;
-    }
+  /** Base64url VAPID key → Uint8Array (needed by some Android browsers). */
+  function keyBytes(base64: string) {
+    const padded = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(padded);
+    return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+  }
+
+  function pushSupported() {
+    return typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+
+  async function subscribe(publicKey: string) {
     const reg = await navigator.serviceWorker.register("/sw-admin.js");
-    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapid });
-    await fetch("/api/admin/push", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sub),
-    });
-    setPushState("on");
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) });
+    await fetch("/api/admin/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sub) });
+    return sub;
+  }
+
+  // Keep this device subscribed after every refresh, and offer alerts if they are not on yet.
+  useEffect(() => {
+    if (!pushSupported()) {
+      Promise.resolve().then(() => setPushState("unsupported"));
+      return;
+    }
+    const perm = Notification.permission;
+    if (perm === "denied") {
+      Promise.resolve().then(() => setPushState("denied"));
+      return;
+    }
+    fetch("/api/admin/push")
+      .then((r) => r.json())
+      .then(async (json) => {
+        if (!json.ok || !json.configured || !json.publicKey) return;
+        if (perm === "granted") {
+          await subscribe(json.publicKey);
+          setPushState("on");
+        } else {
+          let dismissed = false;
+          try {
+            dismissed = localStorage.getItem("rwt-push-dismissed") === "1";
+          } catch {
+            dismissed = false;
+          }
+          if (!dismissed) setPushBanner(true);
+        }
+      })
+      .catch(() => undefined);
+  }, []);
+
+  async function enablePush() {
+    if (!pushSupported()) {
+      setPushState("unsupported");
+      setPushToast("This browser can't show notifications. On iPhone, add the app to the Home Screen from Safari first.");
+      return;
+    }
+    setPushBusy(true);
+    try {
+      const info = await fetch("/api/admin/push").then((r) => r.json());
+      if (!info.configured || !info.publicKey) {
+        setPushToast("Push keys are missing on the server (VAPID). Add them on Netlify and redeploy.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") {
+        setPushState(perm === "denied" ? "denied" : "idle");
+        setPushToast("Notifications are blocked. Allow them in your browser or phone settings for this site.");
+        return;
+      }
+      await subscribe(info.publicKey);
+      setPushState("on");
+      setPushBanner(false);
+      await fetch("/api/admin/push", { method: "PUT" });
+      setPushToast("Notifications on — a test alert is on its way.");
+    } catch (error) {
+      setPushToast(error instanceof Error ? error.message : "Could not turn on notifications");
+    } finally {
+      setPushBusy(false);
+      window.setTimeout(() => setPushToast(""), 5000);
+    }
   }
 
   const items = me ? navFor(me.role) : [];
@@ -273,7 +339,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               </span>
               <IconButton
                 aria-label="Enable push alerts"
-                title={pushState === "on" ? "Push alerts on" : pushState === "unsupported" ? "Push not available" : "Enable push alerts"}
+                title={pushState === "on" ? "Lead alerts on (click to send a test)" : pushState === "denied" ? "Notifications blocked in browser settings" : pushState === "unsupported" ? "Push not available" : "Turn on lead alerts"}
                 onClick={enablePush}
                 className="h-11 w-11"
               >
@@ -322,6 +388,43 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </header>
 
           <main className="flex-1 px-4 pt-4 pb-[calc(104px+env(safe-area-inset-bottom))] md:px-5 md:pt-5 md:pb-6 lg:px-6 lg:pt-6">
+            {pushBanner && pushState !== "on" ? (
+              <div className="mb-4 flex flex-col gap-3 rounded-[18px] border border-[#ffd6cf] bg-[#fff4f2] p-4 sm:flex-row sm:items-center">
+                <div className="flex flex-1 items-start gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ff6149] text-white">
+                    <BellRing size={18} />
+                  </span>
+                  <div>
+                    <p className="text-[14px] font-semibold">Get new-lead alerts on this device</p>
+                    <p className="text-[12.5px] text-[#71717a]">A notification with the lead&apos;s name pops up the moment someone fills your form.</p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="light"
+                    className="h-10"
+                    onClick={() => {
+                      setPushBanner(false);
+                      try {
+                        localStorage.setItem("rwt-push-dismissed", "1");
+                      } catch {
+                        /* ignore */
+                      }
+                    }}
+                  >
+                    Later
+                  </Button>
+                  <Button className="h-10" disabled={pushBusy} onClick={enablePush}>
+                    {pushBusy ? "Turning on…" : "Turn on"}
+                  </Button>
+                </div>
+              </div>
+            ) : null}
+            {pushToast ? (
+              <div className="fixed inset-x-4 bottom-24 z-[60] mx-auto max-w-md rounded-2xl bg-[#0a0a0a] px-4 py-3 text-[13px] text-white shadow-lg md:bottom-6">
+                {pushToast}
+              </div>
+            ) : null}
             {children}
           </main>
         </div>
@@ -418,7 +521,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <div className="mt-5 grid grid-cols-2 gap-2">
             <Button variant="light" className="h-12 rounded-2xl" onClick={enablePush}>
               <BellRing size={17} />
-              {pushState === "on" ? "Alerts on" : pushState === "unsupported" ? "Unavailable" : "Push alerts"}
+              {pushState === "on" ? "Alerts on ✓" : pushState === "denied" ? "Blocked" : pushState === "unsupported" ? "Unavailable" : "Lead alerts"}
             </Button>
             <Button variant="light" className="h-12 rounded-2xl text-[#dc2626]" onClick={logout}>
               <LogOut size={17} /> Log out
