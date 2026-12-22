@@ -23,6 +23,8 @@ export type SendMailInput = {
   marketing?: boolean;
   /** Inbox preview text shown after the subject. */
   preheader?: string;
+  /** Extra files, e.g. the invoice or receipt PDF. */
+  attachments?: { filename: string; content: Buffer | Uint8Array; contentType?: string }[];
 };
 
 function smtpConfigured() {
@@ -140,7 +142,10 @@ export async function sendMail(input: SendMailInput) {
       subject: input.subject,
       html,
       replyTo: input.replyTo || process.env.EMAIL_FROM,
-      attachments: brandAttachments(),
+      attachments: [
+        ...brandAttachments(),
+        ...(input.attachments || []).map((a) => ({ ...a, content: Buffer.from(a.content) })),
+      ],
     });
     log.status = "sent";
     log.sendgridMessageId = info.messageId;

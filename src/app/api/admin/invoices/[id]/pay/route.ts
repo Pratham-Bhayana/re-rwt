@@ -4,6 +4,7 @@ import { writeAudit } from "@/lib/audit";
 import { paidAmount } from "@/lib/money";
 import { nextReceiptNumber } from "@/lib/numbers";
 import { notifyAdminsAndSales } from "@/lib/notify";
+import { emailReceipt } from "@/lib/billing-email";
 import { Activity } from "@/models/Activity";
 import { Invoice } from "@/models/Invoice";
 
@@ -40,7 +41,16 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (invoice.status === "paid") {
       await notifyAdminsAndSales({ type: "invoice_paid", title: `Invoice paid: ${invoice.number}`, link: `/admin/invoices/${invoice._id}` });
     }
-    return jsonOk({ item: invoice, receiptIndex: invoice.payments.length - 1, receiptNumber });
+    let emailed = "";
+    let emailError = "";
+    if (body.emailReceipt) {
+      try {
+        emailed = (await emailReceipt(id, invoice.payments.length - 1, { userId: session.sub })).to;
+      } catch (error) {
+        emailError = error instanceof Error ? error.message : "Receipt email failed";
+      }
+    }
+    return jsonOk({ item: invoice, receiptIndex: invoice.payments.length - 1, receiptNumber, emailed, emailError });
   } catch (error) {
     return publicError(error);
   }

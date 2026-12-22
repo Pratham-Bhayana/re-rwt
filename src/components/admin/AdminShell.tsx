@@ -20,6 +20,7 @@ import {
 import type { Role } from "@/lib/constants";
 import { NAV_GROUPS, isActive, navFor, titleFor, type NavItem } from "./nav";
 import { Avatar, Button, IconButton } from "./ui";
+import { clearAdminCache } from "./api";
 
 type Me = { id: string; name: string; email: string; role: Role; avatarUrl?: string };
 type Result = { type: string; id: string; label: string; href: string };
@@ -133,6 +134,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const mob = useSearch();
   const mobInput = useRef<HTMLInputElement>(null);
 
+  // Who is signed in: once per session, not on every page change.
   useEffect(() => {
     fetch("/api/admin/auth/me")
       .then((r) => r.json())
@@ -141,6 +143,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         else router.replace("/admin/login");
       })
       .catch(() => router.replace("/admin/login"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     fetch("/api/admin/notifications?unread=1")
       .then((r) => r.json())
       .then((json) => {
@@ -162,6 +168,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   async function logout() {
     await fetch("/api/admin/auth/logout", { method: "POST" });
+    clearAdminCache();
     router.replace("/admin/login");
   }
 

@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     const allowedSort = new Set(["createdAt", "score", "name", "stage", "nextFollowUpAt"]);
     const sortKey = allowedSort.has(sort) ? sort : "createdAt";
     const [items, total] = await Promise.all([
-      Lead.find(filter)
+      Lead.find(filter, { answers: 0, details: 0, userAgent: 0, ip: 0, referrer: 0, pageUrl: 0, landingPage: 0 })
         .sort({ [sortKey]: dir })
         .skip(skip)
         .limit(limit)

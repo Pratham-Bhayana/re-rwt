@@ -20,6 +20,7 @@ const paymentSchema = new Schema(
     receiptNumber: { type: String, default: "" },
     note: { type: String, default: "" },
     recordedBy: { type: Schema.Types.ObjectId, ref: "User" },
+    emailedAt: Date,
   },
   { _id: true, timestamps: false },
 );

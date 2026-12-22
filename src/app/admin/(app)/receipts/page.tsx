@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Download, Eye, Search } from "lucide-react";
+import { Download, Eye, Mail, Search } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
-import { Button, Card, Empty, Input, PageHeader, Skeleton } from "@/components/admin/ui";
+import { Button, Card, Empty, Input, PageHeader, Skeleton, Toast } from "@/components/admin/ui";
 import { formatInr, formatIst } from "@/lib/format";
 
 type Row = {
@@ -22,6 +22,8 @@ type Row = {
 export default function ReceiptsPage() {
   const [q, setQ] = useState("");
   const [data, setData] = useState<{ items: Row[]; total: number } | null>(null);
+  const [toast, setToast] = useState("");
+  const [sending, setSending] = useState("");
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -73,6 +75,28 @@ export default function ReceiptsPage() {
                   <td className="p-3 font-semibold whitespace-nowrap">{formatInr(r.amount)}</td>
                   <td className="p-3">
                     <div className="flex gap-1.5">
+                      <Button
+                        variant="light"
+                        className="h-8 px-2.5"
+                        aria-label="Email receipt"
+                        disabled={sending === `${r.invoiceId}-${r.index}`}
+                        onClick={async () => {
+                          setSending(`${r.invoiceId}-${r.index}`);
+                          try {
+                            const json = await adminFetch<{ to: string; skipped?: boolean }>(`/api/admin/invoices/${r.invoiceId}/receipts/${r.index}/send`, {
+                              method: "POST",
+                              body: "{}",
+                            });
+                            setToast(json.skipped ? "Email is not configured (SMTP)" : `Receipt emailed to ${json.to}`);
+                          } catch (error) {
+                            setToast(error instanceof Error ? error.message : "Could not send");
+                          } finally {
+                            setSending("");
+                          }
+                        }}
+                      >
+                        <Mail size={14} />
+                      </Button>
                       <a href={`/api/admin/invoices/${r.invoiceId}/receipts/${r.index}/pdf?view=1`} target="_blank" rel="noreferrer">
                         <Button variant="light" className="h-8 px-2.5" tabIndex={-1} aria-label="Preview">
                           <Eye size={14} />
@@ -91,6 +115,7 @@ export default function ReceiptsPage() {
           </table>
         </div>
       )}
+      <Toast message={toast} />
     </div>
   );
 }

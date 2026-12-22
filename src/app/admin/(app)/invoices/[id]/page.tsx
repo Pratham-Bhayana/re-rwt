@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Download, Eye, Trash2 } from "lucide-react";
+import { Download, Eye, Mail, Trash2 } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
 import { Badge, Button, Card, Input, Label, PageHeader, Select, Skeleton, Toast } from "@/components/admin/ui";
 import { PAYMENT_METHODS } from "@/lib/constants";
 import { formatInr, formatIst } from "@/lib/format";
 
-type Payment = { amount: number; method: string; reference?: string; date?: string; receiptNumber?: string; note?: string };
+type Payment = { amount: number; method: string; reference?: string; date?: string; receiptNumber?: string; note?: string; emailedAt?: string };
 type Item = {
   _id: string;
   number: string;
@@ -36,6 +36,21 @@ export default function InvoiceDetailPage() {
   const [note, setNote] = useState("");
   const [toast, setToast] = useState("");
   const [saving, setSaving] = useState(false);
+  const [emailIt, setEmailIt] = useState(true);
+  const [sending, setSending] = useState<number | null>(null);
+
+  async function sendReceipt(i: number) {
+    setSending(i);
+    try {
+      const json = await adminFetch<{ to: string; skipped?: boolean }>(`/api/admin/invoices/${id}/receipts/${i}/send`, { method: "POST", body: "{}" });
+      setToast(json.skipped ? "Email is not configured (SMTP) — receipt not sent" : `Receipt emailed to ${json.to}`);
+      load();
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not send");
+    } finally {
+      setSending(null);
+    }
+  }
 
   async function load() {
     const json = await adminFetch<{ item: Item }>(`/api/admin/invoices/${id}`);
@@ -154,20 +169,30 @@ export default function InvoiceDetailPage() {
           <Label>Towards (shown on receipt, optional)</Label>
           <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. 60% advance for website project" />
         </div>
+        <label className="flex items-center gap-2 text-[13px]">
+          <input type="checkbox" checked={emailIt} onChange={(e) => setEmailIt(e.target.checked)} />
+          Email the receipt PDF to the client
+        </label>
         <div className="flex flex-wrap gap-2">
           <Button
             disabled={saving || !Number(amount)}
             onClick={async () => {
               setSaving(true);
               try {
-                const json = await adminFetch<{ receiptIndex: number; receiptNumber: string }>(`/api/admin/invoices/${id}/pay`, {
-                  method: "POST",
-                  body: JSON.stringify({ amount: Number(amount), method, reference, date, note }),
-                });
+                const json = await adminFetch<{ receiptIndex: number; receiptNumber: string; emailed?: string; emailError?: string }>(
+                  `/api/admin/invoices/${id}/pay`,
+                  { method: "POST", body: JSON.stringify({ amount: Number(amount), method, reference, date, note, emailReceipt: emailIt }) },
+                );
                 setAmount("");
                 setReference("");
                 setNote("");
-                setToast(`Payment saved · receipt ${json.receiptNumber}`);
+                setToast(
+                  json.emailed
+                    ? `Receipt ${json.receiptNumber} saved and emailed to ${json.emailed}`
+                    : json.emailError
+                      ? `Receipt ${json.receiptNumber} saved · email not sent: ${json.emailError}`
+                      : `Payment saved · receipt ${json.receiptNumber}`,
+                );
                 load();
               } catch (error) {
                 setToast(error instanceof Error ? error.message : "Could not save");
@@ -201,8 +226,12 @@ export default function InvoiceDetailPage() {
                   </p>
                   <p className="text-[12px] text-[#71717a]">
                     {formatIst(p.date, false)} · {p.receiptNumber || "receipt number on first download"}
+                    {p.emailedAt ? ` · emailed ${formatIst(p.emailedAt)}` : ""}
                   </p>
                 </div>
+                <Button variant="light" className="h-9" disabled={sending === i} onClick={() => sendReceipt(i)}>
+                  <Mail size={14} /> {sending === i ? "Sending…" : p.emailedAt ? "Resend" : "Email"}
+                </Button>
                 <a href={`/api/admin/invoices/${id}/receipts/${i}/pdf?view=1`} target="_blank" rel="noreferrer">
                   <Button variant="light" className="h-9" tabIndex={-1}>
                     <Eye size={14} /> Receipt

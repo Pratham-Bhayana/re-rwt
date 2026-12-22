@@ -27,6 +27,9 @@ export async function connectDb() {
     store.promise = mongoose.connect(uri, {
       bufferCommands: false,
       maxPoolSize: 10,
+      minPoolSize: 1,
+      serverSelectionTimeoutMS: 8000,
+      maxIdleTimeMS: 60_000,
     });
   }
 

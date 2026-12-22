@@ -1,6 +1,6 @@
 import { jsonError, jsonOk, parseListParams, publicError, readJson } from "@/lib/api";
 import { requireArea } from "@/lib/admin-guard";
-import { documentTotals, paidAmount } from "@/lib/money";
+import { documentTotals } from "@/lib/money";
 import { nextInvoiceNumber } from "@/lib/numbers";
 import { randomToken } from "@/lib/tokens";
 import { Invoice } from "@/models/Invoice";
@@ -17,13 +17,16 @@ export async function GET(request: Request) {
     const filter: Record<string, unknown> = q ? { number: new RegExp(q, "i") } : {};
     const status = url.searchParams.get("status");
     if (status) filter.status = status;
-    const [items, total, all] = await Promise.all([
+    const [items, total, sums] = await Promise.all([
       Invoice.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).populate("client", "name company").lean(),
       Invoice.countDocuments(filter),
-      Invoice.find({ status: { $ne: "cancelled" } }).lean(),
+      Invoice.aggregate<{ billed: number; received: number }>([
+        { $match: { status: { $ne: "cancelled" } } },
+        { $group: { _id: null, billed: { $sum: "$total" }, received: { $sum: { $sum: "$payments.amount" } } } },
+      ]),
     ]);
-    const billed = all.reduce((s, i) => s + (i.total || 0), 0);
-    const received = all.reduce((s, i) => s + paidAmount(i.payments), 0);
+    const billed = sums[0]?.billed || 0;
+    const received = sums[0]?.received || 0;
     return jsonOk({ items, total, page, limit, totals: { billed, received, outstanding: billed - received } });
   } catch (error) {
     return publicError(error);
