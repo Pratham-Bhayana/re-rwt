@@ -58,7 +58,9 @@ async function record(sourceId: unknown, summary: ImportSummary | null, error?: 
         lastStatus: error ? "error" : "ok",
         lastMessage: error
           ? error.slice(0, 300)
-          : `${summary?.created || 0} new · ${summary?.updated || 0} refreshed · ${summary?.duplicates || 0} duplicates · ${summary?.skipped || 0} skipped`,
+          : `${summary?.created || 0} new · ${summary?.updated || 0} refreshed · ${summary?.duplicates || 0} duplicates · ${summary?.skipped || 0} skipped${
+              summary?.errors?.length ? ` (row ${summary.errors[0].row}: ${summary.errors[0].reason})` : ""
+            }`,
       },
       $inc: {
         "stats.runs": 1,

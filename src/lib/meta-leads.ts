@@ -140,7 +140,8 @@ export function normalizeRow(row: TableRow, opts: ImportOptions = {}): Normalize
   let name = pick("name", "full_name", "name", "fullname", "contact_name", "client_name");
   if (!name && (byKey.first_name || byKey.last_name)) name = `${byKey.first_name || ""} ${byKey.last_name || ""}`.trim();
   const phone = cleanPhone(pick("phone", "phone_number", "phone", "mobile", "mobile_number", "whatsapp_number", "contact_number"));
-  const email = pick("email", "email", "email_address", "work_email").toLowerCase();
+  const rawEmail = pick("email", "email", "email_address", "work_email").toLowerCase();
+  const email = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/.test(rawEmail) ? rawEmail : "";
   let company = pick("company", "company_name", "company", "business_name", "clinic_name", "hospital_name");
   let city = pick("city", "city", "location");
   let website = pick("website", "website", "website_url");
@@ -158,6 +159,7 @@ export function normalizeRow(row: TableRow, opts: ImportOptions = {}): Normalize
     if (["full_name", "name", "first_name", "last_name", "phone_number", "phone", "email", "city", "company_name"].includes(k)) continue;
     const answer = humanize(raw);
     answers.push({ question: questionLabel(k), answer });
+    if (/<test lead/i.test(raw)) continue;
     const field = fieldForQuestion(k);
     if (field === "budget" && !budget) budget = answer;
     else if (field === "timeline" && !timeline) timeline = answer;
@@ -169,8 +171,16 @@ export function normalizeRow(row: TableRow, opts: ImportOptions = {}): Normalize
     else if (!field && !/^(lead_status|status)$/.test(k)) details = details ? `${details}\n${questionLabel(k)}: ${answer}` : `${questionLabel(k)}: ${answer}`;
   }
 
-  if (!name && !phone && !email) return { error: "No name, phone or email" };
-  if (!phone) return { error: `No phone number for ${name || email}` };
+  // Meta's Lead Ads Testing Tool fills fields with "<test lead: dummy data for …>".
+  const isTestLead = Object.values(byKey).some((v) => /<test lead/i.test(v));
+  if (isTestLead) {
+    const leadKey = (byKey.id || "").replace(/\D/g, "").slice(-6) || String(Date.now()).slice(-6);
+    if (/<test lead/i.test(name)) name = `Meta test lead ${leadKey}`;
+    tags.push("Test lead");
+  }
+  const testPhone = isTestLead && !phone ? "+910000000000" : "";
+  if (!name && !phone && !email && !isTestLead) return { error: "No name, phone or email" };
+  if (!phone && !testPhone) return { error: `No phone number for ${name || email}` };
 
   const leadId = cleanId(byKey.id || byKey.lead_id || byKey.leadgen_id || "");
   const campaignName = byKey.campaign_name || "";
@@ -202,7 +212,7 @@ export function normalizeRow(row: TableRow, opts: ImportOptions = {}): Normalize
 
   return {
     name: name || phone,
-    phone,
+    phone: phone || testPhone,
     whatsappOk: true,
     email,
     company,
