@@ -14,10 +14,11 @@ export async function notifyUser(input: {
   body?: string;
   link?: string;
   push?: boolean;
-}) {
+}): Promise<{ device: string; ok: boolean; status?: number; error?: string }[]> {
+  const results: { device: string; ok: boolean; status?: number; error?: string }[] = [];
   await connectDb();
   const user = await User.findById(input.userId);
-  if (!user || !user.active) return;
+  if (!user || !user.active) return results;
   if (user.notificationPrefs?.inApp !== false) {
     await Notification.create({
       user: user._id as never,
@@ -42,7 +43,7 @@ export async function notifyUser(input: {
     await Promise.all(
       user.pushSubscriptions.map(async (sub) => {
         try {
-          await webpush.sendNotification(
+          const res = await webpush.sendNotification(
             {
               endpoint: sub.endpoint || "",
               keys: { p256dh: sub.keys?.p256dh || "", auth: sub.keys?.auth || "" },
@@ -50,8 +51,16 @@ export async function notifyUser(input: {
             payload,
             { TTL: 60 * 60 * 24, urgency: "high" },
           );
+          results.push({ device: deviceName(sub.endpoint || ""), ok: true, status: res.statusCode });
         } catch (error) {
           const status = (error as { statusCode?: number }).statusCode;
+          const body = (error as { body?: string }).body;
+          results.push({
+            device: deviceName(sub.endpoint || ""),
+            ok: false,
+            status,
+            error: String(body || (error instanceof Error ? error.message : error)).slice(0, 200),
+          });
           // 404/410: the phone or browser unsubscribed; forget it.
           if (status === 404 || status === 410) dead.push(sub.endpoint || "");
           else console.error("[push]", status, error);
@@ -62,6 +71,15 @@ export async function notifyUser(input: {
       await User.updateOne({ _id: user._id }, { $pull: { pushSubscriptions: { endpoint: { $in: dead } } } });
     }
   }
+  return results;
+}
+
+function deviceName(endpoint: string) {
+  if (endpoint.includes("fcm.googleapis.com")) return "Chrome / Android";
+  if (endpoint.includes("push.apple.com")) return "Safari / iPhone";
+  if (endpoint.includes("mozilla")) return "Firefox";
+  if (endpoint.includes("notify.windows.com")) return "Edge";
+  return "Browser";
 }
 
 export function pushConfigured() {

@@ -49,7 +49,7 @@ export async function GET() {
 export async function PUT() {
   try {
     const { session } = await requireUser();
-    await notifyUser({
+    const results = await notifyUser({
       userId: session.sub,
       type: "test",
       title: "Notifications are on ✓",
@@ -57,7 +57,7 @@ export async function PUT() {
       link: "/admin/leads",
       push: true,
     });
-    return jsonOk({});
+    return jsonOk({ results });
   } catch (error) {
     return publicError(error);
   }

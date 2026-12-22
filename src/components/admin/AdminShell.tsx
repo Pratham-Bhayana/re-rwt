@@ -248,13 +248,21 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       await subscribe(info.publicKey);
       setPushState("on");
       setPushBanner(false);
-      await fetch("/api/admin/push", { method: "PUT" });
-      setPushToast("Notifications on — a test alert is on its way.");
+      const test = await fetch("/api/admin/push", { method: "PUT" }).then((r) => r.json());
+      const results = (test.results || []) as { device: string; ok: boolean; status?: number; error?: string }[];
+      const failed = results.filter((r) => !r.ok);
+      setPushToast(
+        !results.length
+          ? "No devices registered yet — refresh and try again."
+          : failed.length
+            ? `Sent to ${results.length - failed.length}/${results.length} devices. Failed: ${failed.map((f) => `${f.device} (${f.status || ""} ${f.error || ""})`).join("; ")}`
+            : `Test sent to ${results.length} device${results.length === 1 ? "" : "s"} ✓ If nothing pops up, notifications are blocked in your phone/computer settings.`,
+      );
     } catch (error) {
       setPushToast(error instanceof Error ? error.message : "Could not turn on notifications");
     } finally {
       setPushBusy(false);
-      window.setTimeout(() => setPushToast(""), 5000);
+      window.setTimeout(() => setPushToast(""), 12000);
     }
   }
 
