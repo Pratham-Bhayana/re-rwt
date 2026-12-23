@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Download, FileText, Plus, ReceiptIndianRupee, Search, Wallet } from "lucide-react";
+import { ArrowUpRight, Download, FileText, Plus, ReceiptIndianRupee, Search, Trash2, Wallet } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
-import { Badge, Button, Card, Empty, Input, PageHeader, Skeleton } from "@/components/admin/ui";
+import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
+import { Badge, Button, Card, Empty, Input, PageHeader, Skeleton, Toast } from "@/components/admin/ui";
 import { formatInr, formatIst } from "@/lib/format";
 
 type Invoice = {
@@ -45,14 +46,75 @@ export default function InvoicesPage() {
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [data, setData] = useState<Data | null>(null);
+  const [role, setRole] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [pending, setPending] = useState<Invoice[] | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [toast, setToast] = useState("");
+  const canDelete = role === "admin";
 
-  useEffect(() => {
+  async function load() {
     const p = new URLSearchParams({ limit: "100" });
     if (status) p.set("status", status);
-    adminFetch<Data>(`/api/admin/invoices?${p}`)
-      .then(setData)
-      .catch(() => setData({ items: [], total: 0, totals: { billed: 0, received: 0, outstanding: 0 } }));
+    try {
+      setData(await adminFetch<Data>(`/api/admin/invoices?${p}`));
+    } catch {
+      setData({ items: [], total: 0, totals: { billed: 0, received: 0, outstanding: 0 } });
+    }
+  }
+
+  useEffect(() => {
+    Promise.resolve().then(load);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
+
+  useEffect(() => {
+    adminFetch<{ user: { role: string } }>("/api/admin/auth/me")
+      .then((json) => setRole(json.user.role))
+      .catch(() => undefined);
+  }, []);
+
+  function toggle(id: string) {
+    setSelected((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
+  }
+
+  async function confirmDelete() {
+    if (!pending?.length) return;
+    setDeleting(true);
+    try {
+      const force = pending.some((item) => (item.payments || []).length > 0);
+      if (pending.length === 1) {
+        await adminFetch(`/api/admin/invoices/${pending[0]._id}${force ? "?force=1" : ""}`, { method: "DELETE" });
+      } else {
+        await adminFetch("/api/admin/invoices/bulk-delete", {
+          method: "POST",
+          body: JSON.stringify({ ids: pending.map((item) => item._id), force }),
+        });
+      }
+      const ids = new Set(pending.map((item) => item._id));
+      setData((cur) => (cur ? { ...cur, items: cur.items.filter((item) => !ids.has(item._id)), total: Math.max(0, cur.total - ids.size) } : cur));
+      setSelected((cur) => cur.filter((id) => !ids.has(id)));
+      setToast(pending.length === 1 ? "Invoice deleted" : `${pending.length} invoices deleted`);
+      setPending(null);
+      load();
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not delete");
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  const pendingPayments = (pending || []).reduce((sum, item) => sum + (item.payments || []).length, 0);
+  const deleteTitle =
+    pending?.length === 1 ? `Delete invoice ${pending[0].number}?` : `Delete ${pending?.length || 0} invoices?`;
+  const deleteBody =
+    pending?.length === 1
+      ? pendingPayments
+        ? `This invoice has ${pendingPayments} payment(s) and receipts. Deleting it removes them too.`
+        : `Delete invoice ${pending[0].number}? This cannot be undone.`
+      : pendingPayments
+        ? `${pending?.length} invoices include ${pendingPayments} payment(s) and receipts. Deleting them removes those too. This cannot be undone.`
+        : `Delete ${pending?.length || 0} selected invoices? This cannot be undone.`;
 
   const items = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -132,6 +194,18 @@ export default function InvoicesPage() {
         </div>
       </Card>
 
+      {canDelete && selected.length ? (
+        <div className="flex items-center gap-2 rounded-[14px] border border-[#ececec] bg-[#0a0a0a] px-4 py-2.5 text-white">
+          <span className="text-[13.5px] font-medium">{selected.length} selected</span>
+          <Button
+            className="ml-auto h-9 bg-[#dc2626] hover:bg-[#b91c1c]"
+            onClick={() => setPending(items.filter((item) => selected.includes(item._id)))}
+          >
+            <Trash2 size={15} /> Delete selected
+          </Button>
+        </div>
+      ) : null}
+
       {!data ? (
         <Skeleton className="h-64" />
       ) : !items.length ? (
@@ -142,8 +216,12 @@ export default function InvoicesPage() {
             {items.map((i) => {
               const paid = paidOf(i);
               return (
-                <li key={i._id}>
-                  <Link href={`/admin/invoices/${i._id}`} className="block rounded-[18px] border border-[#ececec] bg-white p-4 active:scale-[0.99]">
+                <li key={i._id} className="rounded-[18px] border border-[#ececec] bg-white p-4">
+                  <div className="flex items-start gap-3">
+                    {canDelete ? (
+                      <input type="checkbox" className="mt-1" checked={selected.includes(i._id)} onChange={() => toggle(i._id)} aria-label={`Select ${i.number}`} />
+                    ) : null}
+                    <Link href={`/admin/invoices/${i._id}`} className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[15px] font-semibold">{clientOf(i)}</p>
@@ -158,7 +236,13 @@ export default function InvoicesPage() {
                       </div>
                       <p className="text-[12px] text-[#a1a1aa]">{i.dueDate ? `Due ${formatIst(i.dueDate, false)}` : formatIst(i.issueDate || i.createdAt, false)}</p>
                     </div>
-                  </Link>
+                    </Link>
+                    {canDelete ? (
+                      <button type="button" className="mt-1 text-[#dc2626]" aria-label={`Delete ${i.number}`} onClick={() => setPending([i])}>
+                        <Trash2 size={16} />
+                      </button>
+                    ) : null}
+                  </div>
                 </li>
               );
             })}
@@ -167,6 +251,16 @@ export default function InvoicesPage() {
             <table className="min-w-full text-left text-[13px]">
               <thead className="bg-[#fafafa] text-[12px] text-[#71717a]">
                 <tr>
+                  {canDelete ? (
+                    <th className="p-3">
+                      <input
+                        type="checkbox"
+                        checked={items.length > 0 && selected.length === items.length}
+                        onChange={(e) => setSelected(e.target.checked ? items.map((item) => item._id) : [])}
+                        aria-label="Select all invoices"
+                      />
+                    </th>
+                  ) : null}
                   {["Invoice", "Client", "Issued", "Due", "Total", "Received", "Balance", "Status", ""].map((h) => (
                     <th key={h} className={`p-3 font-medium whitespace-nowrap ${["Total", "Received", "Balance"].includes(h) ? "text-right" : ""}`}>
                       {h}
@@ -180,6 +274,11 @@ export default function InvoicesPage() {
                   const balance = Math.max(0, i.total - paid);
                   return (
                     <tr key={i._id} className="group border-t border-[#f1f1f2] transition hover:bg-[#fcfcfc]">
+                      {canDelete ? (
+                        <td className="p-3">
+                          <input type="checkbox" checked={selected.includes(i._id)} onChange={() => toggle(i._id)} aria-label={`Select ${i.number}`} />
+                        </td>
+                      ) : null}
                       <td className="p-3 font-semibold whitespace-nowrap">
                         <Link href={`/admin/invoices/${i._id}`} className="hover:text-[#ff6149]">
                           {i.number}
@@ -208,6 +307,11 @@ export default function InvoicesPage() {
                               <ArrowUpRight size={15} />
                             </Button>
                           </Link>
+                          {canDelete ? (
+                            <Button variant="ghost" className="h-8 px-2 text-[#dc2626]" aria-label={`Delete ${i.number}`} onClick={() => setPending([i])}>
+                              <Trash2 size={15} />
+                            </Button>
+                          ) : null}
                         </div>
                       </td>
                     </tr>
@@ -218,6 +322,15 @@ export default function InvoicesPage() {
           </div>
         </>
       )}
+      <ConfirmDelete
+        open={Boolean(pending?.length)}
+        title={deleteTitle}
+        body={deleteBody}
+        busy={deleting}
+        onClose={() => setPending(null)}
+        onConfirm={confirmDelete}
+      />
+      <Toast message={toast} />
     </div>
   );
 }

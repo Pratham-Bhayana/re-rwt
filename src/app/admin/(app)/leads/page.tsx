@@ -69,6 +69,8 @@ export default function LeadsPage() {
   const [selectMode, setSelectMode] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [testCount, setTestCount] = useState(0);
+  const [confirmTests, setConfirmTests] = useState(false);
   const canDelete = role === "admin";
 
   useEffect(() => {
@@ -89,11 +91,15 @@ export default function LeadsPage() {
   async function removeSelected() {
     setDeleting(true);
     try {
-      const json = await adminFetch<{ deleted: number }>("/api/admin/leads/bulk", {
+      const json = await adminFetch<{ deleted: number; blocked: number }>("/api/admin/leads/bulk-delete", {
         method: "POST",
-        body: JSON.stringify({ ids: selected, action: "delete" }),
+        body: JSON.stringify({ ids: selected }),
       });
-      setToast(`${json.deleted} lead${json.deleted === 1 ? "" : "s"} deleted`);
+      setToast(
+        json.blocked
+          ? `${json.deleted} deleted. ${json.blocked} kept because a quotation or invoice is linked.`
+          : `${json.deleted} lead${json.deleted === 1 ? "" : "s"} deleted`,
+      );
       setConfirmDelete(false);
       exitSelect();
       load();
@@ -197,6 +203,21 @@ export default function LeadsPage() {
             </Link>
             {role === "admin" ? (
               <>
+                <Button
+                  variant="light"
+                  className="text-[#dc2626]"
+                  onClick={async () => {
+                    try {
+                      const json = await adminFetch<{ total: number }>("/api/admin/leads?tag=Test%20lead&limit=1");
+                      setTestCount(json.total || 0);
+                      setConfirmTests(true);
+                    } catch (error) {
+                      setToast(error instanceof Error ? error.message : "Could not count test leads");
+                    }
+                  }}
+                >
+                  <Trash2 size={15} /> Delete all test leads
+                </Button>
                 <a href={`/api/admin/leads/export?${query}`} className="hidden sm:block">
                   <Button variant="light" tabIndex={-1}>
                     <Download size={15} /> Export CSV
@@ -315,7 +336,7 @@ export default function LeadsPage() {
             </Button>
             {canDelete ? (
               <Button className="h-9 bg-[#dc2626] hover:bg-[#b91c1c]" onClick={() => setConfirmDelete(true)}>
-                <Trash2 size={15} /> Delete
+                <Trash2 size={15} /> Delete selected
               </Button>
             ) : null}
           </div>
@@ -531,12 +552,50 @@ export default function LeadsPage() {
               onClick={() => setConfirmDelete(true)}
               className="flex items-center gap-1.5 rounded-xl bg-[#dc2626] px-3 py-2 text-[12.5px] font-semibold disabled:opacity-40"
             >
-              <Trash2 size={14} /> Delete
+              <Trash2 size={14} /> Delete selected
             </button>
           ) : null}
         </div>
       ) : null}
 
+      <Sheet
+        open={confirmTests}
+        onClose={() => setConfirmTests(false)}
+        title={`Delete ${testCount} test lead${testCount === 1 ? "" : "s"}?`}
+        footer={
+          <>
+            <Button variant="light" onClick={() => setConfirmTests(false)}>
+              Cancel
+            </Button>
+            <Button
+              className="bg-[#dc2626] hover:bg-[#b91c1c]"
+              disabled={deleting || !testCount}
+              onClick={async () => {
+                setDeleting(true);
+                try {
+                  const json = await adminFetch<{ deleted: number }>("/api/admin/leads/bulk-delete", {
+                    method: "POST",
+                    body: JSON.stringify({ testLeads: true }),
+                  });
+                  setToast(`${json.deleted} test lead${json.deleted === 1 ? "" : "s"} deleted`);
+                  setConfirmTests(false);
+                  load();
+                } catch (error) {
+                  setToast(error instanceof Error ? error.message : "Could not delete");
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+            >
+              <Trash2 size={15} /> {deleting ? "Deleting…" : "Delete permanently"}
+            </Button>
+          </>
+        }
+      >
+        <p className="text-[14px] leading-relaxed text-[#3f3f46]">
+          Delete {testCount} lead{testCount === 1 ? "" : "s"} tagged “Test lead”? This cannot be undone.
+        </p>
+      </Sheet>
       <Sheet
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
@@ -553,7 +612,7 @@ export default function LeadsPage() {
         }
       >
         <p className="text-[14px] leading-relaxed text-[#3f3f46]">
-          {`This permanently removes ${selected.length === 1 ? "this lead" : "these leads"} with their notes, tasks and activity history, and stops any follow-up emails. Clients, proposals and invoices already created are kept. This can't be undone.`}
+          {`Delete ${selected.length} selected lead${selected.length === 1 ? "" : "s"}? This cannot be undone. Leads with a linked quotation or invoice are kept unless they are test leads.`}
         </p>
         <ul className="mt-3 max-h-40 space-y-1 overflow-y-auto text-[13px] text-[#52525b]">
           {items

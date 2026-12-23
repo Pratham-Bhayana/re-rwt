@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, Copy, FileSpreadsheet, Link2, RefreshCw, Trash2, Upload, Zap } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
+import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Badge, Button, Card, Input, Label, PageHeader, Segmented, Select, Textarea, Toast } from "@/components/admin/ui";
 import { decodeFileBuffer, looksLikeMetaLeads, parseTable, type TableRow } from "@/lib/table-parse";
 import { formatIst } from "@/lib/format";
@@ -95,6 +96,8 @@ export default function ImportAndSyncPage() {
   const [toast, setToast] = useState("");
   const [data, setData] = useState<SourcesResponse | null>(null);
   const [busy, setBusy] = useState<string>("");
+  const [role, setRole] = useState("");
+  const [pendingSource, setPendingSource] = useState<Source | null>(null);
 
   async function loadSources() {
     try {
@@ -105,6 +108,9 @@ export default function ImportAndSyncPage() {
   }
   useEffect(() => {
     Promise.resolve().then(loadSources);
+    adminFetch<{ user: { role: string } }>("/api/admin/auth/me")
+      .then((json) => setRole(json.user.role))
+      .catch(() => undefined);
   }, []);
 
   function flash(message: string) {
@@ -142,10 +148,16 @@ export default function ImportAndSyncPage() {
     }
   }
 
-  async function removeSource(id: string) {
-    if (!window.confirm("Disconnect this source? Leads already imported stay in the CRM.")) return;
-    await adminFetch(`/api/admin/lead-syncs/${id}`, { method: "DELETE" });
-    loadSources();
+  async function removeSource() {
+    if (!pendingSource) return;
+    try {
+      await adminFetch(`/api/admin/lead-syncs/${pendingSource._id}`, { method: "DELETE" });
+      setToast(`Deleted ${pendingSource.name}`);
+      setPendingSource(null);
+      loadSources();
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : "Could not delete");
+    }
   }
 
   return (
@@ -216,9 +228,11 @@ export default function ImportAndSyncPage() {
                     <input type="checkbox" checked={s.notifyNew} onChange={(e) => patchSource(s._id, { notifyNew: e.target.checked })} />
                     Notify on new leads
                   </label>
-                  <Button variant="ghost" className="h-9 text-[#dc2626]" onClick={() => removeSource(s._id)} aria-label="Disconnect">
-                    <Trash2 size={15} />
-                  </Button>
+                  {role === "admin" ? (
+                    <Button variant="ghost" className="h-9 text-[#dc2626]" onClick={() => setPendingSource(s)} aria-label={`Delete ${s.name}`}>
+                      <Trash2 size={15} />
+                    </Button>
+                  ) : null}
                 </div>
                 {s.kind === "sheet_push" && data ? <PushScript url={data.pushUrl} token={s.pushToken || ""} onCopied={() => flash("Script copied")} /> : null}
               </li>
@@ -243,6 +257,13 @@ export default function ImportAndSyncPage() {
       {tab === "meta" && data ? <MetaConnect info={data.meta} onConnected={(id) => { loadSources(); syncNow(id); }} onError={flash} /> : null}
       {tab === "push" ? <PushConnect onCreated={() => loadSources()} onError={flash} /> : null}
 
+      <ConfirmDelete
+        open={Boolean(pendingSource)}
+        title={`Delete ${pendingSource?.name || "sync source"}?`}
+        body={`Delete ${pendingSource?.name || "this sync source"}? This cannot be undone. Leads already imported stay in the CRM.`}
+        onClose={() => setPendingSource(null)}
+        onConfirm={removeSource}
+      />
       <Toast message={toast} />
     </div>
   );

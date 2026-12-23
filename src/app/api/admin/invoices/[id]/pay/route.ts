@@ -1,6 +1,7 @@
 import { jsonError, jsonOk, publicError, readJson } from "@/lib/api";
 import { requireArea } from "@/lib/admin-guard";
 import { writeAudit } from "@/lib/audit";
+import { statusAfterPayments } from "@/lib/billing-delete";
 import { paidAmount } from "@/lib/money";
 import { nextReceiptNumber } from "@/lib/numbers";
 import { notifyAdminsAndSales } from "@/lib/notify";
@@ -67,8 +68,7 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
     if (!invoice || !invoice.payments[index]) return jsonError("Payment not found.", 404);
     const removed = invoice.payments[index];
     invoice.payments.splice(index, 1);
-    const paid = paidAmount(invoice.payments);
-    invoice.status = paid <= 0 ? "sent" : paid >= invoice.total ? "paid" : "partially_paid";
+    invoice.status = statusAfterPayments(invoice);
     await invoice.save();
     await writeAudit({ user: session.sub, action: "delete", entity: "Payment", entityId: id, diff: { amount: removed.amount, receipt: removed.receiptNumber } });
     return jsonOk({ item: invoice });

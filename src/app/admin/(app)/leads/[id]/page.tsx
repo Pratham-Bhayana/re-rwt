@@ -386,7 +386,7 @@ export default function LeadDetailPage() {
       <Sheet
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
-        title={`Delete ${lead.name}?`}
+        title={`Delete lead ${lead.name}?`}
         footer={
           <>
             <Button variant="light" onClick={() => setConfirmDelete(false)}>
@@ -399,7 +399,9 @@ export default function LeadDetailPage() {
                 setDeleting(true);
                 try {
                   await adminFetch(`/api/admin/leads/${id}`, { method: "DELETE" });
-                  router.replace("/admin/leads");
+                  setToast("Lead deleted");
+                  setConfirmDelete(false);
+                  window.setTimeout(() => router.replace("/admin/leads"), 600);
                 } catch (e) {
                   setToast(e instanceof Error ? e.message : "Could not delete");
                   setDeleting(false);
@@ -413,8 +415,7 @@ export default function LeadDetailPage() {
         }
       >
         <p className="text-[14px] leading-relaxed text-[#3f3f46]">
-          This permanently removes the lead with its notes, tasks and activity history, and stops any follow-up emails. Clients, proposals and invoices
-          already created from it are kept. This can&apos;t be undone.
+          Delete lead {lead.name}? This cannot be undone. A lead with a linked quotation or invoice cannot be deleted unless it is a test lead.
         </p>
       </Sheet>
       <Toast message={toast} />

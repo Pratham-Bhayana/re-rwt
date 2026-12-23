@@ -32,9 +32,12 @@ export async function POST(request: Request) {
       }
     } else if (action === "delete") {
       if (!canDeleteLeads(session.role)) return jsonError("You do not have access.", 403);
-      const deleted = await deleteLeads(ids);
-      await writeAudit({ user: session.sub, action: "bulk_delete", entity: "Lead", diff: { deleted }, ip: clientIp(request) });
-      return jsonOk({ deleted: deleted.length });
+      const result = await deleteLeads(ids);
+      if (!result.deleted.length && result.blocked.length) {
+        return jsonError("This lead has a linked quotation or invoice. Delete those first.", 409);
+      }
+      await writeAudit({ user: session.sub, action: "bulk_delete", entity: "Lead", diff: { deleted: result.deleted, blocked: result.blocked }, ip: clientIp(request) });
+      return jsonOk({ deleted: result.deleted.length, blocked: result.blocked.length });
     } else {
       return jsonError("Unknown action.");
     }

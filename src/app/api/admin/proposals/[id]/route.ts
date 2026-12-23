@@ -1,6 +1,10 @@
 import { jsonError, jsonOk, publicError, readJson } from "@/lib/api";
 import { requireArea } from "@/lib/admin-guard";
+import { writeAudit } from "@/lib/audit";
+import { deleteProposals } from "@/lib/billing-delete";
 import { documentTotals } from "@/lib/money";
+import { clientIp } from "@/lib/rate-limit";
+import { Invoice } from "@/models/Invoice";
 import { Proposal } from "@/models/Proposal";
 
 export async function GET(_: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -37,6 +41,29 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
     current.total = totals.total;
     await current.save();
     return jsonOk({ item: current });
+  } catch (error) {
+    return publicError(error);
+  }
+}
+
+export async function DELETE(request: Request, ctx: { params: Promise<{ id: string }> }) {
+  try {
+    const { session } = await requireArea("proposals");
+    if (session.role !== "admin") return jsonError("You do not have access.", 403);
+    const { id } = await ctx.params;
+    const proposal = await Proposal.findById(id).select("number");
+    if (!proposal) return jsonError("Quotation not found.", 404);
+    if (await Invoice.exists({ proposal: id })) return jsonError("Delete the linked invoice first.", 409);
+    await deleteProposals([id]);
+    await writeAudit({
+      user: session.sub,
+      action: "delete",
+      entity: "Proposal",
+      entityId: id,
+      diff: { number: proposal.number },
+      ip: clientIp(request),
+    });
+    return jsonOk({});
   } catch (error) {
     return publicError(error);
   }

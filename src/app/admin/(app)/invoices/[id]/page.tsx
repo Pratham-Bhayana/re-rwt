@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Download, Eye, Mail, Trash2 } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
+import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Badge, Button, Card, Input, Label, PageHeader, Select, Skeleton, Toast } from "@/components/admin/ui";
 import { PAYMENT_METHODS } from "@/lib/constants";
 import { formatInr, formatIst } from "@/lib/format";
@@ -38,6 +39,11 @@ export default function InvoiceDetailPage() {
   const [saving, setSaving] = useState(false);
   const [emailIt, setEmailIt] = useState(true);
   const [sending, setSending] = useState<number | null>(null);
+  const [role, setRole] = useState("");
+  const [confirmInvoice, setConfirmInvoice] = useState(false);
+  const [paymentIndex, setPaymentIndex] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const router = useRouter();
 
   async function sendReceipt(i: number) {
     setSending(i);
@@ -58,6 +64,9 @@ export default function InvoiceDetailPage() {
   }
   useEffect(() => {
     Promise.resolve().then(load);
+    adminFetch<{ user: { role: string } }>("/api/admin/auth/me")
+      .then((json) => setRole(json.user.role))
+      .catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -242,18 +251,16 @@ export default function InvoiceDetailPage() {
                     <Download size={14} /> PDF
                   </Button>
                 </a>
-                <Button
-                  variant="ghost"
-                  className="h-9 text-[#dc2626]"
-                  aria-label="Remove payment"
-                  onClick={async () => {
-                    if (!window.confirm("Remove this payment? Its receipt will no longer be valid.")) return;
-                    await adminFetch(`/api/admin/invoices/${id}/pay?index=${i}`, { method: "DELETE" });
-                    load();
-                  }}
-                >
-                  <Trash2 size={14} />
-                </Button>
+                {role === "admin" ? (
+                  <Button
+                    variant="ghost"
+                    className="h-9 text-[#dc2626]"
+                    aria-label="Delete payment"
+                    onClick={() => setPaymentIndex(i)}
+                  >
+                    <Trash2 size={14} />
+                  </Button>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -262,6 +269,60 @@ export default function InvoiceDetailPage() {
           All receipts →
         </Link>
       </Card>
+      {role === "admin" ? (
+        <Card className="border-[#fecaca]">
+          <h2 className="text-[15px] font-semibold text-[#dc2626]">Danger zone</h2>
+          <p className="mt-1 text-[13px] text-[#71717a]">Deleting an invoice cannot be undone.</p>
+          <Button className="mt-3 bg-[#dc2626] hover:bg-[#b91c1c]" onClick={() => setConfirmInvoice(true)}>
+            <Trash2 size={15} /> Delete invoice
+          </Button>
+        </Card>
+      ) : null}
+      <ConfirmDelete
+        open={confirmInvoice}
+        title={`Delete invoice ${item.number}?`}
+        body={
+          item.payments?.length
+            ? `This invoice has ${item.payments.length} payment(s) and receipts. Deleting it removes them too.`
+            : `Delete invoice ${item.number}? This cannot be undone.`
+        }
+        busy={deleting}
+        onClose={() => setConfirmInvoice(false)}
+        onConfirm={async () => {
+          setDeleting(true);
+          try {
+            const force = item.payments?.length ? "?force=1" : "";
+            await adminFetch(`/api/admin/invoices/${id}${force}`, { method: "DELETE" });
+            setToast("Invoice deleted");
+            setConfirmInvoice(false);
+            window.setTimeout(() => router.replace("/admin/invoices"), 600);
+          } catch (error) {
+            setToast(error instanceof Error ? error.message : "Could not delete");
+            setDeleting(false);
+          }
+        }}
+      />
+      <ConfirmDelete
+        open={paymentIndex !== null}
+        title={`Delete receipt ${paymentIndex !== null ? item.payments[paymentIndex]?.receiptNumber || "" : ""}?`.trim()}
+        body="This removes the payment and its receipt, and recalculates the invoice paid amount, balance and status."
+        busy={deleting}
+        onClose={() => setPaymentIndex(null)}
+        onConfirm={async () => {
+          if (paymentIndex === null) return;
+          setDeleting(true);
+          try {
+            await adminFetch(`/api/admin/invoices/${id}/pay?index=${paymentIndex}`, { method: "DELETE" });
+            setToast("Payment deleted");
+            setPaymentIndex(null);
+            await load();
+          } catch (error) {
+            setToast(error instanceof Error ? error.message : "Could not delete");
+          } finally {
+            setDeleting(false);
+          }
+        }}
+      />
       <Toast message={toast} />
     </div>
   );

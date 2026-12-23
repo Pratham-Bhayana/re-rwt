@@ -111,8 +111,10 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
     const { session } = await requireArea("leads");
     if (!canDeleteLeads(session.role)) return jsonError("You do not have access.", 403);
     const { id } = await ctx.params;
-    const deleted = await deleteLeads([id]);
-    if (!deleted.length) return jsonError("Lead not found.", 404);
+    const result = await deleteLeads([id]);
+    if (result.blocked.length) return jsonError(result.blocked[0].reason, 409);
+    if (!result.deleted.length) return jsonError("Lead not found.", 404);
+    const deleted = result.deleted;
     await writeAudit({
       user: session.sub,
       action: "delete",

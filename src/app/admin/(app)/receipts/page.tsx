@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Download, Eye, Mail, Search } from "lucide-react";
+import { Download, Eye, Mail, Search, Trash2 } from "lucide-react";
 import { adminFetch } from "@/components/admin/api";
+import { ConfirmDelete } from "@/components/admin/ConfirmDelete";
 import { Button, Card, Empty, Input, PageHeader, Skeleton, Toast } from "@/components/admin/ui";
 import { formatInr, formatIst } from "@/lib/format";
 
@@ -24,6 +25,9 @@ export default function ReceiptsPage() {
   const [data, setData] = useState<{ items: Row[]; total: number } | null>(null);
   const [toast, setToast] = useState("");
   const [sending, setSending] = useState("");
+  const [role, setRole] = useState("");
+  const [pending, setPending] = useState<Row | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -33,6 +37,12 @@ export default function ReceiptsPage() {
     }, 250);
     return () => window.clearTimeout(t);
   }, [q]);
+
+  useEffect(() => {
+    adminFetch<{ user: { role: string } }>("/api/admin/auth/me")
+      .then((json) => setRole(json.user.role))
+      .catch(() => undefined);
+  }, []);
 
   return (
     <div className="space-y-4">
@@ -107,6 +117,11 @@ export default function ReceiptsPage() {
                           <Download size={14} />
                         </Button>
                       </a>
+                      {role === "admin" ? (
+                        <Button variant="ghost" className="h-8 px-2 text-[#dc2626]" aria-label={`Delete ${r.receiptNumber || "receipt"}`} onClick={() => setPending(r)}>
+                          <Trash2 size={14} />
+                        </Button>
+                      ) : null}
                     </div>
                   </td>
                 </tr>
@@ -115,6 +130,28 @@ export default function ReceiptsPage() {
           </table>
         </div>
       )}
+      <ConfirmDelete
+        open={Boolean(pending)}
+        title={`Delete receipt ${pending?.receiptNumber || ""}?`.trim()}
+        body="This removes the payment and its receipt, and recalculates the invoice paid amount, balance and status."
+        busy={deleting}
+        onClose={() => setPending(null)}
+        onConfirm={async () => {
+          if (!pending) return;
+          setDeleting(true);
+          try {
+            await adminFetch(`/api/admin/invoices/${pending.invoiceId}/pay?index=${pending.index}`, { method: "DELETE" });
+            const json = await adminFetch<{ items: Row[]; total: number }>(`/api/admin/receipts${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+            setData(json);
+            setToast("Receipt deleted");
+            setPending(null);
+          } catch (error) {
+            setToast(error instanceof Error ? error.message : "Could not delete");
+          } finally {
+            setDeleting(false);
+          }
+        }}
+      />
       <Toast message={toast} />
     </div>
   );
